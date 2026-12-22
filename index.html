@@ -758,7 +758,7 @@ git clone https://github.com/rua-index/ShareRUA.git &amp;&amp; cd ShareRUA
 <script src="data/fallback-snapshot.js"></script>
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
-const PORTAL_BASE = IS_LOCAL ? 'http://127.0.0.1:8765/' : 'https://rua-index.github.io/ShareRUA/';
+const PORTAL_BASE = IS_LOCAL ? 'http://127.0.0.1:8765/' : './ShareRUA/';
 
 let LANG = localStorage.getItem('rua_index_lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
 let LIVE_DATA = window.RUA_INDEX_FALLBACK || {};
@@ -1079,7 +1079,7 @@ function copyQuickstart(){
 }
 
 async function hydrateLiveCatalog(){
-  const url = IS_LOCAL ? 'http://127.0.0.1:8765/data/catalog.json' : '/ShareRUA/data/catalog.json';
+  const url = IS_LOCAL ? 'http://127.0.0.1:8765/data/catalog.json' : './ShareRUA/data/catalog.json';
   try {
     const resp = await fetch(url, { cache: 'no-cache' });
     if(!resp.ok) return;
