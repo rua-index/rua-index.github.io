@@ -348,8 +348,8 @@
       <circle id="a0OutP0" cx="944" cy="334" r="9" fill="#fef08a" stroke="#fff" stroke-width="2" opacity="0"/>
       <circle id="a0OutP1" cx="980" cy="334" r="7.5" fill="#5eead4" stroke="#fff" stroke-width="1.8" opacity="0"/>
 
-      <!-- Compact GitHub CI ✓ Verification Element right in the merge throat -->
-      <g id="a0CiLens" transform="translate(896,334)" opacity=".55">
+      <!-- Compact GitHub CI ✓ Verification Element right in the merge throat (hidden until wake streams arrive!) -->
+      <g id="a0CiLens" transform="translate(896,334)" opacity="0">
         <circle id="a0CiRing" cx="0" cy="0" r="40" fill="rgba(16,185,129,.14)" stroke="#34d399" stroke-width="2.4" stroke-dasharray="8 5"/>
         <circle cx="0" cy="0" r="28" fill="#061622" stroke="#10b981" stroke-width="2.8"/>
         <path d="M-10 1 L-3 9 L12 -8" stroke="#6ee7b7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -743,23 +743,31 @@
         }
       });
 
+      // Fade & pop GitHub CI ✓ in slightly BEFORE the wake lines arrive (hidden 0..3.30s, crisp reveal 3.30..3.75s!)
+      const ciReveal = easeOutCubic(clamp01((tWrap - 3.30) / 0.45));
+      const ciLens = document.getElementById('a0CiLens');
+      const ciRing = document.getElementById('a0CiRing');
+      if (ciLens) {
+        const ciScale = 0.80 + 0.20 * ciReveal;
+        ciLens.setAttribute('opacity', ciReveal.toFixed(3));
+        ciLens.setAttribute('transform', `translate(896,334) scale(${ciScale.toFixed(3)})`);
+      }
+      if (ciRing) ciRing.setAttribute('transform', `rotate(${(tWrap * 48).toFixed(1)})`);
+
+      const outVis = clamp01((tWrap - 3.95) / 0.40);
       [0, 1].forEach(j => {
         const op = document.getElementById('a0OutP' + j);
         if (op) {
-          if (wake > 0.25) {
-            const p = ((tWrap - 4.0) * 0.82 + j * 0.5) % 1;
-            op.setAttribute('cx', (936 + p * 84).toFixed(1));
-            op.setAttribute('opacity', wake.toFixed(2));
+          if (outVis > 0.02) {
+            const p = ((tWrap - 3.95) * 0.82 + j * 0.5) % 1;
+            const px = 936 + Math.max(0, p) * 84;
+            op.setAttribute('cx', px.toFixed(1));
+            op.setAttribute('opacity', outVis.toFixed(2));
           } else {
             op.setAttribute('opacity', '0');
           }
         }
       });
-
-      const ciLens = document.getElementById('a0CiLens');
-      const ciRing = document.getElementById('a0CiRing');
-      if (ciLens) ciLens.setAttribute('opacity', (0.38 + wake * 0.62).toFixed(2));
-      if (ciRing) ciRing.setAttribute('transform', `rotate(${(tWrap * 48).toFixed(1)})`);
 
       const o1 = document.getElementById('a0OrbitOuter');
       const o2 = document.getElementById('a0OrbitInner');
