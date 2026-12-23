@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUA-Index · Open Index for Robot-Use Agents</title>
 <link rel="icon" type="image/svg+xml" href="assets/rua-index-logo.svg">
-<meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulation multi-turn trajectories across 48 collected robots and benchmarks via ShareRUA.">
+<meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulation multi-turn trajectories across 55 collected robots and benchmarks via ShareRUA.">
 <style>
 :root{
   --void:#050811;
@@ -652,7 +652,7 @@ code,pre{font-family:var(--mono)}
 }
 .logo-track{
   display:flex;gap:16px;width:max-content;
-  animation:logoWallScroll 34s linear infinite;
+  animation:logoWallScroll 46s linear infinite;
 }
 .logo-wall:hover .logo-track{animation-play-state:paused}
 @keyframes logoWallScroll{
@@ -694,6 +694,40 @@ code,pre{font-family:var(--mono)}
 .logo-ms-word{
   font:650 17px "Segoe UI",system-ui,-apple-system,sans-serif;
   color:#5e5e5e;letter-spacing:-.015em;white-space:nowrap;
+}
+
+/* Citation / BibTeX */
+.cite-sec{
+  padding:52px 0 68px;background:#ffffff;color:var(--ink);
+  border-top:1px solid var(--line);
+}
+.cite-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.cite-head .sec-h2{font-size:clamp(22px,2.4vw,28px);margin-top:6px}
+.cite-box{
+  position:relative;border-radius:16px;
+  background:#0b1120;border:1px solid rgba(15,23,42,.16);
+  box-shadow:0 16px 40px rgba(15,23,42,.08);
+  padding:20px 60px 20px 24px;
+}
+.cite-box pre{
+  margin:0;overflow-x:auto;
+  font:500 13.2px/1.68 var(--mono);color:#e2e8f0;
+  white-space:pre;
+}
+.cite-copy{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.06);
+  color:#cbd5e1;transition:all .16s ease;
+}
+.cite-copy:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.55);color:#fff}
+.cite-copy.ok{background:rgba(16,185,129,.22);border-color:#34d399;color:#6ee7b7}
+.cite-note{
+  margin:12px 2px 0;font-size:13px;color:var(--muted);line-height:1.6;
 }
 
 /* Footer */
@@ -868,7 +902,7 @@ code,pre{font-family:var(--mono)}
       <div class="gal-head">
         <div>
           <div class="sec-eyebrow light-ink" data-i18n="gal_eye">COLLECTED ROBOTS &amp; SIMULATORS</div>
-          <h2 class="sec-h2" data-i18n="gal_h2">48 Collected Robots &amp; Simulators. One Unified Format.</h2>
+          <h2 class="sec-h2" id="galH2" data-i18n="gal_h2">55 Collected Robots &amp; Simulators. One Unified Format.</h2>
         </div>
         <div class="gal-filters" id="galFilters"></div>
       </div>
@@ -885,7 +919,7 @@ code,pre{font-family:var(--mono)}
 
       <div class="cinema-shell">
         <div class="cinema-viewport" id="cinemaViewport">
-          <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
+          <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
           <div class="cinema-subbar">
             <p class="cinema-sub-txt" id="filmSubtitle">—</p>
           </div>
@@ -959,6 +993,30 @@ code,pre{font-family:var(--mono)}
       <div class="logo-track" id="labsTrack"></div>
     </div>
   </section>
+
+  <!-- CITATION / BIBTEX -->
+  <section class="cite-sec" id="cite">
+    <div class="wrap">
+      <div class="cite-head">
+        <div>
+          <div class="sec-eyebrow light-ink" data-i18n="cite_eye">CITATION</div>
+          <h2 class="sec-h2" data-i18n="cite_h2">Cite ShareRUA</h2>
+        </div>
+      </div>
+      <div class="cite-box">
+        <pre id="bibtexCode">@misc{sharerua2026,
+  title        = {ShareRUA: An Open Community Trajectory Hub for Robot-Use Agents},
+  author       = {{RUA-Index Community}},
+  year         = {2026},
+  howpublished = {\url{https://rua-index.github.io/}}
+}</pre>
+        <button type="button" class="cite-copy" id="copyBibtexBtn" onclick="copyBibtex()" title="Copy BibTeX" aria-label="Copy BibTeX">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <p class="cite-note" data-i18n="cite_note">Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -978,9 +1036,9 @@ code,pre{font-family:var(--mono)}
   </div>
 </footer>
 
-<script src="data/fallback-snapshot.js"></script>
-<script src="data/visual-assets.js"></script>
-<script src="data/lifecycle-film.js"></script>
+<script src="data/fallback-snapshot.js?v=20261224"></script>
+<script src="data/visual-assets.js?v=20261224"></script>
+<script src="data/lifecycle-film.js?v=20261224"></script>
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
 const IS_HF_SPACE = /(?:^|\.)hf\.space$/i.test(window.location.hostname);
@@ -1022,26 +1080,33 @@ let FILM_LAST_TS = null;
 let FILM_ACTIVE_ACT = -1;
 let FILM_ACTIVE_BEAT = -1;
 
-// Exact 48 distinct collected robots & benchmarks (5 Real + 26 Manipulation/Household + 9 Humanoid/Dexterous + 8 Planning/Nav/Safety).
-// Unpacks multi-benchmark repos (OpenETA 7 benchmarks = 20,700 eps; EFE 32 benchmarks = 12,129 eps) into individual benchmarks with zero double-counting (sum = 50,409 eps).
+// Exact 55 distinct collected robots & benchmarks (7 Real + 30 Manipulation/Household + 9 Humanoid/Dexterous + 9 Planning/Nav/Safety).
+// Unpacks multi-benchmark repos (OpenETA 7 benchmarks = 20,700 eps; EFE 32 benchmarks = 12,129 eps) into individual benchmarks with zero double-counting.
+// For sample_verified external adapters, renderWorlds() displays the underlying dataset volume (declared_total_episodes).
 const BENCHMARK_SPECS = [
-  // Real Robots (5)
+  // Real Robots (7)
   { key: 'real_piper', group: 'real', slugs: ['real_piper_codex_agent', 'real_piper_codex_agent_partial'], en: 'AgileX Piper', zh: 'AgileX Piper 真机', subEn: 'Real single-arm · closed-loop agent', subZh: '真机单臂 · 原生闭环推理' },
+  { key: 'custom_robocurve', group: 'real', bid: 'custom_robocurve', en: 'RoboCurve', zh: 'RoboCurve 真机双臂', subEn: 'Real bimanual teleop & eval runs', subZh: '真机双臂评测与过程轨迹' },
   { key: 'real_b3', group: 'real', slugs: ['b3-teleop-cotfilling'], en: 'SmartMore B3', zh: '思谋 B3 双臂真机', subEn: 'Real bimanual · 3 views + CoT', subZh: '真机双臂 · 3 视角关键帧推理' },
+  { key: 'real_yam', group: 'real', slugs: ['rua-yam', 'pear-yam-eval', 'pear-yam-partial'], en: 'YAM Bimanual', zh: 'YAM 双臂真机', subEn: 'Real bimanual cup stacking & PEAR', subZh: '真机双臂叠杯与 PEAR 评测' },
   { key: 'custom_franka_gello', group: 'real', slugs: ['yuxin-franka-gello'], en: 'Franka GELLO', zh: 'Franka GELLO 真机', subEn: 'Real single & dual-arm teleop', subZh: '真机单臂 / 双臂遥操作' },
-  { key: 'real_yam', group: 'real', slugs: ['rua-yam'], en: 'YAM Bimanual', zh: 'YAM 双臂真机', subEn: 'Real bimanual cup stacking & tasks', subZh: '真机双臂叠纸杯与桌面任务' },
   { key: 'real_droid', group: 'real', slugs: ['rua-datumwell'], en: 'DROID Franka', zh: 'DROID Franka 真机', subEn: 'Real Franka Robotiq · 3 views', subZh: '真机 Franka 3 视角操作' },
+  { key: 'custom_rax', group: 'real', bid: 'custom_rax', en: 'RAX · Franka & RB-Y1', zh: 'RAX · Franka / RB-Y1 真机', subEn: 'Real FR3 & RB-Y1 physical trials', subZh: '真机 FR3 与 RB-Y1 移动双臂探索' },
 
-  // Manipulation & Household Simulation (26)
-  { key: 'libero', group: 'manip', bid: 'libero', openetaEps: 7767, efeEps: 44, en: 'LIBERO', zh: 'LIBERO', subEn: 'Franka tabletop · 9 sources', subZh: 'Franka 桌面操作 · 多源汇总' },
+  // Manipulation & Household Simulation (30)
+  { key: 'libero', group: 'manip', bid: 'libero', openetaEps: 7767, efeEps: 44, en: 'LIBERO', zh: 'LIBERO', subEn: 'Franka tabletop · multi-source', subZh: 'Franka 桌面操作 · 多源汇总' },
+  { key: 'custom_agent_as_policy_sim', group: 'manip', bid: 'custom_agent_as_policy_sim', en: 'Agent as Policy', zh: 'Agent as Policy 仿真', subEn: 'Tool-calling kitchen & tabletop suite', subZh: '工具调用厨房与桌面操作仿真' },
   { key: 'openeta_libero_pro', group: 'manip', openetaEps: 6972, en: 'LIBERO-Pro', zh: 'LIBERO-Pro', subEn: 'OOD & perturbation generalization', subZh: '扰动与分布外泛化基准' },
   { key: 'robodojo', group: 'manip', bid: 'robodojo', openetaEps: 2365, efeEps: 1893, en: 'RoboDojo · ARX-X5', zh: 'RoboDojo 双臂', subEn: 'Dual-arm code agents & recovery', subZh: 'ARX-X5 双臂与失败恢复' },
+  { key: 'custom_ora', group: 'manip', bid: 'custom_ora', en: 'ORA · FastRUA', zh: 'ORA · FastRUA 仿真', subEn: 'Grasp-planning & tabletop tool traces', subZh: '抓取规划与桌面工具调用轨迹' },
   { key: 'custom_guava', group: 'manip', bid: 'custom_guava', en: 'Guava Tabletop', zh: 'Guava 桌面操作', subEn: 'Native agentic tabletop & recovery', subZh: '原生 Agentic 桌面与纠错' },
   { key: 'efe_behavior1k', group: 'manip', efeEps: 1910, en: 'BEHAVIOR-1K', zh: 'BEHAVIOR-1K', subEn: 'OmniGibson mobile household', subZh: 'OmniGibson 家庭移动操作' },
   { key: 'efe_roboarc', group: 'manip', efeEps: 1776, en: 'RoboARCade', zh: 'RoboARCade', subEn: 'Long-horizon MuJoCo reasoning', subZh: 'MuJoCo 长程推理操控' },
   { key: 'openeta_libero_long', group: 'manip', openetaEps: 1769, en: 'LIBERO-Long', zh: 'LIBERO-Long', subEn: 'Long-horizon 10-task suite', subZh: '长程多阶段组合任务' },
   { key: 'robocasa365', group: 'manip', bid: 'robocasa365', openetaEps: 918, efeEps: 164, en: 'RoboCasa 365', zh: 'RoboCasa 365', subEn: 'Mobile kitchen manipulation', subZh: '厨房移动操作基准' },
   { key: 'openeta_rlbench', group: 'manip', openetaEps: 819, en: 'RLBench', zh: 'RLBench', subEn: 'Franka precision multi-skill', subZh: 'Franka 多技能精密操作' },
+  { key: 'custom_captain_so101', group: 'manip', bid: 'custom_captain_so101', en: 'CaPtain · SO-101', zh: 'CaPtain · SO-101 机械臂', subEn: 'MuJoCo 5-DoF arm code policy traces', subZh: 'MuJoCo 5-DoF 机械臂代码策略' },
+  { key: 'custom_ep100', group: 'manip', bid: 'custom_ep100', en: 'EP-100 Playground', zh: 'EP-100 具身游乐场', subEn: 'Multi-step Hanoi & symbolic tabletop', subZh: '汉诺塔与多步符号桌面推理' },
   { key: 'robotwin', group: 'manip', bid: 'robotwin', openetaEps: 90, efeEps: 52, en: 'RoboTwin 2.0', zh: 'RoboTwin 2.0', subEn: 'Bimanual ALOHA coordination', subZh: '双臂 ALOHA 协同操作' },
   { key: 'efe_pandadyn', group: 'manip', efeEps: 360, en: 'PandaDyn', zh: 'PandaDyn', subEn: 'Dual-Franka dynamic manipulation', subZh: '双臂动力学精准操作' },
   { key: 'efe_roboengineer', group: 'manip', efeEps: 328, en: 'RoboEngineer', zh: 'RoboEngineer', subEn: 'Engineering & multi-body control', subZh: '工程操控与多本体任务' },
@@ -1071,12 +1136,13 @@ const BENCHMARK_SPECS = [
   { key: 'efe_dexjoco', group: 'embodied', tagEn: 'DEX HAND', tagZh: '灵巧手', tagCls: 'dex', efeEps: 47, en: 'DexJoCo', zh: 'DexJoCo', subEn: 'MuJoCo dexterous contact tasks', subZh: 'MuJoCo 接触密集灵巧操作' },
   { key: 'efe_robocasa_gr1', group: 'embodied', tagEn: 'HUMANOID', tagZh: '人形', tagCls: 'embodied', efeEps: 24, en: 'RoboCasa · GR-1', zh: 'RoboCasa · GR-1 人形', subEn: 'Fourier GR-1 humanoid kitchen', subZh: 'GR-1 人形厨房双臂操作' },
 
-  // Planning, Navigation & Safety (8)
+  // Planning, Navigation & Safety (9)
   { key: 'custom_eb_habitat', group: 'plan', tagEn: 'PLANNING', tagZh: '规划', tagCls: 'plan', bid: 'custom_eb_habitat', en: 'EmbodiedBench · Habitat', zh: 'EmbodiedBench · Habitat', subEn: '3D indoor embodied planning', subZh: '3D 室内具身规划' },
   { key: 'custom_eb_alfred', group: 'plan', tagEn: 'PLANNING', tagZh: '规划', tagCls: 'plan', bid: 'custom_eb_alfred', en: 'EmbodiedBench · ALFRED', zh: 'EmbodiedBench · ALFRED', subEn: 'Long-horizon household instruction', subZh: '长程家庭多步指令' },
   { key: 'custom_eb_nav', group: 'plan', tagEn: 'NAV', tagZh: '导航', tagCls: 'plan', bid: 'custom_eb_nav', en: 'EmbodiedBench · Nav', zh: 'EmbodiedBench · 导航', subEn: 'Multi-turn embodied navigation', subZh: '多轮视觉具身导航' },
   { key: 'efe_safety', group: 'plan', tagEn: 'SAFETY', tagZh: '安全', tagCls: 'safety', efeEps: 584, en: 'Embodied Safety Exam', zh: 'Embodied Safety Exam', subEn: 'Physical safety & hazard avoidance', subZh: '物理安全红线与避险评测' },
   { key: 'custom_eb_man', group: 'plan', tagEn: 'PLANNING', tagZh: '规划', tagCls: 'plan', bid: 'custom_eb_man', en: 'EmbodiedBench · Manip', zh: 'EmbodiedBench · 机械臂', subEn: 'Franka tabletop planning', subZh: 'Franka 桌面规划控制' },
+  { key: 'vln_ce', group: 'plan', tagEn: 'NAV', tagZh: '连续导航', tagCls: 'plan', bid: 'vln_ce', en: 'VLN-CE', zh: 'VLN-CE 连续导航', subEn: 'Habitat 3D continuous navigation', subZh: 'Habitat 3D 连续视觉语言导航' },
   { key: 'efe_ispatialgym', group: 'plan', tagEn: 'SPATIAL', tagZh: '空间推理', tagCls: 'plan', efeEps: 203, en: 'iSpatialGym', zh: 'iSpatialGym', subEn: '3D spatial geometric reasoning', subZh: '三维空间几何推理操控' },
   { key: 'efe_maniguard', group: 'plan', tagEn: 'SAFETY', tagZh: '安全', tagCls: 'safety', efeEps: 168, en: 'ManiGuard', zh: 'ManiGuard 安全操作', subEn: 'Guarded household manipulation', subZh: '安全约束下的家庭操作' },
   { key: 'efe_robowits', group: 'plan', tagEn: 'REASONING', tagZh: '推理', tagCls: 'plan', efeEps: 135, en: 'RoboWits', zh: 'RoboWits', subEn: 'Commonsense embodied reasoning', subZh: '具身常识与多步推理' }
@@ -1109,7 +1175,7 @@ const I18N = {
     th_think_sub: 'VISUAL REASONING',
     th_act_sub: 'ASSISTANT · CONTROL / TOOL PAYLOAD',
     gal_eye: 'COLLECTED ROBOTS & SIMULATORS',
-    gal_h2: '48 Collected Robots & Simulators. One Unified Format.',
+    gal_h2: '55 Collected Robots & Simulators. One Unified Format.',
     gal_p: 'Every tile is a real camera frame from verified ShareRUA trajectories across 5 real-robot setups and 43 simulation suites covering manipulation, humanoid/dexterous control, navigation, and safety.',
     mv_eye: 'OPEN RUA FLYWHEEL · ANIMATED SHORT',
     mv_h2: 'Lifecycle of a Robot Trajectory: From Lab Drives to an Evolving Open RUA Community',
@@ -1125,6 +1191,9 @@ const I18N = {
     labs_eye: 'OPEN COMMUNITY',
     labs_h2: 'Built Together with the Community',
     labs_all: 'Explore Participating Teams →',
+    cite_eye: 'CITATION',
+    cite_h2: 'Cite ShareRUA',
+    cite_note: 'Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.',
     foot_sub: '· Open Index for Robot-Use Agents',
     foot_hub: 'ShareRUA Data Hub',
     foot_disc: 'Discussions'
@@ -1155,7 +1224,7 @@ const I18N = {
     th_think_sub: '视觉推演与决策依据',
     th_act_sub: 'ASSISTANT · 动作 / 工具输出',
     gal_eye: '真机平台与仿真场景 · COLLECTED COVERAGE',
-    gal_h2: '已收集 48 个真机与仿真场景，统一多轮交互格式',
+    gal_h2: '已收集 55 个真机与仿真场景，统一多轮交互格式',
     gal_p: '每一张画面均取自 ShareRUA 真实轨迹的同步相机帧，覆盖 5 套真机平台与 43 个仿真场景（桌面操作、双臂协同、人形灵巧手、导航与安全）。',
     mv_eye: '社区共创动画短片 · OPEN RUA FLYWHEEL',
     mv_h2: '一条轨迹的生命周期：从散落硬盘，到持续进化开源 RUA 社区',
@@ -1171,6 +1240,9 @@ const I18N = {
     labs_eye: '开源共建社区',
     labs_h2: '与开源社区共同建设',
     labs_all: '查看共建团队与贡献者 →',
+    cite_eye: '学术引用 · BIBTEX',
+    cite_h2: '引用 ShareRUA',
+    cite_note: '若使用了具体某个数据集，请同时引用其在 ShareRUA 卡片上标注的原始论文或仓库。',
     foot_sub: '· 面向 Robot-Use Agent 的开源社区索引',
     foot_hub: 'ShareRUA 数据中心',
     foot_disc: '社区讨论'
@@ -1429,7 +1501,13 @@ function startTheaterLoop(){
   }, 1400);
 }
 
-/* ---------- 48 Collected Robots & Benchmarks Visual Mosaic ---------- */
+/* ---------- Collected Robots & Benchmarks Visual Mosaic ---------- */
+function effectiveDatasetEps(d){
+  const verified = Number(d && d.episodes) || 0;
+  const declared = Number(d && d.declared_total_episodes) || 0;
+  return (d && d.validation_scope === 'sample_verified' && declared > verified) ? declared : verified;
+}
+
 function renderWorlds(){
   const datasets = Array.isArray(LIVE.datasets) ? LIVE.datasets : [];
   const benches = Array.isArray(LIVE.benchmarks) ? LIVE.benchmarks : [];
@@ -1449,7 +1527,7 @@ function renderWorlds(){
     const matched = w.slugs
       ? w.slugs.map(s => bySlug[s]).filter(Boolean)
       : (w.bid ? (byBid[w.bid] || []) : []);
-    let eps = matched.reduce((s, d) => s + Number(d.episodes || 0), 0);
+    let eps = matched.reduce((s, d) => s + effectiveDatasetEps(d), 0);
     if(hasOpenETA && w.openetaEps) eps += w.openetaEps;
     if(hasEFE && w.efeEps) eps += w.efeEps;
     return {
@@ -1465,6 +1543,12 @@ function renderWorlds(){
   });
 
   document.getElementById('stWorlds').textContent = String(liveList.length);
+  const galH2 = document.getElementById('galH2');
+  if(galH2){
+    galH2.textContent = LANG === 'zh'
+      ? `已收集 ${liveList.length} 个真机与仿真场景，统一多轮交互格式`
+      : `${liveList.length} Collected Robots & Simulators. One Unified Format.`;
+  }
   const nReal = liveList.filter(x => x.group === 'real').length;
   const nManip = liveList.filter(x => x.group === 'manip').length;
   const nEmb = liveList.filter(x => x.group === 'embodied').length;
@@ -1503,6 +1587,21 @@ function buildAnimeStage(){
   const svg = document.getElementById('animeSvg');
   if(!svg || !FILM_ENGINE) return;
   svg.innerHTML = FILM_ENGINE.buildStageSvg();
+  // Preload SVG <image> assets with automatic 1-time retry so hidden acts never show a broken placeholder
+  svg.querySelectorAll('image').forEach(im => {
+    const src = im.getAttribute('href') || im.getAttribute('xlink:href');
+    if(!src) return;
+    const loadImg = (attempt) => {
+      const pre = new Image();
+      pre.onload = () => {
+        im.setAttribute('href', src);
+        im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', src);
+      };
+      pre.onerror = () => { if(attempt < 2) setTimeout(() => loadImg(attempt + 1), 300 * (attempt + 1)); };
+      pre.src = attempt === 0 ? src : `${src}?r=${attempt}`;
+    };
+    loadImg(0);
+  });
   syncAnimeSvgLang();
 }
 
@@ -1646,6 +1745,19 @@ function copyStarter(){
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
   else done();
 }
+function copyBibtex(){
+  const el = document.getElementById('bibtexCode');
+  const btn = document.getElementById('copyBibtexBtn');
+  if(!el || !btn) return;
+  const txt = el.textContent || '';
+  const done = () => {
+    btn.classList.add('ok');
+    btn.innerHTML = CHECK_SVG;
+    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = COPY_SVG; }, 1600);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+  else done();
+}
 
 /* ---------- Unified Format Showcase, Roadmap & Symmetric 4-Col Labs ---------- */
 function syncFormatMedia(){
@@ -1694,6 +1806,36 @@ function renderExtras(){
       subZh: '香港科技大学',
       href: 'https://vni.ust.hk/',
       title: 'HKUST Von Neumann Institute (vni.ust.hk)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/hkust_crest.svg',
+      nameEn: 'HKUST(GZ)',
+      nameZh: '香港科技大学（广州）',
+      subEn: 'Guangzhou',
+      subZh: 'HKUST(GZ)',
+      href: 'https://www.hkust-gz.edu.cn/',
+      title: 'The Hong Kong University of Science and Technology (Guangzhou)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/zju_seal.svg',
+      nameEn: 'Zhejiang University',
+      nameZh: '浙江大学',
+      subEn: 'ZJU',
+      subZh: 'ZJU',
+      href: 'https://www.zju.edu.cn/',
+      title: 'Zhejiang University (ZJU)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/hku_crest.png',
+      nameEn: 'The University of Hong Kong',
+      nameZh: '香港大学',
+      subEn: 'HKU',
+      subZh: 'HKU',
+      href: 'https://www.hku.hk/',
+      title: 'The University of Hong Kong (HKU)'
     },
     {
       type: 'msra',

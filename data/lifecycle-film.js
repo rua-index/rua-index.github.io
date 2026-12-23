@@ -210,7 +210,7 @@
         <rect x="4" y="4" width="338" height="188" rx="20" fill="rgba(22,18,12,.94)" stroke="#fbbf24" stroke-width="2.8"/>
         <!-- Large real robot monitor -->
         <rect x="17" y="17" width="120" height="76" rx="10" fill="#030712" stroke="#fbbf24" stroke-width="1.8"/>
-        <image href="assets/thumbs/real_b3.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
+        <image href="assets/thumbs/real_b3.jpg" xlink:href="assets/thumbs/real_b3.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
         <!-- Top Bold Pill + Mini Arm + Chibi Researcher -->
         <g transform="translate(150,18)">
           <rect x="0" y="0" width="178" height="28" rx="14" fill="rgba(251,191,36,.20)" stroke="rgba(251,191,36,.58)"/>
@@ -246,7 +246,7 @@
         <path d="M18 190 L324 190 L292 216 L216 209 L156 224 L90 210 L44 216 Z" fill="url(#gIsland)" stroke="rgba(168,85,247,.38)" stroke-width="1.6"/>
         <rect x="4" y="4" width="338" height="188" rx="20" fill="rgba(15,23,42,.92)" stroke="rgba(192,132,252,.64)" stroke-width="2.2"/>
         <rect x="17" y="17" width="120" height="76" rx="10" fill="#030712" stroke="#c084fc" stroke-width="1.6"/>
-        <image href="assets/thumbs/efe_dexhand.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
+        <image href="assets/thumbs/efe_dexhand.jpg" xlink:href="assets/thumbs/efe_dexhand.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
         <g transform="translate(150,18)">
           <rect x="0" y="0" width="178" height="28" rx="14" fill="rgba(168,85,247,.22)" stroke="rgba(192,132,252,.52)"/>
           <text x="89" y="18.5" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="900" fill="#e9d5ff" data-en="Lab B · CLI Agent" data-zh="实验室 B · CLI 智能体">Lab B · CLI Agent</text>
@@ -279,7 +279,7 @@
         <path d="M18 190 L324 190 L292 216 L216 209 L156 224 L90 210 L44 216 Z" fill="url(#gIsland)" stroke="rgba(45,212,191,.36)" stroke-width="1.6"/>
         <rect x="4" y="4" width="338" height="188" rx="20" fill="rgba(15,23,42,.92)" stroke="rgba(45,212,191,.62)" stroke-width="2.2"/>
         <rect x="17" y="17" width="120" height="76" rx="10" fill="#030712" stroke="#2dd4bf" stroke-width="1.6"/>
-        <image href="assets/thumbs/robodojo.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
+        <image href="assets/thumbs/robodojo.jpg" xlink:href="assets/thumbs/robodojo.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
         <g transform="translate(150,18)">
           <rect x="0" y="0" width="178" height="28" rx="14" fill="rgba(20,184,166,.22)" stroke="rgba(45,212,191,.52)"/>
           <text x="89" y="18.5" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="900" fill="#99f6e4" data-en="Lab C · Tool / Code" data-zh="实验室 C · 工具 / 代码">Lab C · Tool / Code</text>
@@ -310,7 +310,7 @@
         <path d="M18 190 L324 190 L292 216 L216 209 L156 224 L90 210 L44 216 Z" fill="url(#gIsland)" stroke="rgba(96,165,250,.36)" stroke-width="1.6"/>
         <rect x="4" y="4" width="338" height="188" rx="20" fill="rgba(15,23,42,.92)" stroke="rgba(96,165,250,.62)" stroke-width="2.2"/>
         <rect x="17" y="17" width="120" height="76" rx="10" fill="#030712" stroke="#60a5fa" stroke-width="1.6"/>
-        <image href="assets/thumbs/efe_behavior1k.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
+        <image href="assets/thumbs/efe_behavior1k.jpg" xlink:href="assets/thumbs/efe_behavior1k.jpg" x="18" y="18" width="118" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipIslImg)"/>
         <g transform="translate(150,18)">
           <rect x="0" y="0" width="178" height="28" rx="14" fill="rgba(59,130,246,.22)" stroke="rgba(96,165,250,.52)"/>
           <text x="89" y="18.5" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="900" fill="#bfdbfe" data-en="Lab D · Multi-Sim RL" data-zh="实验室 D · 多仿真评测">Lab D · Multi-Sim RL</text>
@@ -411,7 +411,7 @@
         <g transform="translate(38,${s.y - 46})">
           <rect width="316" height="92" rx="18" fill="${s.hi ? 'rgba(30,22,12,.95)' : 'rgba(13,22,42,.94)'}" stroke="${s.col}" stroke-width="${s.hi ? '2.8' : '2.2'}"/>
           <rect x="9" y="9" width="106" height="74" rx="11" fill="#030712" stroke="${s.col}" stroke-opacity=".68" stroke-width="1.5"/>
-          <image href="${s.img}" x="10" y="10" width="104" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipA1In)"/>
+          <image href="${s.img}" xlink:href="${s.img}" x="10" y="10" width="104" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipA1In)"/>
           <text x="128" y="42" font-family="sans-serif" font-size="16.8" font-weight="900" fill="${s.hi ? '#fef08a' : '#ffffff'}" data-en="${s.en}" data-zh="${s.zh}">${s.en}</text>
           <text x="128" y="68" font-family="sans-serif" font-size="13" font-weight="750" fill="${s.hi ? '#fed7aa' : '#94a3b8'}" data-en="${s.subEn}" data-zh="${s.subZh}">${s.subEn}</text>
         </g>
@@ -489,7 +489,7 @@
         <g id="a1Skill${i}" transform="translate(926,${sk.y - 46})" opacity=".25">
           <rect width="316" height="92" rx="18" fill="rgba(12,20,38,.94)" stroke="${sk.col}" stroke-width="2.4"/>
           <rect x="9" y="9" width="106" height="74" rx="11" fill="#030712" stroke="${sk.col}" stroke-opacity=".68" stroke-width="1.5"/>
-          <image href="${sk.img}" x="10" y="10" width="104" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipHolo)"/>
+          <image href="${sk.img}" xlink:href="${sk.img}" x="10" y="10" width="104" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipHolo)"/>
           <text x="128" y="42" font-family="sans-serif" font-size="17" font-weight="900" fill="#ffffff" data-en="${sk.en}" data-zh="${sk.zh}">${sk.en}</text>
           <text x="128" y="68" font-family="sans-serif" font-size="13" font-weight="750" fill="${sk.col}" data-en="${sk.subEn}" data-zh="${sk.subZh}">${sk.subEn}</text>
         </g>
