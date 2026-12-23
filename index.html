@@ -695,6 +695,23 @@ code,pre{font-family:var(--mono)}
   font:650 17px "Segoe UI",system-ui,-apple-system,sans-serif;
   color:#5e5e5e;letter-spacing:-.015em;white-space:nowrap;
 }
+.logo-card.join-card{
+  background:linear-gradient(135deg,rgba(37,99,235,.045),rgba(20,184,166,.055));
+  border:1.5px dashed rgba(37,99,235,.36);
+  box-shadow:none;
+}
+.logo-card.join-card:hover{
+  background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(20,184,166,.10));
+  border-color:rgba(37,99,235,.62);
+}
+.logo-join-ico{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.26);
+  color:var(--blue);font:700 22px/1 var(--sans);
+}
+.logo-card.join-card .logo-name{color:var(--blue)}
+.logo-card.join-card .logo-sub{color:#0f766e;font-weight:650}
 
 /* Citation / BibTeX */
 .cite-sec{
@@ -1795,7 +1812,7 @@ function renderExtras(){
       </div>
     </div>`).join('');
 
-  // Official Logo Wall — each card links directly to its own official homepage / GitHub org
+  // Official Logo Wall — VNI (HKUST) & HKUST(GZ) separated cleanly, plus "+ Your Lab" community invite card
   const INSTITUTION_CARDS = [
     {
       type: 'inst_sub',
@@ -1806,36 +1823,6 @@ function renderExtras(){
       subZh: '香港科技大学',
       href: 'https://vni.ust.hk/',
       title: 'HKUST Von Neumann Institute (vni.ust.hk)'
-    },
-    {
-      type: 'inst_sub',
-      seal: 'assets/logos/hkust_crest.svg',
-      nameEn: 'HKUST(GZ)',
-      nameZh: '香港科技大学（广州）',
-      subEn: 'Guangzhou',
-      subZh: 'HKUST(GZ)',
-      href: 'https://www.hkust-gz.edu.cn/',
-      title: 'The Hong Kong University of Science and Technology (Guangzhou)'
-    },
-    {
-      type: 'inst_sub',
-      seal: 'assets/logos/zju_seal.svg',
-      nameEn: 'Zhejiang University',
-      nameZh: '浙江大学',
-      subEn: 'ZJU',
-      subZh: 'ZJU',
-      href: 'https://www.zju.edu.cn/',
-      title: 'Zhejiang University (ZJU)'
-    },
-    {
-      type: 'inst_sub',
-      seal: 'assets/logos/hku_crest.png',
-      nameEn: 'The University of Hong Kong',
-      nameZh: '香港大学',
-      subEn: 'HKU',
-      subZh: 'HKU',
-      href: 'https://www.hku.hk/',
-      title: 'The University of Hong Kong (HKU)'
     },
     {
       type: 'msra',
@@ -1853,10 +1840,40 @@ function renderExtras(){
       title: 'MLL Lab · Northwestern University'
     },
     {
+      type: 'inst_sub',
+      seal: 'assets/logos/zju_seal.svg',
+      nameEn: 'Zhejiang University',
+      nameZh: '浙江大学',
+      subEn: 'ZJU',
+      subZh: 'ZJU',
+      href: 'https://www.zju.edu.cn/',
+      title: 'Zhejiang University (ZJU)'
+    },
+    {
       type: 'full',
       img: 'assets/logos/sii.svg',
       href: 'https://www.sii.edu.cn/',
       title: 'Shanghai Innovation Institute (SII)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/hkust_crest.svg',
+      nameEn: 'HKUST(GZ)',
+      nameZh: '香港科技大学（广州）',
+      subEn: 'Guangzhou',
+      subZh: 'HKUST(GZ)',
+      href: 'https://www.hkust-gz.edu.cn/',
+      title: 'The Hong Kong University of Science and Technology (Guangzhou)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/hku_crest.png',
+      nameEn: 'The University of Hong Kong',
+      nameZh: '香港大学',
+      subEn: 'HKU',
+      subZh: 'HKU',
+      href: 'https://www.hku.hk/',
+      title: 'The University of Hong Kong (HKU)'
     },
     {
       type: 'inst_sub',
@@ -1875,11 +1892,31 @@ function renderExtras(){
       name: 'starVLA Community',
       href: 'https://github.com/starVLA',
       title: 'starVLA Community'
+    },
+    {
+      type: 'join',
+      nameEn: 'Your Lab / Team',
+      nameZh: '你的实验室 / 团队',
+      subEn: 'Share Your Trajectories →',
+      subZh: '欢迎加入社区共建 →',
+      href: portalHref('#contribute'),
+      title: 'Join RUA-Index & ShareRUA Community'
     }
   ];
 
   const cards = INSTITUTION_CARDS.map(item => {
     const ext = ' target="_blank" rel="noopener"';
+    if(item.type === 'join'){
+      const joinExt = IS_HF_SPACE ? ext : '';
+      return `
+        <a class="logo-card join-card" href="${esc(item.href)}"${joinExt} title="${esc(item.title)}">
+          <span class="logo-join-ico" aria-hidden="true">+</span>
+          <div class="logo-meta">
+            <div class="logo-name">${esc(LANG === 'zh' ? item.nameZh : item.nameEn)}</div>
+            <div class="logo-sub">${esc(LANG === 'zh' ? item.subZh : item.subEn)}</div>
+          </div>
+        </a>`;
+    }
     if(item.type === 'inst_sub'){
       const imgStyle = item.wideSeal ? ' style="height:34px;max-width:66px"' : '';
       return `
