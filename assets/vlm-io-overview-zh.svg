@@ -41,9 +41,8 @@
   <rect width="1600" height="900" fill="url(#dotGrid)"/>
 
   <!-- Header -->
-  <g><rect x="48.0" y="26.0" width="334.0" height="28.0" rx="14.0" fill="#edf3ff" stroke="#b6cffd" stroke-width="1.25"/><text x="215.0" y="44.2" class="mono" font-size="12.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">ShareRUA · Unified Superset Chat-JSON (v2)</text></g>
-  <text x="48" y="88" class="ui" font-size="29" font-weight="700" fill="#121b2d" letter-spacing="-0.3">从 VLM 输入与输出视角看 ShareRUA 数据边界</text>
-  <text x="48" y="116" class="ui" font-size="14.5" font-weight="400" fill="#425068">一套统一超集信封同时兼容 Direct Action / Tool-Calling / Code-as-Policies / CLI Agent / 分层 Harness，100% 兼容旧版数据</text>
+  <text x="48" y="68" class="ui" font-size="30" font-weight="700" fill="#121b2d" letter-spacing="-0.3">从 VLM 输入与输出视角看 ShareRUA 数据边界</text>
+  <text x="48" y="102" class="ui" font-size="14.5" font-weight="400" fill="#425068">基于标准 VLM 多模态对话与 HF Parquet 格式，统一兼容 Direct Action / Tool-Calling / Code-as-Policies / CLI Agent / 分层 Harness</text>
 
   <!-- ==================== LEFT COLUMN: VLM INPUT ==================== -->
   <g filter="url(#cardShadow)">
@@ -122,7 +121,7 @@
 
   <!-- Input Card 3: tool receipts & active vision -->
   <rect x="64" y="494" width="534" height="150" rx="11" fill="#fff8e5" stroke="#f9d686" stroke-width="1.4"/>
-  <g><rect x="78.0" y="505.0" width="304.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#f9d686" stroke-width="1.25"/><text x="230.0" y="521.1" class="ui" font-size="12.0" font-weight="700" fill="#b45309" text-anchor="middle">tool · 工具回执 &amp; 主动视觉 (新增原生支持)</text></g>
+  <g><rect x="78.0" y="505.0" width="216.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#f9d686" stroke-width="1.25"/><text x="186.0" y="521.1" class="ui" font-size="12.0" font-weight="700" fill="#b45309" text-anchor="middle">tool · 工具回执 &amp; 主动视觉</text></g>
   
   <g>
     <clipPath id="clipZoom">
@@ -270,8 +269,8 @@
   <text x="562.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">episode_id + window_index (切窗去重) · parent_uid · derived_from (双视图互链)</text>
   </g>  <line x1="1042" y1="794" x2="1042" y2="854" stroke="#ddd0fe" stroke-width="1.2"/>
   <g>
-    <text x="1056" y="809" class="ui" font-size="13.4" font-weight="700" fill="#6d28d9">Parquet v2 · 5 个可空增量列</text>
+    <text x="1056" y="809" class="ui" font-size="13.4" font-weight="700" fill="#6d28d9">Hugging Face Parquet · 统一分片</text>
     <text x="1056.0" y="830.0" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">tools_json + 消息级 reasoning_content / tool_calls_json / tool_call_id / name</text>
-  <text x="1056.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">旧版 Direct Action 全填 null，100% 兼容 + Hugging Face Viewer 缩略图直出</text>
+  <text x="1056.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">Direct Action 可选列填 null，原生支持 Hugging Face Viewer 缩略图直出</text>
   </g>
 </svg>

@@ -41,9 +41,8 @@
   <rect width="1600" height="900" fill="url(#dotGrid)"/>
 
   <!-- Header -->
-  <g><rect x="48.0" y="26.0" width="334.0" height="28.0" rx="14.0" fill="#edf3ff" stroke="#b6cffd" stroke-width="1.25"/><text x="215.0" y="44.2" class="mono" font-size="12.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">ShareRUA · Unified Superset Chat-JSON (v2)</text></g>
-  <text x="48" y="88" class="ui" font-size="29" font-weight="700" fill="#121b2d" letter-spacing="-0.3">ShareRUA Data Boundaries: What Enters &amp; Exits the VLM</text>
-  <text x="48" y="116" class="ui" font-size="14.5" font-weight="400" fill="#425068">One backward-compatible envelope spanning Direct Actions, Tool-Calling / MCP, Code-as-Policies, CLI Agents, and Harnesses</text>
+  <text x="48" y="68" class="ui" font-size="30" font-weight="700" fill="#121b2d" letter-spacing="-0.3">ShareRUA Data Boundaries: What Enters &amp; Exits the VLM</text>
+  <text x="48" y="102" class="ui" font-size="14.5" font-weight="400" fill="#425068">Built on standard VLM chat &amp; Hugging Face Parquet formats, covering Direct Actions, Tool-Calling / MCP, Code-as-Policies, CLI Agents, and Harnesses</text>
 
   <!-- ==================== LEFT COLUMN: VLM INPUT ==================== -->
   <g filter="url(#cardShadow)">
@@ -122,7 +121,7 @@
 
   <!-- Input Card 3: tool receipts & active vision -->
   <rect x="64" y="494" width="534" height="150" rx="11" fill="#fff8e5" stroke="#f9d686" stroke-width="1.4"/>
-  <g><rect x="78.0" y="505.0" width="344.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#f9d686" stroke-width="1.25"/><text x="250.0" y="521.1" class="ui" font-size="12.0" font-weight="700" fill="#b45309" text-anchor="middle">tool · Tool Receipts &amp; Active Vision (Native v2)</text></g>
+  <g><rect x="78.0" y="505.0" width="256.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#f9d686" stroke-width="1.25"/><text x="206.0" y="521.1" class="ui" font-size="12.0" font-weight="700" fill="#b45309" text-anchor="middle">tool · Tool Receipts &amp; Active Vision</text></g>
   
   <g>
     <clipPath id="clipZoom">
@@ -271,8 +270,8 @@
   <text x="562.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">episode_id + window_index (dedup) · parent_uid (subagents) · derived_from</text>
   </g>  <line x1="1042" y1="794" x2="1042" y2="854" stroke="#ddd0fe" stroke-width="1.2"/>
   <g>
-    <text x="1056" y="809" class="ui" font-size="13.4" font-weight="700" fill="#6d28d9">Parquet v2 · 5 Nullable Columns</text>
+    <text x="1056" y="809" class="ui" font-size="13.4" font-weight="700" fill="#6d28d9">Hugging Face Parquet · Unified Shards</text>
     <text x="1056.0" y="830.0" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">tools_json + per-message reasoning_content / tool_calls_json / tool_call_id / name</text>
-  <text x="1056.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">All null for v1 Direct Action: 100% compatible + Hugging Face Viewer thumbnails</text>
+  <text x="1056.0" y="849.5" class="ui" font-size="11.0" font-weight="400" fill="#425068" text-anchor="start">Optional fields stay null for Direct Action; native Hugging Face Viewer thumbnails</text>
   </g>
 </svg>
