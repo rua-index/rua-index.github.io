@@ -509,10 +509,10 @@ code,pre{font-family:var(--mono)}
   background:linear-gradient(180deg,transparent 0%,rgba(5,9,20,.78) 45%,rgba(5,9,20,.96) 100%);
 }
 .cinema-sub-txt{
-  display:inline-block;max-width:960px;margin:0;
-  font-size:clamp(13.5px,1.42vw,16.5px);font-weight:650;line-height:1.48;color:#f8fafc;
+  display:inline-block;max-width:1040px;margin:0;
+  font-size:clamp(15px,1.62vw,19.5px);font-weight:700;line-height:1.42;color:#ffffff;
   letter-spacing:.01em;
-  text-shadow:0 2px 12px rgba(0,0,0,.92);
+  text-shadow:0 2px 14px rgba(0,0,0,.95);
 }
 @media(max-width:640px){
   .cinema-viewport{aspect-ratio:16/10}
@@ -522,7 +522,7 @@ code,pre{font-family:var(--mono)}
 /* Film Scrubber & Controls */
 .cinema-scrubber{
   position:relative;height:8px;background:rgba(255,255,255,.08);cursor:pointer;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
 }
 .scrub-seg{position:relative;background:rgba(255,255,255,.07);overflow:hidden}
 .scrub-fill{
@@ -894,8 +894,6 @@ code,pre{font-family:var(--mono)}
           <div class="scrub-seg"><div class="scrub-fill" id="sf0"></div></div>
           <div class="scrub-seg"><div class="scrub-fill" id="sf1"></div></div>
           <div class="scrub-seg"><div class="scrub-fill" id="sf2"></div></div>
-          <div class="scrub-seg"><div class="scrub-fill" id="sf3"></div></div>
-          <div class="scrub-seg"><div class="scrub-fill" id="sf4"></div></div>
         </div>
         <div class="cinema-bar">
           <div class="mc-chapters" id="mcChapters"></div>
@@ -1013,11 +1011,11 @@ let TH_PLAYING = PARAM_EX === null;
 let TH_TIMER = null;
 let MOVIE_PLAYING = PARAM_SCENE === null && PARAM_FILM_T === null;
 const FILM_ENGINE = window.RUA_LIFECYCLE_FILM;
-const FILM_TOTAL = FILM_ENGINE ? FILM_ENGINE.FILM_TOTAL : 36.0;
-const FILM_ACT_STARTS = FILM_ENGINE ? FILM_ENGINE.ACT_TIMINGS.map(a => a.start) : [0, 7, 14, 21, 28];
+const FILM_TOTAL = FILM_ENGINE ? FILM_ENGINE.FILM_TOTAL : 27.0;
+const FILM_ACT_STARTS = FILM_ENGINE ? FILM_ENGINE.ACT_TIMINGS.map(a => a.start) : [0, 9, 16.5];
 let FILM_TIME = PARAM_FILM_T !== null
   ? Math.max(0, Math.min(FILM_TOTAL - 0.01, parseFloat(PARAM_FILM_T) || 0))
-  : (PARAM_SCENE !== null ? (FILM_ACT_STARTS[Math.max(0, Math.min(4, (parseInt(PARAM_SCENE, 10) || 1) - 1))] + 3.5) : 0);
+  : (PARAM_SCENE !== null ? (FILM_ACT_STARTS[Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, (parseInt(PARAM_SCENE, 10) || 1) - 1))] + 3.5) : 0);
 let FILM_SPEED = 1.0;
 let FILM_RAF = null;
 let FILM_LAST_TS = null;
@@ -1519,9 +1517,10 @@ function syncAnimeSvgLang(){
 function updateFilmFrame(totalSec){
   if(!FILM_ENGINE) return;
   const st = FILM_ENGINE.updateKinematics(totalSec);
-  const { tWrap, actIdx, localT, beatIdx, finaleAlpha } = st;
+  const { tWrap, actIdx, localT, beatIdx } = st;
+  const actCount = FILM_ENGINE.FILM_ACTS.length;
 
-  for(let i = 0; i < 5; i++){
+  for(let i = 0; i < actCount; i++){
     const sf = document.getElementById('sf' + i);
     if(!sf) continue;
     const pct = i < actIdx ? 100 : (i > actIdx ? 0 : localT * 100);
@@ -1532,7 +1531,8 @@ function updateFilmFrame(totalSec){
     const s = Math.floor(tWrap);
     tc.textContent = `00:${String(s).padStart(2,'0')} / 00:${String(Math.round(FILM_TOTAL)).padStart(2,'0')}`;
   }
-  const hudOp = tWrap >= 34.8 ? clamp01(1 - (tWrap - 34.8) / 0.35).toFixed(3) : '1';
+  const finaleStart = FILM_TOTAL - 3.0;
+  const hudOp = tWrap >= finaleStart ? clamp01(1 - (tWrap - finaleStart) / 0.35).toFixed(3) : '1';
   const subBar = document.querySelector('.cinema-subbar');
   if(subBar) subBar.style.opacity = hudOp;
   const hudBar = document.querySelector('.cinema-hud');
@@ -1547,7 +1547,7 @@ function updateFilmFrame(totalSec){
 function renderMovieUI(){
   if(!FILM_ENGINE) return;
   const acts = FILM_ENGINE.FILM_ACTS;
-  const idx = Math.max(0, Math.min(4, FILM_ACTIVE_ACT >= 0 ? FILM_ACTIVE_ACT : 0));
+  const idx = Math.max(0, Math.min(acts.length - 1, FILM_ACTIVE_ACT >= 0 ? FILM_ACTIVE_ACT : 0));
   const bIdx = Math.max(0, Math.min(1, FILM_ACTIVE_BEAT >= 0 ? FILM_ACTIVE_BEAT : 0));
   const act = acts[idx];
   const badge = document.getElementById('filmActBadge');
@@ -1582,7 +1582,7 @@ function renderMovie(){
 }
 
 function selectScene(i){
-  const idx = Math.max(0, Math.min(4, i));
+  const idx = Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, i));
   FILM_TIME = FILM_ACT_STARTS[idx] + 0.5;
   FILM_ACTIVE_ACT = -1;
   FILM_ACTIVE_BEAT = -1;
