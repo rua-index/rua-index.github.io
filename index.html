@@ -1793,11 +1793,11 @@ function renderExtras(){
   const eco = LANG === 'zh' ? [
     [true, '● 现已开放', '01 · Data · ShareRUA', '汇聚真机与仿真多轮交互轨迹的开放数据池，含统一契约、自动化防泄露校验与在线逐帧检视。', '进入 ShareRUA 数据中心 →', portalHref('#explore'), IS_HF_SPACE],
     [false, 'COMING SOON', '02 · Environments · Env Hub', '共建开放的机器人仿真环境与 Real2Sim 资产库，涵盖高保真交互场景、物理资产与标准化评测环境。', '参与环境资产共建 ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
-    [false, 'COMING SOON', '03 · Models · Model Hub', '收录基于开放轨迹训练的 Robot-Use Agent 基线权重、微调配方与真机/仿真透明评测报告。', '参考训练框架 StarRUA ↗', 'https://github.com/starVLA/starVLA/tree/main/starRUA', true]
+    [false, 'COMING SOON', '03 · Models · Model Hub', '收录基于开放轨迹训练的 Robot-Use Agent 基线权重、微调配方与真机/仿真透明评测报告。', '参考训练框架 StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
   ] : [
     [true, '● LIVE NOW', '01 · Data · ShareRUA', 'Open commons pooling real-robot and simulation multi-turn trajectories with physical contracts, automated leakage checks, and live previews.', 'Enter ShareRUA Data Hub →', portalHref('#explore'), IS_HF_SPACE],
     [false, 'COMING SOON', '02 · Environments · Env Hub', 'Open library of Real2Sim digital twins, interactive robot scenes, physical assets, and standardized simulation environments.', 'Contribute Env Assets ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
-    [false, 'COMING SOON', '03 · Models · Model Hub', 'Open index of Robot-Use Agent checkpoints, fine-tuning recipes trained on community trajectories, and transparent eval tracks.', 'Reference Trainer: StarRUA ↗', 'https://github.com/starVLA/starVLA/tree/main/starRUA', true]
+    [false, 'COMING SOON', '03 · Models · Model Hub', 'Open index of Robot-Use Agent checkpoints, fine-tuning recipes trained on community trajectories, and transparent eval tracks.', 'Reference Trainer: StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
   ];
   document.getElementById('ecoGrid').innerHTML = eco.map(([live, b, t, d, lk, href, ext], idx) => `
     <div class="eco-card ${live ? 'live' : ''}">
