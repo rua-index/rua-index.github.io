@@ -140,6 +140,7 @@ code,pre{font-family:var(--mono)}
   text-align:left;border-radius:12px;background:var(--void2);
 }
 .reel-frame img{width:100%;height:100%;display:block;object-fit:cover}
+[data-scene="custom_franka_gello"] img{object-position:center top}
 .reel-frame:focus-visible{outline-offset:-3px}
 .reel-caption{
   position:absolute;inset:auto 0 0;padding:40px 14px 12px;

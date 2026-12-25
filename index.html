@@ -314,7 +314,7 @@
 </footer>
 
 <script src="data/fallback-snapshot.js?v=20261224"></script>
-<script src="data/visual-assets.js?v=20261224"></script>
+<script src="data/visual-assets.js?v=20261226"></script>
 <script src="data/lifecycle-film.js?v=20261226"></script>
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
@@ -384,7 +384,7 @@ const BENCHMARK_SPECS = [
   { key: 'real_piper', group: 'real', slugs: ['real_piper_codex_agent', 'real_piper_codex_agent_partial'], en: 'AgileX Piper', zh: 'AgileX Piper 真机', subEn: 'Real single-arm · closed-loop agent', subZh: '真机单臂 · 原生闭环推理' },
   { key: 'custom_robocurve', group: 'real', bid: 'custom_robocurve', en: 'RoboCurve', zh: 'RoboCurve 真机双臂', subEn: 'Real bimanual teleop & eval runs', subZh: '真机双臂评测与过程轨迹' },
   { key: 'real_b3', group: 'real', slugs: ['b3-teleop-cotfilling'], en: 'SmartMore B3', zh: '思谋 B3 双臂真机', subEn: 'Real bimanual · 3 views + CoT', subZh: '真机双臂 · 3 视角关键帧推理' },
-  { key: 'real_yam', group: 'real', slugs: ['rua-yam', 'pear-yam-eval', 'pear-yam-partial'], en: 'YAM Bimanual', zh: 'YAM 双臂真机', subEn: 'Real bimanual cup stacking & PEAR', subZh: '真机双臂叠杯与 PEAR 评测' },
+  { key: 'real_yam', group: 'real', slugs: ['rua-yam', 'pear-yam-eval', 'pear-yam-partial'], en: 'YAM Bimanual', zh: 'YAM 双臂真机', subEn: 'Real bimanual block stacking & PEAR', subZh: '真机双臂叠积木与 PEAR 评测' },
   { key: 'custom_franka_gello', group: 'real', slugs: ['yuxin-franka-gello'], en: 'Franka GELLO', zh: 'Franka GELLO 真机', subEn: 'Real single & dual-arm teleop', subZh: '真机单臂 / 双臂遥操作' },
   { key: 'real_droid', group: 'real', slugs: ['rua-datumwell'], en: 'DROID Franka', zh: 'DROID Franka 真机', subEn: 'Real Franka Robotiq · 3 views', subZh: '真机 Franka 3 视角操作' },
   { key: 'custom_rax', group: 'real', bid: 'custom_rax', en: 'RAX · Franka & RB-Y1', zh: 'RAX · Franka / RB-Y1 真机', subEn: 'Real FR3 & RB-Y1 physical trials', subZh: '真机 FR3 与 RB-Y1 移动双臂探索' },
@@ -1410,7 +1410,7 @@ function renderExtras(){
     },
     {
       type: 'inst_sub',
-      seal: 'assets/logos/hku_crest.png',
+      seal: 'assets/logos/hku_crest.webp',
       nameEn: 'The University of Hong Kong',
       nameZh: '香港大学',
       subEn: 'HKU',
@@ -1450,7 +1450,7 @@ function renderExtras(){
     },
     {
       type: 'inst_sub',
-      seal: 'assets/logos/openmoss.png',
+      seal: 'assets/logos/openmoss.webp',
       wideSeal: true,
       nameEn: 'OpenETA Team',
       nameZh: 'OpenETA 团队',
