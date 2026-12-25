@@ -5,826 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUA-Index · Open Index for Robot-Use Agents</title>
 <link rel="icon" type="image/svg+xml" href="assets/rua-index-logo.svg">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulated multi-turn trajectories across 55 robots and simulators via ShareRUA.">
-<style>
-:root{
-  --void:#050811;
-  --void2:#0b1120;
-  --void3:#111a2e;
-  --paper:#f5f4ef;
-  --white:#ffffff;
-  --ink:#0f172a;
-  --ink2:#334155;
-  --muted:#64748b;
-  --line:#e6e4dd;
-  --blue:#3b82f6;
-  --blue2:#2563eb;
-  --teal:#14b8a6;
-  --mint:#2dd4bf;
-  --spark:#fb923c;
-  --green:#10b981;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  --sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--void);color:#f8fafc;
-  font:15px/1.65 var(--sans);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-code,pre{font-family:var(--mono)}
-
-/* Topbar (scrolls naturally with page) */
-.topbar{
-  position:relative;z-index:10;
-  background:rgba(5,8,17,.88);
-  border-bottom:1px solid rgba(255,255,255,.07);
-}
-.topbar-in{
-  max-width:1240px;margin:0 auto;padding:12px 24px;
-  display:flex;justify-content:space-between;align-items:center;gap:14px;
-}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.02em;color:#fff;flex-shrink:0}
-.brand img{width:28px;height:28px;border-radius:7px;display:block;box-shadow:0 4px 12px rgba(37,99,235,.35)}
-.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.nav-pillars{
-  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;
-  padding:4px;border-radius:99px;
-  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
-}
-.nav-pillar{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:13px;font-weight:650;white-space:nowrap;
-  padding:6px 14px;border-radius:99px;border:1px solid transparent;
-  transition:all .16s ease;
-}
-.nav-pillar.active{
-  background:#fff;color:var(--void);font-weight:750;
-  box-shadow:0 4px 14px rgba(255,255,255,.12);
-}
-.nav-pillar.active:hover{background:#e2e8f0;color:var(--void)}
-.nav-dot{
-  width:6.5px;height:6.5px;border-radius:50%;background:var(--green);flex-shrink:0;
-  box-shadow:0 0 0 3px rgba(16,185,129,.22);
-}
-.nav-pillar.soon{
-  color:#64748b;background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.05);
-  cursor:default;user-select:none;
-}
-.nav-soon-tag{
-  font:650 9.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
-  color:#64748b;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.16);
-  padding:3px 7px;border-radius:99px;
-}
-.lang-btn{
-  font-size:13px;font-weight:600;color:#cbd5e1;
-  padding:6.5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;
-  transition:all .16s ease;white-space:nowrap;
-}
-.lang-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
-@media(max-width:740px){
-  .topbar-in{padding:10px 16px;gap:10px}
-  .nav-pillars{padding:3px;gap:4px}
-  .nav-pillar{padding:5px 10px;font-size:12px;gap:5px}
-  .nav-soon-tag{font-size:8.8px;padding:2.5px 5.5px}
-}
-
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-@media(max-width:680px){.wrap{padding:0 16px}}
-
-/* ==================== ACT I: CINEMATIC HERO ==================== */
-.hero{
-  position:relative;overflow:hidden;
-  padding:74px 0 54px;
-  background:
-    radial-gradient(960px 540px at 50% -10%, rgba(37,99,235,.30), transparent 62%),
-    radial-gradient(660px 440px at 88% 20%, rgba(20,184,166,.17), transparent 60%),
-    radial-gradient(560px 380px at 10% 26%, rgba(251,146,60,.09), transparent 62%),
-    var(--void);
-}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(148,163,184,.16) 1px, transparent 1px);
-  background-size:28px 28px;
-  mask-image:radial-gradient(ellipse 74% 58% at 50% 22%, #000 18%, transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 74% 58% at 50% 22%, #000 18%, transparent 100%);
-}
-.hero-copy{max-width:880px;margin:0 auto;text-align:center;position:relative;z-index:2}
-.slate-tag{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:5.5px 15px;border-radius:99px;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-  font:650 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#cbd5e1;
-}
-.rec-dot{
-  width:7px;height:7px;border-radius:50%;background:var(--green);
-  animation:pulseDot 2.2s infinite;
-}
-@keyframes pulseDot{
-  0%{box-shadow:0 0 0 0 rgba(16,185,129,.75)}
-  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
-  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
-}
-.hero h1{
-  margin:22px 0 18px;
-  font-size:clamp(38px,5.5vw,66px);
-  line-height:1.09;letter-spacing:-.035em;font-weight:850;
-  color:#ffffff;
-}
-.hero h1 .grad{
-  background:linear-gradient(104deg,#93c5fd 0%,#5eead4 52%,#fde68a 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-lead{
-  margin:0 auto;max-width:690px;
-  font-size:clamp(15.5px,1.65vw,17.5px);line-height:1.72;color:#94a3b8;
-}
-.hero-lead strong{color:#f8fafc;font-weight:650}
-.hero-acts{
-  margin-top:30px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;
-}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:99px;font-size:14px;font-weight:700;
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#fff;
-  transition:transform .16s ease,background .16s ease,box-shadow .16s ease,border-color .16s ease;
-}
-.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
-.btn.glow{
-  background:linear-gradient(112deg,#2563eb 0%,#0d9488 100%);
-  border-color:rgba(255,255,255,.18);
-  box-shadow:0 14px 36px rgba(37,99,235,.36), inset 0 1px 0 rgba(255,255,255,.26);
-}
-.btn.glow:hover{box-shadow:0 18px 42px rgba(20,184,166,.44);filter:brightness(1.05)}
-.btn.light{background:#fff;color:var(--void);border-color:#fff}
-.btn.light:hover{background:#e2e8f0}
-.btn.dark-line{background:transparent;color:var(--ink);border-color:rgba(15,23,42,.18)}
-.btn.dark-line:hover{background:rgba(15,23,42,.06)}
-.btn.sm{padding:8px 16px;font-size:13px}
-
-/* Kinetic Multi-Robot Cinema Filmstrip */
-.reel-wrap{
-  position:relative;margin-top:48px;z-index:2;
-  mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);
-}
-.reel-track{
-  display:flex;gap:15px;width:max-content;
-  animation:reelScroll 54s linear infinite;
-}
-.reel-wrap:hover .reel-track{animation-play-state:paused}
-@keyframes reelScroll{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-.reel-frame{
-  position:relative;width:286px;height:178px;border-radius:15px;overflow:hidden;
-  flex-shrink:0;background:#0f172a;
-  box-shadow:0 20px 44px rgba(0,0,0,.52);
-  border:1px solid rgba(255,255,255,.11);
-  display:block;
-}
-.reel-frame::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:15px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20);
-}
-.reel-frame img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
-}
-.reel-frame:hover img{transform:scale(1.07)}
-.reel-cap{
-  position:absolute;inset:auto 0 0 0;padding:30px 13px 10px;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,8,17,.90) 100%);
-  display:flex;justify-content:space-between;align-items:flex-end;gap:8px;
-}
-.reel-title{font-size:12.8px;font-weight:750;color:#fff;line-height:1.2}
-.reel-pill{
-  font:700 9.8px var(--mono);padding:2.5px 8px;border-radius:99px;white-space:nowrap;
-  background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(110,231,183,.35);
-}
-.reel-pill.sim{background:rgba(59,130,246,.22);color:#93c5fd;border-color:rgba(147,197,253,.35)}
-
-/* Hero Stats + Collapsible Telemetry Breakdown */
-.hero-stats{
-  position:relative;z-index:2;
-  margin-top:46px;padding-top:30px;border-top:1px solid rgba(255,255,255,.08);
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;
-}
-@media(max-width:780px){.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-.hs-cell{padding:4px 12px;position:relative}
-.hs-cell:not(:last-child)::after{
-  content:"";position:absolute;right:0;top:15%;bottom:15%;width:1px;
-  background:linear-gradient(180deg,transparent,rgba(255,255,255,.12),transparent);
-}
-@media(max-width:780px){.hs-cell::after{display:none}}
-.hs-v{font:800 clamp(26px,3vw,38px)/1.08 var(--mono);letter-spacing:-.035em;color:#fff}
-.hs-k{margin-top:6px;font-size:12.5px;color:#94a3b8;font-weight:550}
-.hs-meta-row{
-  position:relative;z-index:2;
-  margin-top:18px;display:flex;justify-content:center;
-}
-.dash-toggle{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7.5px 16px;border-radius:99px;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);
-  color:#cbd5e1;font-size:12.6px;font-weight:650;
-  transition:all .16s ease;
-}
-.dash-toggle:hover{background:rgba(255,255,255,.10);border-color:rgba(94,234,212,.38);color:#fff}
-.dash-toggle .chev{display:inline-block;transition:transform .2s ease;color:var(--mint)}
-.dash-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-
-.hero-dash{
-  position:relative;z-index:2;
-  display:none;margin-top:18px;
-  grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
-  text-align:left;align-items:stretch;
-}
-.hero-dash.open{display:grid;animation:popIn .24s ease both}
-@media(max-width:980px){.hero-dash{grid-template-columns:1fr}}
-.hd-card{
-  border-radius:16px;padding:18px 20px;
-  background:rgba(15,23,42,.74);
-  border:1px solid rgba(255,255,255,.10);
-  box-shadow:0 18px 42px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
-  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-}
-.hd-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.hd-head h3{margin:0;font-size:13.8px;font-weight:750;color:#f8fafc;letter-spacing:-.01em}
-.hd-head span{font:600 11px var(--mono);color:#64748b}
-.hd-donut-wrap{display:flex;align-items:center;gap:16px}
-.hd-donut-wrap svg{flex-shrink:0}
-.hd-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.hd-leg-row{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  font-size:12px;color:#cbd5e1;line-height:1.3;
-}
-.hd-leg-l{display:inline-flex;align-items:center;gap:7px;min-width:0}
-.hd-leg-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.hd-leg-v{font:650 11.4px var(--mono);color:#e2e8f0;white-space:nowrap}
-.hd-leg-v em{font-style:normal;color:#64748b;margin-left:3px}
-
-/* ==================== ACT II: LIVE TRAJECTORY THEATER ==================== */
-.theater-sec{
-  padding:82px 0;
-  background:
-    radial-gradient(780px 420px at 84% 12%, rgba(20,184,166,.09), transparent 65%),
-    linear-gradient(180deg,var(--void) 0%,var(--void2) 100%);
-  border-top:1px solid rgba(255,255,255,.06);
-}
-.sec-eyebrow{
-  font:700 11px var(--mono);letter-spacing:.11em;text-transform:uppercase;
-  color:var(--mint);margin-bottom:9px;
-}
-.sec-eyebrow.light-ink{color:var(--blue2)}
-.sec-h2{
-  margin:0 0 12px;font-size:clamp(26px,3.3vw,40px);
-  line-height:1.15;letter-spacing:-.03em;font-weight:850;
-}
-.sec-p{margin:0;font-size:15.2px;line-height:1.7;max-width:700px;color:#94a3b8}
-.sec-p.dark{color:var(--ink2)}
-
-.theater-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
-.th-tab{
-  padding:8.5px 16px;border-radius:99px;
-  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);color:#cbd5e1;
-  font-size:13px;font-weight:650;transition:all .16s ease;
-}
-.th-tab:hover{background:rgba(255,255,255,.10);color:#fff}
-.th-tab.on{background:#fff;color:var(--void);border-color:#fff;box-shadow:0 8px 22px rgba(255,255,255,.12)}
-
-.theater-stage{
-  border-radius:22px;overflow:hidden;
-  background:rgba(15,23,42,.86);
-  border:1px solid rgba(255,255,255,.10);
-  box-shadow:0 32px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
-}
-.th-prog{height:2.5px;background:rgba(255,255,255,.06);width:100%}
-.th-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));width:20%;transition:width .35s ease}
-.th-bar{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.07);
-  background:rgba(5,8,17,.58);
-}
-.th-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.th-task{font-size:15px;font-weight:750;color:#fff}
-.th-mode{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:3px 10px;border-radius:99px;
-  font:700 10.6px var(--mono);letter-spacing:.03em;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;
-}
-.th-mode i{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}
-.th-mode.direct{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.45);color:#93c5fd}
-.th-mode.direct i{background:#60a5fa}
-.th-mode.tool{background:rgba(20,184,166,.18);border-color:rgba(45,212,191,.45);color:#5eead4}
-.th-mode.tool i{background:#2dd4bf}
-.th-mode.code{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.45);color:#fde68a}
-.th-mode.code i{background:#fbbf24}
-.th-mode.cli{background:rgba(168,85,247,.18);border-color:rgba(192,132,252,.45);color:#e9d5ff}
-.th-mode.cli i{background:#c084fc}
-.th-sub{font:600 11.8px var(--mono);color:var(--mint);margin-top:4px}
-.th-ctrls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.th-play{
-  padding:6px 14px;border-radius:99px;border:0;
-  background:var(--blue);color:#fff;font-size:12.4px;font-weight:700;
-}
-.th-play:hover{filter:brightness(1.08)}
-.th-step{
-  min-width:30px;height:28px;padding:0 8px;border-radius:7px;
-  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cbd5e1;
-  font:700 11.5px var(--mono);transition:all .14s;
-}
-.th-step:hover{border-color:rgba(255,255,255,.32);color:#fff}
-.th-step.on{background:var(--mint);border-color:var(--mint);color:var(--void)}
-
-.th-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,0.88fr)}
-@media(max-width:920px){.th-grid{grid-template-columns:1fr}}
-.th-cams-pane{padding:20px;background:rgba(5,8,17,.42)}
-.th-cams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.th-cams.c1{grid-template-columns:1fr}
-.th-cams.c3 figure:first-child{grid-column:1/-1}
-.th-cams figure{
-  margin:0;position:relative;border-radius:13px;overflow:hidden;
-  background:#020617;border:1px solid rgba(255,255,255,.10);
-}
-.th-cams img{width:100%;height:192px;object-fit:cover;display:block}
-.th-cams.c1 img{height:340px}
-.th-cams.c3 figure:first-child img{height:248px}
-.th-cams figcaption{
-  position:absolute;left:10px;bottom:9px;
-  font:700 10.5px var(--mono);color:#f8fafc;
-  background:rgba(5,8,17,.74);backdrop-filter:blur(8px);
-  padding:3px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.14);
-}
-
-.th-mind-pane{
-  padding:22px 24px;border-left:1px solid rgba(255,255,255,.07);
-  display:flex;flex-direction:column;gap:15px;justify-content:center;
-}
-@media(max-width:920px){.th-mind-pane{border-left:0;border-top:1px solid rgba(255,255,255,.07)}}
-.mind-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
-.mind-pill{
-  font:700 10.5px var(--mono);padding:2.5px 8px;border-radius:6px;letter-spacing:.04em;
-}
-.mind-pill.goal{background:rgba(251,146,60,.18);color:#fdba74;border:1px solid rgba(251,146,60,.34)}
-.mind-pill.think{background:rgba(59,130,246,.22);color:#93c5fd;border:1px solid rgba(96,165,250,.32)}
-.mind-pill.act{background:rgba(16,185,129,.20);color:#6ee7b7;border:1px solid rgba(52,211,153,.32)}
-.mind-sub{font:600 11px var(--mono);color:#94a3b8;letter-spacing:.04em;text-transform:uppercase}
-.goal-box{
-  padding:12px 15px;border-radius:12px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
-  color:#f8fafc;font-size:13.8px;font-weight:650;line-height:1.5;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-}
-.goal-meta{font:600 11px var(--mono);color:#94a3b8}
-.think-box{
-  padding:14px 16px;border-radius:13px;
-  background:rgba(59,130,246,.09);border:1px solid rgba(96,165,250,.22);
-  color:#e2e8f0;font-size:13.6px;line-height:1.68;
-}
-.act-box{
-  margin:0;padding:13px 14px;border-radius:13px;
-  background:rgba(16,185,129,.08);border:1px solid rgba(52,211,153,.24);
-  color:#a7f3d0;font:11.6px/1.62 var(--mono);
-  white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;
-}
-.th-foot{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:14px 22px;border-top:1px solid rgba(255,255,255,.07);
-  background:rgba(5,8,17,.58);font-size:12.8px;color:#94a3b8;
-}
-
-/* ==================== ACT III: COLLECTED ROBOTS & BENCHMARKS MOSAIC ==================== */
-.gallery-sec{padding:86px 0;background:var(--paper);color:var(--ink)}
-.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
-.gal-filters{display:flex;gap:7px;flex-wrap:wrap}
-.gf-btn{
-  padding:7px 14px;border-radius:99px;border:1px solid rgba(15,23,42,.13);
-  background:#fff;color:var(--ink2);font-size:12.6px;font-weight:650;transition:all .15s;
-}
-.gf-btn:hover{border-color:var(--ink);color:var(--ink)}
-.gf-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
-
-.gal-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-@media(max-width:1160px){.gal-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}}
-@media(max-width:780px){.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
-@media(max-width:520px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-
-.world-tile{
-  position:relative;border-radius:13px;overflow:hidden;
-  aspect-ratio:16/10.8;background:#0f172a;display:block;
-  box-shadow:0 8px 22px rgba(15,23,42,.10);
-  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease;
-}
-.world-tile::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:13px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
-}
-.world-tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.20)}
-.world-tile img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
-}
-.world-tile:hover img{transform:scale(1.07)}
-.wt-top{
-  position:absolute;top:7px;left:7px;right:7px;z-index:2;
-  display:flex;justify-content:space-between;align-items:center;gap:4px;
-}
-.wt-domain{
-  font:700 8.8px var(--mono);letter-spacing:.05em;text-transform:uppercase;
-  padding:2.5px 7px;border-radius:99px;backdrop-filter:blur(8px);
-  background:rgba(5,8,17,.70);color:#e2e8f0;border:1px solid rgba(255,255,255,.18);
-}
-.wt-domain.real{background:rgba(5,150,105,.88);color:#fff;border-color:rgba(167,243,208,.45)}
-.wt-domain.embodied{background:rgba(124,58,237,.84);color:#f3e8ff;border-color:rgba(216,180,254,.40)}
-.wt-domain.dex{background:rgba(217,119,6,.86);color:#fef3c7;border-color:rgba(253,230,138,.42)}
-.wt-domain.loco{background:rgba(37,99,235,.86);color:#dbeafe;border-color:rgba(147,197,253,.42)}
-.wt-domain.plan{background:rgba(14,116,144,.86);color:#ecfeff;border-color:rgba(165,243,252,.40)}
-.wt-domain.safety{background:rgba(190,24,93,.84);color:#fce7f3;border-color:rgba(249,168,212,.40)}
-.wt-eps{
-  font:700 9.6px var(--mono);padding:2.5px 7px;border-radius:99px;
-  background:rgba(5,8,17,.76);color:#f8fafc;
-  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
-  white-space:nowrap;
-}
-.wt-bot{
-  position:absolute;inset:auto 0 0 0;z-index:2;
-  padding:32px 10px 9px;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,8,17,.74) 48%,rgba(5,8,17,.96) 100%);
-  color:#fff;
-}
-.wt-name{font-size:12.6px;font-weight:800;line-height:1.22;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wt-sub{font-size:10.4px;color:#cbd5e1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* ==================== ACT IV: CONTINUOUS ANIME SHORT FILM ==================== */
-.movie-sec{
-  padding:88px 0;background:#fff;color:var(--ink);
-  border-top:1px solid var(--line);
-}
-.cinema-shell{
-  margin-top:28px;border-radius:22px;overflow:hidden;
-  background:#050914;
-  border:1px solid rgba(15,23,42,.18);
-  box-shadow:0 30px 76px rgba(15,23,42,.20);
-  color:#f8fafc;
-}
-.cinema-viewport{
-  position:relative;width:100%;aspect-ratio:16/9;min-height:320px;
-  background:#050b19;
-  overflow:hidden;
-}
-.cinema-viewport svg{
-  position:absolute;inset:0;width:100%;height:100%;display:block;
-}
-.cinema-hud{
-  position:absolute;top:14px;left:18px;right:18px;z-index:5;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;
-}
-.ch-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:5px 13px;border-radius:99px;
-  background:rgba(5,9,20,.72);backdrop-filter:blur(10px);
-  border:1px solid rgba(94,234,212,.28);
-  font:700 11px var(--mono);letter-spacing:.06em;color:#5eead4;
-}
-.ch-dot{width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulseDot 2s infinite}
-.ch-time{
-  padding:4.5px 11px;border-radius:99px;
-  background:rgba(5,9,20,.72);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.12);
-  font:650 11px var(--mono);color:#cbd5e1;
-}
-.cinema-subbar{
-  position:absolute;left:0;right:0;bottom:0;z-index:5;
-  padding:28px 34px 18px;text-align:center;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,9,20,.78) 45%,rgba(5,9,20,.96) 100%);
-}
-.cinema-sub-txt{
-  display:inline-block;max-width:1040px;margin:0;
-  font-size:clamp(15px,1.62vw,19.5px);font-weight:700;line-height:1.42;color:#ffffff;
-  letter-spacing:.01em;
-  text-shadow:0 2px 14px rgba(0,0,0,.95);
-}
-@media(max-width:640px){
-  .cinema-viewport{aspect-ratio:16/10}
-  .cinema-subbar{padding:16px 14px 10px}
-}
-
-/* Film Scrubber & Controls */
-.cinema-scrubber{
-  position:relative;height:8px;background:rgba(255,255,255,.08);cursor:pointer;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
-}
-.scrub-seg{position:relative;background:rgba(255,255,255,.07);overflow:hidden}
-.scrub-fill{
-  position:absolute;inset:0 auto 0 0;width:0%;
-  background:linear-gradient(90deg,#3b82f6,#2dd4bf);
-}
-.cinema-bar{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:13px 20px;background:#080e1d;border-top:1px solid rgba(255,255,255,.07);
-}
-.mc-chapters{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-.mc-btn{
-  padding:6.5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.035);color:#cbd5e1;font-size:12.2px;font-weight:650;transition:all .16s;
-}
-.mc-btn:hover{background:rgba(255,255,255,.10);color:#fff}
-.mc-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.4)}
-.mc-ctrls{display:flex;align-items:center;gap:7px}
-.mc-play{
-  padding:6.5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.08);color:#fff;font-size:12.2px;font-weight:700;
-}
-.mc-play:hover{background:rgba(255,255,255,.16)}
-.cinema-cta-strip{
-  display:flex;align-items:center;
-  padding:12px 20px;background:#050812;border-top:1px solid rgba(255,255,255,.06);
-}
-.cta-cmd-pill{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  font:550 12.2px var(--mono);color:#5eead4;
-  background:rgba(20,184,166,.08);border:1px solid rgba(45,212,191,.22);
-  padding:7px 8px 7px 14px;border-radius:11px;
-}
-.cta-cmd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cta-copy-ico{
-  flex-shrink:0;width:30px;height:30px;border-radius:8px;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid rgba(45,212,191,.25);background:rgba(255,255,255,.05);
-  color:#99f6e4;transition:all .16s ease;
-}
-.cta-copy-ico:hover{background:rgba(45,212,191,.18);border-color:rgba(94,234,212,.55);color:#fff}
-.cta-copy-ico.ok{background:rgba(16,185,129,.22);border-color:#34d399;color:#6ee7b7}
-
-@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
-@keyframes popIn{0%{transform:scale(.96);opacity:.3}100%{transform:scale(1);opacity:1}}
-.anim-eye{transform-box:fill-box;transform-origin:center;animation:blink 3.8s infinite}
-
-/* Unified Data Format Showcase below Cartoon Player */
-.format-box{
-  margin-top:42px;border-radius:20px;overflow:hidden;
-  background:#f8fafc;border:1px solid rgba(15,23,42,.12);
-  box-shadow:0 20px 52px rgba(15,23,42,.09);
-}
-.format-bar{
-  padding:14px 22px;background:#0f172a;color:#f8fafc;
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-.format-title{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:750;color:#fff}
-.format-tag{
-  font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;
-  color:#5eead4;background:rgba(20,184,166,.16);border:1px solid rgba(45,212,191,.32);
-  padding:3px 9px;border-radius:99px;
-}
-.format-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fmt-spec-link{color:#5eead4;font-size:12.8px;font-weight:700}
-.fmt-spec-link:hover{color:#fff}
-.format-stage{position:relative;width:100%;aspect-ratio:16/9;background:#f6f8fc}
-.format-stage img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#f6f8fc;
-}
-
-/* ==================== ACT V: ROADMAP & SYMMETRIC LABS ==================== */
-.eco-sec{
-  padding:82px 0;
-  background:
-    radial-gradient(760px 380px at 18% 0%, rgba(37,99,235,.22), transparent 62%),
-    var(--void);
-  color:#fff;
-}
-.eco-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:30px}
-@media(max-width:920px){.eco-grid{grid-template-columns:1fr}}
-.eco-card{
-  border-radius:18px;padding:26px;
-  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);
-  display:flex;flex-direction:column;gap:12px;
-  transition:border-color .18s ease,transform .18s ease;
-}
-.eco-card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
-.eco-card.live{
-  background:linear-gradient(145deg,rgba(37,99,235,.24) 0%,rgba(13,148,136,.16) 100%);
-  border-color:rgba(96,165,250,.45);
-  box-shadow:0 18px 44px rgba(37,99,235,.16);
-}
-.eco-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.eco-badge{
-  font:700 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;
-  padding:4px 10px;border-radius:99px;
-}
-.eco-badge.live{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(110,231,183,.4)}
-.eco-badge.soon{background:rgba(255,255,255,.08);color:#94a3b8;border:1px solid rgba(255,255,255,.12)}
-.eco-ico{width:28px;height:28px;opacity:.88}
-.eco-card h3{margin:2px 0 0;font-size:20.5px;font-weight:800;letter-spacing:-.02em}
-.eco-card p{margin:0;font-size:14px;color:#cbd5e1;line-height:1.66}
-.eco-foot{margin-top:auto;padding-top:10px}
-
-/* ==================== ACT VI: PARTICIPATING INSTITUTIONS & FLOWING LOGO WALL ==================== */
-.labs-sec{
-  padding:74px 0 82px;
-  background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%);
-  color:var(--ink);
-  border-top:1px solid var(--line);
-}
-.labs-head{
-  display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;
-  margin-bottom:32px;
-}
-.labs-more{
-  color:var(--blue);font-size:14px;font-weight:750;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:6px;
-}
-.labs-more:hover{color:var(--teal)}
-.logo-wall{
-  position:relative;overflow:hidden;padding:8px 0;
-  mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
-}
-.logo-track{
-  display:flex;gap:16px;width:max-content;
-  animation:logoWallScroll 46s linear infinite;
-}
-.logo-wall:hover .logo-track{animation-play-state:paused}
-@keyframes logoWallScroll{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-.logo-card{
-  flex:0 0 auto;min-width:196px;height:84px;padding:0 28px;border-radius:16px;
-  background:#fff;border:1px solid rgba(15,23,42,.08);
-  box-shadow:0 6px 20px rgba(15,23,42,.04);
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.logo-card:hover{
-  transform:translateY(-2px);border-color:rgba(37,99,235,.28);
-  box-shadow:0 12px 28px rgba(15,23,42,.08);
-}
-.logo-full-img{
-  height:44px;width:auto;max-width:210px;object-fit:contain;display:block;
-}
-.logo-tall-img{
-  height:56px;width:auto;max-width:168px;object-fit:contain;display:block;
-}
-.logo-combo{
-  display:flex;align-items:center;gap:10px;
-}
-.logo-seal-img{
-  height:42px;width:auto;max-width:46px;object-fit:contain;display:block;flex-shrink:0;
-}
-.logo-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
-.logo-name{
-  font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.015em;
-  line-height:1.2;white-space:nowrap;
-}
-.logo-sub{
-  font-size:12px;font-weight:550;color:#64748b;
-  line-height:1.25;white-space:nowrap;
-}
-.logo-ms-word{
-  font:650 17px "Segoe UI",system-ui,-apple-system,sans-serif;
-  color:#5e5e5e;letter-spacing:-.015em;white-space:nowrap;
-}
-.logo-card.join-card{
-  background:linear-gradient(135deg,rgba(37,99,235,.045),rgba(20,184,166,.055));
-  border:1.5px dashed rgba(37,99,235,.36);
-  box-shadow:none;
-}
-.logo-card.join-card:hover{
-  background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(20,184,166,.10));
-  border-color:rgba(37,99,235,.62);
-}
-.logo-join-ico{
-  width:38px;height:38px;border-radius:50%;flex-shrink:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.26);
-  color:var(--blue);font:700 22px/1 var(--sans);
-}
-.logo-card.join-card .logo-name{color:var(--blue)}
-.logo-card.join-card .logo-sub{color:#0f766e;font-weight:650}
-
-/* Citation / BibTeX */
-.cite-sec{
-  padding:52px 0 68px;background:#ffffff;color:var(--ink);
-  border-top:1px solid var(--line);
-}
-.cite-head{
-  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.cite-head .sec-h2{font-size:clamp(22px,2.4vw,28px);margin-top:6px}
-.cite-box{
-  position:relative;border-radius:16px;
-  background:#0b1120;border:1px solid rgba(15,23,42,.16);
-  box-shadow:0 16px 40px rgba(15,23,42,.08);
-  padding:20px 60px 20px 24px;
-}
-.cite-box pre{
-  margin:0;overflow-x:auto;
-  font:500 13.2px/1.68 var(--mono);color:#e2e8f0;
-  white-space:pre;
-}
-.cite-copy{
-  position:absolute;top:14px;right:14px;
-  width:34px;height:34px;border-radius:9px;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.06);
-  color:#cbd5e1;transition:all .16s ease;
-}
-.cite-copy:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.55);color:#fff}
-.cite-copy.ok{background:rgba(16,185,129,.22);border-color:#34d399;color:#6ee7b7}
-.cite-note{
-  margin:12px 2px 0;font-size:13px;color:var(--muted);line-height:1.6;
-}
-
-/* Footer */
-.footer{
-  background:#03050b;border-top:1px solid rgba(255,255,255,.07);
-  padding:28px 0 34px;color:#64748b;font-size:13px;
-}
-.footer-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.footer-l{display:flex;align-items:center;gap:10px;color:#e2e8f0;font-weight:750}
-.footer-l img{width:22px;height:22px;border-radius:5px}
-.footer-r{display:flex;gap:18px;flex-wrap:wrap}
-.footer-r a:hover{color:#fff}
-</style>
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-in">
+  <div class="wrap topbar-in">
     <a class="brand" href="#top">
-      <img src="assets/rua-index-logo.svg" alt="RUA-Index">
-      <span>RUA-Index</span>
+      <img src="assets/rua-index-logo.svg" width="29" height="29" alt="">
+      RUA-Index
     </a>
-    <nav class="nav" aria-label="RUA-Index Hubs">
-      <div class="nav-pillars">
-        <a data-portal-href="#explore" href="./ShareRUA/#explore" class="nav-pillar active">
-          <span class="nav-dot" aria-hidden="true"></span>
-          <span data-i18n="nav_data">Data · ShareRUA ↗</span>
-        </a>
-        <span class="nav-pillar soon" aria-disabled="true" title="Environments · Coming Soon">
-          <span data-i18n="nav_env">Env Hub</span>
-          <span class="nav-soon-tag">Coming Soon</span>
-        </span>
-        <span class="nav-pillar soon" aria-disabled="true" title="Models · Coming Soon">
-          <span data-i18n="nav_model">Model Hub</span>
-          <span class="nav-soon-tag">Coming Soon</span>
-        </span>
-      </div>
-      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">EN / 中文</button>
+    <nav class="nav" aria-label="RUA-Index">
+      <a href="#top" data-i18n="nav_data">Overview</a>
+      <a href="#theater" data-i18n="nav_theater">Trajectory Demo</a>
+      <a href="#worlds" data-i18n="nav_worlds">Datasets</a>
+      <a href="#community" data-i18n="nav_community">Teams</a>
+      <a href="#contribute" data-i18n="nav_guide">Short Film</a>
+      <a href="#ecosystem" data-i18n="nav_eco">Data, Envs &amp; Models</a>
+      <a href="#cite" data-i18n="nav_cite">Cite</a>
     </nav>
+    <div class="topbar-actions">
+      <a class="hf-link" href="https://huggingface.co/shareRUA" target="_blank" rel="noopener">Hugging Face ↗</a>
+      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">中文 / EN</button>
+      <a class="btn sm" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="nav_share">Contribute ↗</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- ACT I: CINEMATIC HERO -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <span class="slate-tag">
-          <span class="rec-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_slate">OPEN INDEX FOR ROBOT-USE AGENTS</span>
-        </span>
-        <h1 data-i18n="hero_title">Open Trajectories for<br><span class="grad">Robot-Use Agents.</span></h1>
-        <div class="hero-acts">
-          <a class="btn glow" data-portal-href="#explore" href="./ShareRUA/#explore" data-i18n="cta_hub">Explore ShareRUA Data Hub →</a>
-          <a class="btn" href="#contribute" data-i18n="cta_movie">▶ Watch Overview</a>
-          <a class="btn" href="https://huggingface.co/shareRUA" target="_blank" rel="noopener">Hugging Face ↗</a>
-        </div>
+    <div class="wrap hero-copy">
+      <div class="hero-label" data-i18n="hero_slate">Open index for robot-use agents</div>
+      <h1 data-i18n="hero_title">Open Trajectories for<br><span>Robot-Use Agents.</span></h1>
+      <div class="hero-acts">
+        <a class="btn data-center" data-portal-href="#explore" href="./ShareRUA/#explore" data-i18n="cta_hub">ShareRUA Data Center →</a>
+        <a class="btn film-link" href="#contribute" id="watchFilm">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.4a1 1 0 0 1 1.5-.87l9.6 5.6a1 1 0 0 1 0 1.74l-9.6 5.6A1 1 0 0 1 3 13.6Z"/></svg>
+          <span data-i18n="cta_movie">Watch Overview</span>
+        </a>
+        <a class="btn" data-portal-href="#wishlist" href="./ShareRUA/#wishlist" data-i18n="cta_collect">Collection requests ↗</a>
       </div>
     </div>
-
-    <div class="reel-wrap" aria-label="Real and Simulated Robot Camera Reel">
-      <div class="reel-track" id="heroReel"></div>
+    <div class="loop-window reel">
+      <div class="loop-track" id="heroReel"></div>
     </div>
-
     <div class="wrap">
       <div class="hero-stats">
-        <div class="hs-cell"><div class="hs-v" id="stDatasets">—</div><div class="hs-k" data-i18n="st_ds">Verified Datasets</div></div>
-        <div class="hs-cell"><div class="hs-v" id="stWorlds">55</div><div class="hs-k" data-i18n="st_wd">Robots &amp; Simulators</div></div>
-        <div class="hs-cell"><div class="hs-v" id="stEpisodes">—</div><div class="hs-k" data-i18n="st_ep">Multi-Turn Trajectories</div></div>
-        <div class="hs-cell"><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Decision Turns</div></div>
-        <div class="hs-cell" id="stTokensCell"><div class="hs-v" id="stTokens">—</div><div class="hs-k" data-i18n="st_tk">Multimodal Tokens</div></div>
+        <div><div class="hs-v" id="stDatasets">—</div><div class="hs-k" data-i18n="st_ds">Verified datasets</div></div>
+        <div><div class="hs-v" id="stWorlds">—</div><div class="hs-k" data-i18n="st_wd">Robots &amp; Simulators</div></div>
+        <div><div class="hs-v" id="stEpisodes">—</div><div class="hs-k" data-i18n="st_ep">Multi-turn trajectories</div></div>
+        <div><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Decision Turns</div></div>
+        <div id="stTokensCell"><div class="hs-v" id="stTokens">—</div><div class="hs-k" data-i18n="st_tk">Multimodal tokens</div></div>
       </div>
-
       <div class="hs-meta-row">
-        <button type="button" class="dash-toggle" id="dashToggleBtn" aria-expanded="true" onclick="toggleHeroDash()">
-          <span class="chev" aria-hidden="true">▾</span>
-          <span id="dashToggleLbl" data-i18n="dash_toggle_open">Hide Data Breakdown</span>
+        <h2 data-i18n="breakdown">Data breakdown</h2>
+        <button type="button" class="dash-toggle" id="dashToggleBtn" aria-expanded="true" aria-controls="heroDashPanel" onclick="toggleHeroDash()">
+          <span id="dashToggleLbl">Hide</span><span class="chev" aria-hidden="true">⌄</span>
         </button>
       </div>
-
       <div class="hero-dash open" id="heroDashPanel" aria-hidden="false">
         <div class="hd-card">
           <div class="hd-head">
@@ -854,7 +95,7 @@ code,pre{font-family:var(--mono)}
   <!-- ACT II: LIVE TRAJECTORY THEATER -->
   <section class="theater-sec" id="theater">
     <div class="wrap">
-      <div class="sec-eyebrow" data-i18n="th_eye">LIVE TRAJECTORY THEATER</div>
+      <div class="sec-eyebrow" data-i18n="th_eye">TRAJECTORY DEMO</div>
       <h2 class="sec-h2" data-i18n="th_h2">See Embodied Agents Think &amp; Act</h2>
 
       <div class="theater-tabs" id="theaterTabs"></div>
@@ -871,7 +112,7 @@ code,pre{font-family:var(--mono)}
           </div>
           <div class="th-ctrls">
             <button type="button" class="th-play" id="thPlayBtn" onclick="toggleTheaterPlay()">❚❚ Pause</button>
-            <div id="thSteps" style="display:flex;gap:5px"></div>
+            <div id="thSteps"></div>
           </div>
         </div>
         <div class="th-grid">
@@ -906,7 +147,7 @@ code,pre{font-family:var(--mono)}
           </div>
         </div>
         <div class="th-foot">
-          <span id="thFootNote">—</span>
+          <a id="thFootNote" target="_blank" rel="noopener"></a>
           <a class="btn sm light" id="thOpenAllBtn" data-portal-href="#explore" href="./ShareRUA/#explore">Browse All Datasets on ShareRUA →</a>
         </div>
       </div>
@@ -919,95 +160,114 @@ code,pre{font-family:var(--mono)}
       <div class="gal-head">
         <div>
           <div class="sec-eyebrow light-ink" data-i18n="gal_eye">ROBOTS &amp; SIMULATORS</div>
-          <h2 class="sec-h2" id="galH2" data-i18n="gal_h2">55 Robots &amp; Simulators. One Unified Format.</h2>
+          <h2 class="sec-h2" id="galH2">Browse datasets by scene</h2>
         </div>
-        <div class="gal-filters" id="galFilters"></div>
+        <a class="text-link" data-portal-href="#wishlist" href="./ShareRUA/#wishlist" data-i18n="cta_collect">Collect data ↗</a>
       </div>
-
-      <div class="gal-grid" id="galGrid"></div>
+      <div class="gal-filters" id="galFilters"></div>
+      <div class="gallery-stage">
+        <div class="gal-grid" id="galGrid"></div>
+      </div>
+      <dialog class="scene-dialog" id="sceneDialog" aria-labelledby="sceneName" closedby="any">
+        <form method="dialog">
+          <h3 id="sceneName"></h3>
+          <button type="submit" aria-label="Close" autofocus>×</button>
+        </form>
+        <div id="sceneSources" role="region" aria-labelledby="sceneName" tabindex="0"></div>
+        <a class="btn primary" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="cta_share">Share trajectories</a>
+      </dialog>
     </div>
   </section>
 
-  <!-- ACT IV: CONTINUOUS LIFECYCLE ANIME SHORT + DATA SPEC -->
+  <section class="labs-sec" id="community">
+    <div class="wrap">
+      <div class="labs-head">
+        <div>
+          <div class="sec-eyebrow light-ink" data-i18n="labs_eye">PARTICIPATING TEAMS</div>
+          <h2 class="sec-h2" data-i18n="labs_h2">Built with the Community</h2>
+        </div>
+        <div class="labs-actions">
+          <a class="labs-more" data-portal-href="#contributors" href="./ShareRUA/#contributors" data-i18n="labs_all">All Contributors →</a>
+          <a class="btn sm join-link" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="labs_join">+ Join the community</a>
+        </div>
+      </div>
+    </div>
+    <div class="loop-window logo-wall">
+      <div class="loop-track" id="labsTrack"></div>
+    </div>
+  </section>
+
   <section class="movie-sec" id="contribute">
     <div class="wrap">
-      <div class="sec-eyebrow light-ink" data-i18n="mv_eye">HOW SHARERUA WORKS</div>
-      <h2 class="sec-h2" data-i18n="mv_h2">From Lab Drives to an Open RUA Community</h2>
-
-      <div class="cinema-shell">
-        <div class="cinema-viewport" id="cinemaViewport">
-          <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
-          <div class="cinema-subbar">
-            <p class="cinema-sub-txt" id="filmSubtitle">—</p>
+      <div class="guide">
+        <div class="cinema-shell" id="lifecyclePlayer">
+          <div class="cinema-viewport" id="cinemaViewport">
+            <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
+            <div class="cinema-subbar">
+              <p class="cinema-sub-txt" id="filmSubtitle">—</p>
+            </div>
+          </div>
+          <div class="cinema-timeline">
+            <span id="filmElapsed">0:00</span>
+            <input class="cinema-scrubber" id="cinemaScrubber" type="range" min="0" step="0.05" value="0" oninput="scrubFilm(this.valueAsNumber)">
+            <span id="filmDuration"></span>
+          </div>
+          <div class="cinema-bar">
+            <div class="mc-chapters" id="mcChapters"></div>
+            <div class="mc-ctrls">
+              <button type="button" class="mc-play" id="mcPlayBtn" onclick="toggleMoviePlay()">❚❚ Pause</button>
+              <button type="button" class="mc-play" id="mcSpeedBtn" onclick="toggleFilmSpeed()">1×</button>
+              <button type="button" class="mc-play" id="mcReplay" onclick="replayFilm()" title="Replay">↺</button>
+              <a class="mc-play" id="mcDownloadBtn" href="assets/rua-lifecycle-short-zh.mp4" download title="Download HD MP4">MP4 ↓</a>
+              <button type="button" class="mc-play" id="mcFullscreen" aria-label="Fullscreen" aria-pressed="false">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="cinema-scrubber" id="cinemaScrubber" onclick="scrubFilm(event)" title="Click to seek">
-          <div class="scrub-seg"><div class="scrub-fill" id="sf0"></div></div>
-          <div class="scrub-seg"><div class="scrub-fill" id="sf1"></div></div>
-          <div class="scrub-seg"><div class="scrub-fill" id="sf2"></div></div>
-        </div>
-        <div class="cinema-bar">
-          <div class="mc-chapters" id="mcChapters"></div>
-          <div class="mc-ctrls">
-            <button type="button" class="mc-play" id="mcPlayBtn" onclick="toggleMoviePlay()">❚❚ Pause</button>
-            <button type="button" class="mc-play" id="mcSpeedBtn" onclick="toggleFilmSpeed()">1×</button>
-            <button type="button" class="mc-play" onclick="replayFilm()" title="Replay">↺</button>
-            <a class="mc-play" id="mcDownloadBtn" href="assets/rua-lifecycle-short-zh.mp4" download title="Download HD MP4">MP4 ↓</a>
+        <div class="guide-copy">
+          <div class="sec-eyebrow" data-i18n="mv_eye">HOW SHARERUA WORKS</div>
+          <h2 class="sec-h2" data-i18n="mv_h2">From Lab Drives to an Open RUA Community</h2>
+          <p data-i18n="mv_p">See how scattered robot rollouts align through ShareRUA, stay in your own Hugging Face repo, co-train open *RUA models, and improve continuously through community curation.</p>
+          <div class="hero-acts">
+            <a class="btn primary" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="cta_share">Share trajectories</a>
+            <a class="text-link" data-portal-href="#wishlist" href="./ShareRUA/#wishlist" data-i18n="cta_collect">Collect data ↗</a>
           </div>
-        </div>
-        <div class="cinema-cta-strip">
-          <div class="cta-cmd-pill">
-            <span class="cta-cmd-text">git clone https://github.com/rua-index/ShareRUA.git &nbsp;→&nbsp; "Help me share my robot dataset."</span>
-            <button type="button" class="cta-copy-ico" id="copyStarterBtn" onclick="copyStarter()" title="Copy command" aria-label="Copy command">
+          <div class="starter">
+            <div id="starterPrompt" tabindex="0" role="region" aria-labelledby="promptLabel"></div>
+            <button class="btn sm copy-prompt" type="button" id="copyStarterBtn" onclick="copyText(this, 'starterPrompt')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="promptLabel" data-i18n="prompt_copy" aria-live="polite">Copy full prompt</span>
             </button>
+            <small class="prompt-hint" data-i18n="prompt_hint">For Codex, Claude Code or your preferred agent</small>
           </div>
         </div>
       </div>
 
       <div class="format-box" id="formatSpec">
         <div class="format-bar">
-          <div class="format-title">
-            <span class="format-tag">DATA SPEC</span>
-            <span data-i18n="fmt_title">ShareRUA Data Spec · Standard VLM Chat Format</span>
-          </div>
+          <h3 class="format-title" data-i18n="fmt_title">ShareRUA Data Spec · Standard VLM Chat Format</h3>
           <div class="format-ctrls">
+            <a class="fmt-spec-link" id="formatFull" target="_blank" rel="noopener" data-i18n="fmt_open">View full size ↗</a>
             <a class="fmt-spec-link" href="https://github.com/rua-index/ShareRUA/blob/main/datakit/docs/data-format.md" target="_blank" rel="noopener" data-i18n="vid_spec">Data Spec ↗</a>
           </div>
         </div>
-        <div class="format-stage">
+        <a class="format-stage" id="formatZoom" target="_blank" rel="noopener">
           <img id="formatDiagram" src="assets/vlm-io-overview-en.svg" alt="ShareRUA Data Spec">
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ACT V: ECOSYSTEM PILLARS -->
   <section class="eco-sec" id="ecosystem">
     <div class="wrap">
-      <div class="sec-eyebrow" data-i18n="eco_eye">RUA-INDEX ECOSYSTEM</div>
-      <h2 class="sec-h2" data-i18n="eco_h2">Data, Environments, and Models. One Open Stack.</h2>
+      <div class="sec-eyebrow" data-i18n="eco_eye">OPEN PROJECTS</div>
+      <h2 class="sec-h2" data-i18n="eco_h2">Data, environments and models</h2>
       <p class="sec-p" data-i18n="eco_p">
         Three open pillars built with the community: multi-turn trajectory data via ShareRUA, Real2Sim &amp; interactive environments, and open Robot-Use Agent models.
       </p>
 
       <div class="eco-grid" id="ecoGrid"></div>
-    </div>
-  </section>
-
-  <!-- ACT VI: STANDALONE OPEN COMMUNITY LOGO WALL -->
-  <section class="labs-sec" id="community">
-    <div class="wrap">
-      <div class="labs-head">
-        <div>
-          <div class="sec-eyebrow light-ink" data-i18n="labs_eye">OPEN COMMUNITY</div>
-          <h2 class="sec-h2" data-i18n="labs_h2">Built with the Community</h2>
-        </div>
-        <a class="labs-more" data-portal-href="#contributors" href="./ShareRUA/#contributors" data-i18n="labs_all">All Contributors →</a>
-      </div>
-    </div>
-    <div class="logo-wall" aria-label="Participating Institutions and Labs">
-      <div class="logo-track" id="labsTrack"></div>
     </div>
   </section>
 
@@ -1027,7 +287,7 @@ code,pre{font-family:var(--mono)}
   year         = {2026},
   howpublished = {\url{https://rua-index.github.io/}}
 }</pre>
-        <button type="button" class="cite-copy" id="copyBibtexBtn" onclick="copyBibtex()" title="Copy BibTeX" aria-label="Copy BibTeX">
+        <button type="button" class="cite-copy" id="copyBibtexBtn" onclick="copyText(this, 'bibtexCode')" title="Copy BibTeX" aria-label="Copy BibTeX">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
       </div>
@@ -1041,7 +301,7 @@ code,pre{font-family:var(--mono)}
     <div class="footer-l">
       <img src="assets/rua-index-logo.svg" alt="RUA-Index">
       <span>RUA-Index</span>
-      <span style="font-weight:450;color:#64748b" data-i18n="foot_sub">· Open Index for Robot-Use Agents</span>
+      <span data-i18n="foot_sub">· Open Index for Robot-Use Agents</span>
     </div>
     <div class="footer-r">
       <a data-portal-href="#explore" href="./ShareRUA/#explore" data-i18n="foot_hub">ShareRUA Data Hub</a>
@@ -1079,18 +339,37 @@ let LIVE = window.RUA_INDEX_FALLBACK || {};
 const VISUALS = window.RUA_VISUAL_ASSETS || { thumbs: {}, examples: [] };
 
 let GAL_FILTER = 'all';
+let worlds = [];
 let HERO_DASH_OPEN = true;
 let EX_IDX = PARAM_EX !== null ? Math.max(0, Math.min(Math.max(0, (VISUALS.examples || []).length - 1), parseInt(PARAM_EX, 10) || 0)) : 0;
 let STEP_IDX = 0;
-let TH_PLAYING = PARAM_EX === null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let TH_PLAYING = PARAM_EX === null && !reducedMotion.matches;
 let TH_TIMER = null;
-let MOVIE_PLAYING = PARAM_SCENE === null && PARAM_FILM_T === null;
+let theaterVisible = false;
+let displayedTurn = null;
+let bufferedTurn = null;
+let turnRequest = 0;
+let MOVIE_PLAYING = PARAM_SCENE === null && PARAM_FILM_T === null && !reducedMotion.matches;
 const FILM_ENGINE = window.RUA_LIFECYCLE_FILM;
 const FILM_TOTAL = FILM_ENGINE ? FILM_ENGINE.FILM_TOTAL : 27.0;
+const FILM_FINALE = FILM_TOTAL - 3;
+const promptPanel = document.querySelector('.guide-copy .starter');
+const filmSlider = document.getElementById('cinemaScrubber');
+const filmElapsed = document.getElementById('filmElapsed');
+const player = document.getElementById('lifecyclePlayer');
+const fullscreenBtn = document.getElementById('mcFullscreen');
+filmSlider.max = FILM_TOTAL;
+document.getElementById('filmDuration').textContent = filmClock(FILM_TOTAL);
+fullscreenBtn.hidden = !document.fullscreenEnabled;
+fullscreenBtn.onclick = () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();
+document.addEventListener('fullscreenchange', () => {
+  fullscreenBtn.setAttribute('aria-pressed', String(document.fullscreenElement === player));
+});
 const FILM_ACT_STARTS = FILM_ENGINE ? FILM_ENGINE.ACT_TIMINGS.map(a => a.start) : [0, 9, 16.5];
 let FILM_TIME = PARAM_FILM_T !== null
   ? Math.max(0, Math.min(FILM_TOTAL - 0.01, parseFloat(PARAM_FILM_T) || 0))
-  : (PARAM_SCENE !== null ? (FILM_ACT_STARTS[Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, (parseInt(PARAM_SCENE, 10) || 1) - 1))] + 3.5) : 0);
+  : (PARAM_SCENE !== null ? (FILM_ACT_STARTS[Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, (parseInt(PARAM_SCENE, 10) || 1) - 1))] + 3.5) : (reducedMotion.matches ? 2 : 0));
 let FILM_SPEED = 1.0;
 let FILM_RAF = null;
 let FILM_LAST_TS = null;
@@ -1167,47 +446,86 @@ const BENCHMARK_SPECS = [
 
 const I18N = {
   en: {
-    nav_data: 'Data · ShareRUA ↗',
-    nav_env: 'Env Hub',
-    nav_model: 'Model Hub',
-    hero_slate: 'OPEN INDEX FOR ROBOT-USE AGENTS',
-    hero_title: 'Open Trajectories for<br><span class="grad">Robot-Use Agents.</span>',
-    cta_hub: 'Explore ShareRUA Data Hub →',
-    cta_movie: '▶ Watch Overview',
-    st_ds: 'Verified Datasets',
+    nav_data: 'Overview',
+    nav_theater: 'Trajectory Demo',
+    nav_worlds: 'Datasets',
+    nav_community: 'Teams',
+    nav_guide: 'Short Film',
+    nav_eco: 'Data, Envs & Models',
+    nav_cite: 'Cite',
+    nav_share: 'Contribute ↗',
+    hero_slate: 'Open index for robot-use agents',
+    hero_title: 'Open Trajectories for<br><span>Robot-Use Agents.</span>',
+    cta_movie: 'Watch Overview',
+    cta_share: 'Share trajectories',
+    cta_hub: 'Explore ShareRUA Data Center →',
+    cta_collect: 'Collect data ↗',
+    close: 'Close',
+    st_ds: 'Verified datasets',
     st_wd: 'Robots & Simulators',
-    st_ep: 'Multi-Turn Trajectories',
+    st_ep: 'Multi-turn trajectories',
     st_tr: 'Decision Turns',
-    st_tk: 'Multimodal Tokens',
-    dash_toggle_closed: 'Show Data Breakdown (Origin · CoT · Turns)',
-    dash_toggle_open: 'Hide Data Breakdown',
-    hd_origin: 'Data Origin',
+    st_tk: 'Multimodal tokens',
+    breakdown: 'Data breakdown',
+    dash_toggle_closed: 'Show',
+    dash_toggle_open: 'Hide',
+    hd_origin: 'Trajectory sources',
     hd_cot: 'CoT Distribution',
     hd_hist: 'Turn Distribution',
     hd_eps_unit: 'Episodes',
     hd_turns_unit: 'Turns / Ep',
-    th_eye: 'LIVE TRAJECTORY THEATER',
+    th_eye: 'TRAJECTORY DEMO',
     th_h2: 'See Embodied Agents Think & Act',
     th_goal_sub: 'OBSERVATION & GOAL',
     th_think_sub: 'VISUAL REASONING',
     th_act_sub: 'ACTION / TOOL OUTPUT',
     gal_eye: 'ROBOTS & SIMULATORS',
-    gal_h2: '55 Robots & Simulators. One Unified Format.',
-    gal_p: 'Every tile is a real camera frame from ShareRUA trajectories across 7 real-robot platforms and 48 simulation suites covering manipulation, humanoid/dexterous control, navigation, and safety.',
     mv_eye: 'HOW SHARERUA WORKS',
     mv_h2: 'From Lab Drives to an Open RUA Community',
     mv_p: 'See how scattered robot rollouts align through ShareRUA, stay in your own Hugging Face repo, co-train open *RUA models, and improve continuously through community curation.',
-    mv_cta: 'Join ShareRUA Commons →',
-    mv_copy: 'Copy Starter Prompt',
-    mv_copied: 'Copied ✓',
+    prompt_hint: 'For Codex, Claude Code or your preferred agent',
+    prompt_copy: 'Copy full prompt',
+    prompt_done: 'Full prompt copied',
+    prompt_manual: 'Text selected · Copy manually',
+    prompt: `Convert my robot trajectories to the standard RUA format used by ShareRUA, publish them to my personal or team Hugging Face repository, and submit a contribution PR to ShareRUA.
+
+Handle the workspace, dependencies and commands for me. Reuse a checkout of https://github.com/rua-index/ShareRUA or clone it into a separate directory. First read AGENTS.md at the repository root, datakit/docs/data-format.md, datakit/docs/collection-policy.md and datakit/docs/submission.md in full.
+
+Use the local data path or Hugging Face link I provide. Ask for it if missing. Keep the originals intact, choose a unique slug per repository rules and substitute real values for all placeholders.
+
+1. Inspect one sample and confirm the physical contract
+Inspect the metadata and one complete episode. Use the registered benchmark_id for a known scene, or custom_<sim_or_benchmark> for a new simulator or benchmark. Check camera views and ordering, coordinate frames, units, quaternion order, action space, control mode and gripper direction. Follow the source data; action spaces on the collection page are examples. Draft contract.json following datakit/docs/physical-contract.md, list open questions and stop for my confirmation before proceeding.
+
+2. Separate training and evaluation
+Check official or custom train / eval splits and the scene's holdout_rule. Evaluation trajectories are welcome. Set dataset_split="eval" and training_eligible=false for evaluation-only data. Never mix evaluation samples into training. For a mixed repository use dataset_split="split_by_episode_meta" and set meta.split for each episode.
+
+3. Write the converter
+Generate rollouts.jsonl, frames/, contract.json and submission.json under workspace/<slug>/staging/.
+- Set hf_dataset_id to my or my team's <my-hf-org>/<dataset-name>. Fill contributors with accurate names, GitHub and Hugging Face profiles and affiliations for contributor credit and technical report attribution.
+- Record layout_id in episode meta using initial_state_id, layout_id or seed where applicable. Apply quotas independently per collection-policy.md lane, including method and CoT pattern: at most 10 trajectories per simulated layout or 20 per physical setup. Check for overlap with existing contributions in the same lane.
+- Fill dataset_meta from the source: data_origin, rollout_method, cot_pattern, harness, policy_or_agent, environment, task_families and success_filter. Include outcome_tier for real robots.
+- Ensure user messages never reveal the GT action or future success labels.
+
+4. Validate and correct
+From the repository root run:
+python3 datakit/scripts/validate.py workspace/<slug>
+Fix the conversion or metadata, regenerate and validate until status is PASS. Ask me about missing facts rather than guessing.
+
+5. Package, preview and publish
+Run:
+python3 datakit/scripts/pack_submission.py workspace/<slug> --format parquet
+Check workspace/<slug>/hf_dataset/data/*.parquet, the HTML preview and the lightweight JSON receipts in contributions/<slug>/. Embed images in Parquet; do not upload loose frames.
+Show me the preview, validation results, attribution, destination and visibility. Once I approve, upload workspace/<slug>/hf_dataset/ to my Hugging Face repository or reuse an existing compliant dataset. Verify the HF preview HTML link and include it in the PR body. Commit only the lightweight receipts in contributions/<slug>/, never HTML, raw data, Parquet or the workspace. Show me the diff and PR draft, wait for my approval, then push a branch and open the PR. Return the dataset, preview and PR links.`,
     fmt_title: 'ShareRUA Data Spec · Standard VLM Chat Format',
+    fmt_open: 'View full size ↗',
     vid_spec: 'Data Spec ↗',
-    eco_eye: 'RUA-INDEX ECOSYSTEM',
-    eco_h2: 'Data, Environments, and Models. One Open Stack.',
+    eco_eye: 'OPEN PROJECTS',
+    eco_h2: 'Data, environments and models',
     eco_p: 'Three open pillars built with the community: multi-turn trajectory data via ShareRUA, Real2Sim & interactive environments, and open Robot-Use Agent models.',
-    labs_eye: 'OPEN COMMUNITY',
+    labs_eye: 'PARTICIPATING TEAMS',
     labs_h2: 'Built with the Community',
     labs_all: 'All Contributors →',
+    labs_join: '+ Join the community',
     cite_eye: 'CITATION',
     cite_h2: 'Cite ShareRUA',
     cite_note: 'Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.',
@@ -1216,47 +534,86 @@ const I18N = {
     foot_disc: 'Discussions'
   },
   zh: {
-    nav_data: 'Data · ShareRUA ↗',
-    nav_env: 'Env Hub',
-    nav_model: 'Model Hub',
+    nav_data: '数据总览',
+    nav_theater: '轨迹演示',
+    nav_worlds: '数据集目录',
+    nav_community: '参与团队',
+    nav_guide: '生命周期短片',
+    nav_eco: '数据、环境与模型',
+    nav_cite: '引用',
+    nav_share: '贡献数据 ↗',
     hero_slate: 'ROBOT-USE AGENT 开源社区索引',
-    hero_title: '让每一次机器人交互，<br><span class="grad">开放、可见、被复用。</span>',
+    hero_title: '让每一次机器人交互，<br><span>开放、可见、被复用。</span>',
+    cta_movie: '观看数据生命周期短片',
+    cta_share: '分享我的轨迹',
     cta_hub: '进入 ShareRUA 数据中心 →',
-    cta_movie: '▶ 观看生命周期动画短片',
+    cta_collect: '参与数据采集 ↗',
+    close: '关闭',
     st_ds: '已验证数据集',
-    st_wd: '已收集真机与仿真场景',
+    st_wd: '真机与仿真场景',
     st_ep: '多轮交互轨迹',
     st_tr: '有效监督轮次',
     st_tk: '多模态 Tokens',
-    dash_toggle_closed: '展开数据分布明细（来源 · 推理类型 · 轮次分布）',
-    dash_toggle_open: '收起数据分布明细',
-    hd_origin: '数据来源分布',
-    hd_cot: '推理链来源分布',
+    breakdown: '数据分布',
+    dash_toggle_closed: '展开',
+    dash_toggle_open: '收起',
+    hd_origin: '轨迹来源',
+    hd_cot: '推理类型分布',
     hd_hist: '单条轨迹轮次分布',
     hd_eps_unit: '轨迹数',
     hd_turns_unit: '轮次 / 轨迹',
-    th_eye: '实景轨迹演播厅 · LIVE TRAJECTORY THEATER',
-    th_h2: '看真实机器人如何观察、思考与执行',
+    th_eye: '轨迹演示 · TRAJECTORY DEMO',
+    th_h2: '逐步查看一条轨迹中的观察、推理与动作',
     th_goal_sub: '任务目标与视角输入',
-    th_think_sub: '视觉推演与决策依据',
+    th_think_sub: '视觉推理与决策依据',
     th_act_sub: 'ASSISTANT · 动作 / 工具输出',
-    gal_eye: '真机平台与仿真场景 · COLLECTED COVERAGE',
-    gal_h2: '已收集 55 个真机与仿真场景，统一多轮交互格式',
-    gal_p: '每一张画面均取自 ShareRUA 真实轨迹的同步相机帧，覆盖 5 套真机平台与 43 个仿真场景（桌面操作、双臂协同、人形灵巧手、导航与安全）。',
-    mv_eye: '社区共创动画短片 · OPEN RUA FLYWHEEL',
-    mv_h2: '一条轨迹的生命周期：从散落硬盘，到持续进化开源 RUA 社区',
-    mv_p: '5 幕连续短片：不同实验室的异构轨迹经由 ShareRUA 驱动并行规范、留在你的 Hugging Face、汇入社区共训 StarRUA 及更多 *RUA 模型，在公开评议与优胜劣汰中推动 RUA 能力持续跃升。',
-    mv_cta: '前往 ShareRUA 加入共建 →',
-    mv_copy: '复制 Agent 启动指令',
-    mv_copied: '已复制 ✓',
-    fmt_title: '基于标准 VLM 对话格式的 ShareRUA 数据边界规范',
+    gal_eye: '数据集目录 · DATASET CATALOG',
+    mv_eye: '短片 · 一条轨迹的生命周期',
+    mv_h2: '下一条轨迹，来自你的实验',
+    mv_p: '一次真机示教、一组仿真评测，都可能正好是别人需要的数据。把轨迹发布到自己的 Hugging Face 仓库，保留署名，让社区一起复用。',
+    prompt_hint: '发给 Codex、Claude Code 或你常用的 Agent',
+    prompt_copy: '复制完整提示词',
+    prompt_done: '已复制完整提示词',
+    prompt_manual: '已选中全文，请手动复制',
+    prompt: `请帮我把机器人轨迹转换为 ShareRUA 标准 RUA 格式，上传到我或团队的 Hugging Face 仓库，并向 ShareRUA 提交贡献 PR。
+
+请直接处理目录、依赖和命令执行。复用工作区中已有的 https://github.com/rua-index/ShareRUA 仓库，否则将它克隆到独立目录。先完整阅读根目录的 AGENTS.md、datakit/docs/data-format.md、datakit/docs/collection-policy.md 和 datakit/docs/submission.md。
+
+使用我提供的本地路径或 Hugging Face 链接。若尚未提供，先问我。保留原始数据，按仓库规则生成唯一的 slug，把下文的占位符替换为实际值。
+
+1. 探查样本，确认物理契约
+检查元数据和 1 条完整轨迹，确认场景与 benchmark_id。已有基准沿用注册 ID；自定义仿真或新基准使用 custom_<sim_or_benchmark>。核实相机视角与顺序、坐标系、单位、四元数顺序、动作空间、控制模式和夹爪开合方向。以源数据为准，征集页的动作空间仅供参考。按 datakit/docs/physical-contract.md 起草 contract.json，列出待确认项，停下来等我确认后再继续。
+
+2. 划分训练与评测数据
+核对官方或自定义 train / eval 规则和场景的 holdout_rule。评测轨迹同样可以贡献。纯评测数据标注 dataset_split="eval"、training_eligible=false，不得混入训练集。混合数据使用 dataset_split="split_by_episode_meta"，逐条填写 meta.split。
+
+3. 编写转换脚本
+在 workspace/<slug>/staging/ 下生成 rollouts.jsonl、frames/、contract.json 和 submission.json。
+- hf_dataset_id 填写我或团队的 <my-hf-org>/<dataset-name>。在 contributors 中准确填写姓名、GitHub 和 Hugging Face 主页及所属单位，供贡献者展示和技术报告署名使用。
+- 在每条 episode 的 meta 中记录 layout_id，可参考 initial_state_id、layout_id 或 seed。按 collection-policy.md 的 lane 独立计额：同一方法、同一 CoT 模式等条件下，仿真每个布局最多 10 条，真机每个物理布置最多 20 条。核对已有贡献，避免同一 lane 内重复收录。
+- 填写 dataset_meta：data_origin、rollout_method、cot_pattern、harness、policy_or_agent、environment、task_families、success_filter；真机还应标注 outcome_tier。
+- 检查每条 user 消息，确保不泄露 GT action 或未来成功标签。
+
+4. 校验并修正
+在仓库根目录运行：
+python3 datakit/scripts/validate.py workspace/<slug>
+按报告修正脚本或元数据，重新生成并校验，直到 status 为 PASS。缺失的关键信息请向我确认，不要猜测。
+
+5. 打包、预览与发布
+运行：
+python3 datakit/scripts/pack_submission.py workspace/<slug> --format parquet
+检查 workspace/<slug>/hf_dataset/data/*.parquet 分片、预览 HTML 和 contributions/<slug>/ 下的轻量 JSON 回执。图像嵌入 Parquet，不上传散帧。
+先展示轨迹预览、校验结果、署名、目标仓库和可见性。经我确认后，将 workspace/<slug>/hf_dataset/ 上传到我的 Hugging Face 仓库或复用已发布的合规数据集。确认 HF 预览 HTML 链接可用并写入 PR 正文。Git 仅提交 contributions/<slug>/ 中的轻量回执，不提交 HTML、原始数据、Parquet 或工作目录。展示变更和 PR 草稿，经我确认后推送分支并发起 PR，返回数据集、预览和 PR 链接。`,
+    fmt_title: '一条 ShareRUA 轨迹里的 VLM 输入与输出',
+    fmt_open: '查看大图 ↗',
     vid_spec: '格式文档 ↗',
-    eco_eye: 'RUA-INDEX 开源生态',
+    eco_eye: '开源项目 · OPEN PROJECTS',
     eco_h2: '数据、环境与模型，共建开放具身社区',
-    eco_p: '面向 Robot-Use Agent 的三块开放基石：多轮交互数据中心（ShareRUA）、Real2Sim 与高保真交互环境资产，以及透明评测的开源具身模型生态。',
-    labs_eye: '开源共建社区',
-    labs_h2: '与开源社区共同建设',
-    labs_all: '查看共建团队与贡献者 →',
+    eco_p: '从社区共享的轨迹出发，探索可交互的仿真环境和开源机器人模型。',
+    labs_eye: '参与团队 · PARTICIPATING TEAMS',
+    labs_h2: '一起分享轨迹的团队',
+    labs_all: '查看全部团队与贡献者 →',
+    labs_join: '+ 加入开源共建',
     cite_eye: '学术引用 · BIBTEX',
     cite_h2: '引用 ShareRUA',
     cite_note: '若使用了具体某个数据集，请同时引用其在 ShareRUA 卡片上标注的原始论文或仓库。',
@@ -1286,41 +643,33 @@ function updatePortalLinks(){
   });
 }
 
-/* ---------- Hero Filmstrip ---------- */
-function renderHeroReel(){
-  const t = VISUALS.thumbs || {};
-  const picks = [
-    ['real_b3', 'SmartMore B3', '思谋 B3 双臂', true],
-    ['efe_olympics', 'Embodied Olympics', 'Embodied Olympics', false],
-    ['real_piper', 'AgileX Piper', 'AgileX Piper 真机', true],
-    ['efe_robopaint', 'RoboPaint', 'RoboPaint 绘画', false],
-    ['custom_franka_gello', 'Franka GELLO', 'Franka GELLO 真机', true],
-    ['efe_behavior1k', 'BEHAVIOR-1K', 'BEHAVIOR-1K 家庭', false],
-    ['real_droid', 'DROID Franka', 'DROID Franka 真机', true],
-    ['efe_dexhand', 'DexHand', 'DexHand 灵巧手', false],
-    ['real_yam', 'YAM Bimanual', 'YAM 双臂真机', true],
-    ['efe_humanoidbench', 'HumanoidBench', 'HumanoidBench 人形', false],
-    ['robocasa365', 'RoboCasa 365', 'RoboCasa 厨房', false],
-    ['robodojo', 'RoboDojo ARX-X5', 'RoboDojo 双臂', false],
-    ['openeta_rlbench', 'RLBench', 'RLBench 精密操作', false],
-    ['libero', 'LIBERO', 'LIBERO 桌面操作', false],
-    ['robotwin', 'RoboTwin 2.0', 'RoboTwin 2.0 双臂', false],
-    ['simplerenv_google', 'SimplerEnv', 'SimplerEnv Real2Sim', false]
-  ].filter(([k]) => t[k]);
+// The second set completes the visual loop without repeating keyboard stops.
+function fillLoop(id, items){
+  const track = document.getElementById(id);
+  track.innerHTML = items.join('').repeat(2);
+  for(const copy of [...track.children].slice(items.length)){
+    copy.tabIndex = -1;
+    copy.setAttribute('aria-hidden', 'true');
+  }
+}
 
-  const cardHtml = picks.map(([k, en, zh, isReal]) => `
-    <a class="reel-frame" href="#worlds">
-      <img src="${esc(t[k])}" alt="${esc(en)}" loading="eager">
-      <div class="reel-cap">
-        <span class="reel-title">${esc(LANG === 'zh' ? zh : en)}</span>
-        <span class="reel-pill ${isReal ? '' : 'sim'}">${isReal ? 'REAL' : 'SIM'}</span>
-      </div>
-    </a>`).join('');
-  document.getElementById('heroReel').innerHTML = cardHtml + cardHtml;
+function renderHeroReel(worlds){
+  const keys = [
+    'real_b3', 'efe_olympics', 'real_piper', 'efe_robopaint', 'custom_franka_gello',
+    'efe_behavior1k', 'real_droid', 'efe_dexhand', 'real_yam', 'efe_humanoidbench',
+    'robocasa365', 'robodojo', 'openeta_rlbench', 'libero', 'robotwin', 'simplerenv_google'
+  ];
+  const picks = keys.map(k => worlds.find(w => w.key === k)).filter(w => w && w.thumb);
+  const frames = picks.map(w => `
+    <button type="button" class="reel-frame" data-scene="${esc(w.key)}" aria-haspopup="dialog" title="${esc(w.credit)}">
+      <img src="${esc(w.thumb)}" alt="">
+      <span class="reel-caption">${esc(w.name)}<small class="wt-domain ${esc(w.tagCls)}">${esc(w.tag)}</small></span>
+    </button>`);
+  fillLoop('heroReel', frames);
 }
 
 /* ---------- Collapsible Dark Telemetry Dashboard (from ShareRUA catalog) ---------- */
-const DASH_PALETTE = ['#3b82f6', '#10b981', '#a855f7', '#fb923c', '#2dd4bf', '#f43f5e'];
+const DASH_PALETTE = ['#89adf9', '#65cfb1', '#f4b861', '#c69dfa', '#eb8b9f'];
 
 function originLabel(k){
   const m = LANG === 'zh' ? {
@@ -1341,69 +690,64 @@ function originLabel(k){
 
 function cotLabel(k){
   const m = LANG === 'zh' ? {
-    native: '原生 CoT',
-    retrospective_synthetic: '关键帧 CoT',
-    none: '直接动作'
+    native: '完整推理链',
+    retrospective_synthetic: '关键帧推理',
+    none: '仅动作'
   } : {
-    native: 'Native CoT',
-    retrospective_synthetic: 'Keyframe CoT',
-    none: 'Direct Action'
+    native: 'Full reasoning',
+    retrospective_synthetic: 'Keyframe reasoning',
+    none: 'Action only'
   };
   return m[k] || k;
 }
 
-function renderDarkDonut(hostId, dict, labelFn){
+function renderBreakdown(hostId, dict, labelFn){
   const host = document.getElementById(hostId);
-  if(!host) return;
-  const entries = Object.entries(dict || {}).filter(([,v]) => Number(v) > 0).sort((a,b) => Number(b[1]) - Number(a[1]));
-  const total = entries.reduce((s, [,v]) => s + Number(v), 0);
-  if(!total){ host.innerHTML = '<div style="color:#64748b;font-size:12px">—</div>'; return; }
-  const r = 35, cx = 46, cy = 46, circ = 2 * Math.PI * r;
-  let off = 0;
-  const segs = entries.map(([k, v], i) => {
-    const len = (Number(v) / total) * circ;
-    const c = DASH_PALETTE[i % DASH_PALETTE.length];
-    const s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="11.5" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(labelFn(k))}: ${Number(v).toLocaleString()}</title></circle>`;
-    off += len;
-    return s;
+  const entries = Object.entries(dict).filter(([,v]) => v > 0).sort((a,b) => b[1] - a[1]);
+  const total = entries.reduce((s,[,v]) => s + Number(v), 0);
+  if(!total){ host.textContent = '—'; return; }
+  const bars = hostId === 'hdCot';
+  let offset = 0;
+  const arcs = [];
+  const legend = entries.map(([key, value], i) => {
+    const share = value / total * 100;
+    const color = DASH_PALETTE[i % DASH_PALETTE.length];
+    const label = esc(labelFn(key));
+    const amount = Number(value).toLocaleString();
+    const pct = share < 1 ? share.toFixed(1) : Math.round(share);
+    const mark = bars ? '' : `<i class="hd-dot" style="background:${color}"></i>`;
+    const bar = bars ? `<span class="hd-bar" data-type="${esc(key)}"><span style="width:${share}%"></span></span>` : '';
+    const row = `<button type="button" class="hd-choice" data-bucket="${esc(key)}" aria-haspopup="dialog">
+      <span class="hd-leg-row"><span class="hd-leg-l">${mark}${label}</span>
+        <span class="hd-leg-v">${amount} <em>${pct}%</em></span></span>${bar}</button>`;
+    if(bars) return row;
+    arcs.push(`<circle cx="52" cy="52" r="45" pathLength="100" fill="none" stroke="${color}" stroke-width="11" data-bucket="${esc(key)}"
+      stroke-dasharray="${share} 100" stroke-dashoffset="${-offset}"/>`);
+    offset += share;
+    return row;
   }).join('');
-  const legend = entries.map(([k, v], i) => {
-    const pct = Math.max(1, Math.round((Number(v) / total) * 100));
-    const c = DASH_PALETTE[i % DASH_PALETTE.length];
-    return `<div class="hd-leg-row"><span class="hd-leg-l"><i class="hd-dot" style="background:${c}"></i><span>${esc(labelFn(k))}</span></span><span class="hd-leg-v">${Number(v).toLocaleString()}<em>(${pct}%)</em></span></div>`;
-  }).join('');
-  host.innerHTML = `
+  host.innerHTML = bars ? legend : `
     <div class="hd-donut-wrap">
-      <svg width="92" height="92" viewBox="0 0 92 92">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11.5"></circle>
-        ${segs}
-        <text x="${cx}" y="${cy + 2}" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="800" font-family="ui-monospace,monospace">${total.toLocaleString()}</text>
-        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#64748b" font-size="8.8" font-family="ui-monospace,monospace">eps</text>
+      <svg viewBox="0 0 104 104" aria-hidden="true">
+        <g transform="rotate(-90 52 52)">${arcs.join('')}</g>
+        <text x="52" y="53" text-anchor="middle" fill="#f1f5fa" font-size="16" font-weight="700">${total.toLocaleString()}</text>
+        <text x="52" y="68" text-anchor="middle" fill="#a6b8ce" font-size="11">${I18N[LANG].hd_eps_unit}</text>
       </svg>
       <div class="hd-legend">${legend}</div>
     </div>`;
 }
 
 function renderDarkHistogram(hist){
-  const host = document.getElementById('hdHist');
-  if(!host) return;
   const buckets = ['1','2-5','6-10','11-20','21-50','51+'];
-  const vals = buckets.map(b => Number((hist || {})[b] || 0));
-  const maxVal = Math.max(...vals, 1);
-  const w = 310, h = 92, padL = 8, padR = 8, padT = 18, padB = 20;
-  const chartW = w - padL - padR, chartH = h - padT - padB;
-  const slot = chartW / buckets.length, barW = Math.min(28, slot * 0.62);
-  const bars = buckets.map((b, i) => {
-    const v = vals[i];
-    const bh = v > 0 ? Math.max(6, (v / maxVal) * chartH) : 2;
-    const x = padL + i * slot + (slot - barW) / 2;
-    const y = padT + (chartH - bh);
-    return `
-      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${v > 0 ? '#3b82f6' : 'rgba(255,255,255,.10)'}"></rect>
-      <text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" fill="${v > 0 ? '#e2e8f0' : '#64748b'}" font-size="9.5" font-family="ui-monospace,monospace">${v}</text>
-      <text x="${(x+barW/2).toFixed(1)}" y="${h-5}" text-anchor="middle" fill="#64748b" font-size="9.2" font-family="ui-monospace,monospace">${b}</text>`;
+  const max = Math.max(1,...buckets.map(key => hist[key] || 0));
+  document.getElementById('hdHist').innerHTML = buckets.map((key,i) => {
+    const n = Number(hist[key] || 0);
+    return `<button type="button" class="hist-bin" data-bucket="${key}" aria-haspopup="dialog" ${n ? '' : 'disabled'}>
+      <span>${n.toLocaleString()}</span>
+      <span class="hist-column" style="height:${n / max * 68}px;animation-delay:${i*44}ms"></span>
+      <span>${key}</span>
+    </button>`;
   }).join('');
-  host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block"><line x1="${padL}" y1="${padT+chartH}" x2="${w-padR}" y2="${padT+chartH}" stroke="rgba(255,255,255,.12)"></line>${bars}</svg>`;
 }
 
 function renderHeroDash(){
@@ -1412,8 +756,8 @@ function renderHeroDash(){
   const byCot = dash.by_cot_source || {};
   const hist = dash.turn_histogram || {};
 
-  renderDarkDonut('hdOrigin', byOrigin, originLabel);
-  renderDarkDonut('hdCot', byCot, cotLabel);
+  renderBreakdown('hdOrigin', byOrigin, originLabel);
+  renderBreakdown('hdCot', byCot, cotLabel);
   renderDarkHistogram(hist);
 
   const btn = document.getElementById('dashToggleBtn');
@@ -1449,7 +793,89 @@ function inferTheaterMode(ex){
   return THEATER_MODES.direct;
 }
 
-function renderTheater(){
+function renderChoices(id, labels, active, className, onSelect){
+  const group = document.getElementById(id);
+  const previous = group.querySelector('.on');
+  if(group.childElementCount !== labels.length){
+    group.replaceChildren(...labels.map((_,i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.onclick = () => onSelect(i);
+      return button;
+    }));
+  }
+  labels.forEach((label,i) => {
+    const button = group.children[i];
+    if(button.textContent !== label) button.textContent = label;
+    button.className = className + (i === active ? ' on' : '');
+    button.setAttribute('aria-pressed', String(i === active));
+  });
+  moveSelection(previous,group.children[active]);
+}
+
+function moveSelection(previous, next){
+  if(!previous?.isConnected || !next || previous === next || reducedMotion.matches) return;
+  const from = previous.getBoundingClientRect();
+  const to = next.getBoundingClientRect();
+  if(!to.width || Math.abs(from.top - to.top) >= 4) return;
+  const x = from.left - to.left + (from.width - to.width) / 2;
+  next.animate([
+    {transform:`translateX(${x}px) scaleX(${from.width / to.width})`},
+    {transform:'none'}
+  ], {pseudoElement:'::before', duration:320, easing:'cubic-bezier(.18,.89,.28,1.1)'});
+}
+
+function prepareTurn(step){
+  if(bufferedTurn?.step === step) return bufferedTurn.ready;
+  const ready = Promise.all(step.cams.map(async camera => {
+    const image = new Image();
+    image.alt = camera.label;
+    image.src = camera.src;
+    await image.decode();
+    const caption = document.createElement('figcaption');
+    caption.textContent = camera.label;
+    const figure = document.createElement('figure');
+    figure.append(image,caption);
+    return figure;
+  })).catch(() => null);
+  bufferedTurn = {step,ready};
+  return ready;
+}
+
+async function showTurn(exampleIndex, stepIndex){
+  const step = VISUALS.examples?.[exampleIndex]?.turns[stepIndex];
+  if(!step) return;
+  clearTimeout(TH_TIMER);
+  const request = ++turnRequest;
+  if(displayedTurn !== step){
+    const figures = await prepareTurn(step);
+    if(request !== turnRequest) return;
+    bufferedTurn = null;
+    if(!figures){
+      TH_PLAYING = false;
+      updateTheaterPlayButton();
+      return;
+    }
+    // Commit all decoded views and their annotations in the same paint.
+    const cameras = document.getElementById('thCams');
+    cameras.className = 'th-cams c' + figures.length;
+    cameras.replaceChildren(...figures);
+    displayedTurn = step;
+  }
+  const direction = Math.sign(exampleIndex - EX_IDX);
+  EX_IDX = exampleIndex;
+  STEP_IDX = stepIndex;
+  renderTheater(direction);
+  startTheaterLoop();
+}
+
+function updateTheaterPlayButton(){
+  document.getElementById('thPlayBtn').textContent = TH_PLAYING
+    ? (LANG==='zh' ? '❚❚ 暂停播放' : '❚❚ Pause')
+    : (LANG==='zh' ? '▶ 自动播放' : '▶ Play');
+}
+
+function renderTheater(direction = 0){
   const exs = VISUALS.examples || [];
   if(!exs.length) return;
   const ex = exs[EX_IDX % exs.length];
@@ -1457,9 +883,7 @@ function renderTheater(){
   const step = turns[STEP_IDX % Math.max(1, turns.length)] || {};
 
   document.getElementById('thProgFill').style.width = `${((STEP_IDX + 1) / Math.max(1, turns.length)) * 100}%`;
-  document.getElementById('theaterTabs').innerHTML = exs.map((e, i) => `
-    <button type="button" class="th-tab ${i===EX_IDX?'on':''}" onclick="selectExample(${i})">${esc(LANG==='zh'?(e.tab_zh||e.title_zh):(e.tab_en||e.title_en))}</button>
-  `).join('');
+  renderChoices('theaterTabs', exs.map(e => LANG === 'zh' ? e.tab_zh || e.title_zh : e.tab_en || e.title_en), EX_IDX, 'th-tab', selectExample);
 
   const goalTxt = LANG === 'zh' ? (ex.task_zh || ex.title_zh) : (ex.task_en || ex.title_en);
   document.getElementById('thTask').textContent = (LANG === 'zh' ? ex.title_zh : ex.title_en);
@@ -1473,29 +897,31 @@ function renderTheater(){
   const cams = step.cams || [];
   document.getElementById('thGoal').textContent = goalTxt;
   document.getElementById('thGoalMeta').textContent = `${cams.length} ${LANG==='zh'?'路同步视角':'synced views'}`;
-  document.getElementById('thPlayBtn').textContent = TH_PLAYING
-    ? (LANG==='zh' ? '❚❚ 暂停播放' : '❚❚ Pause')
-    : (LANG==='zh' ? '▶ 自动播放' : '▶ Play');
+  updateTheaterPlayButton();
 
-  document.getElementById('thSteps').innerHTML = turns.map((tr, j) => `
-    <button type="button" class="th-step ${j===STEP_IDX?'on':''}" onclick="jumpStep(${j})">#${tr.turn_number}</button>
-  `).join('');
-
-  const camsEl = document.getElementById('thCams');
-  camsEl.className = 'th-cams' + (cams.length === 1 ? ' c1' : (cams.length === 3 ? ' c3' : ''));
-  camsEl.innerHTML = cams.map(c => `
-    <figure>
-      <img src="${esc(c.src)}" alt="${esc(c.label)}">
-      <figcaption>${esc(c.label)}</figcaption>
-    </figure>`).join('');
+  renderChoices('thSteps', turns.map(tr => '#' + tr.turn_number), STEP_IDX, 'th-step', jumpStep);
 
   document.getElementById('thThink').textContent = step.think || (LANG==='zh'
     ? '（该步为直接控制策略输出，无显式 <think> 文本）'
     : '(Direct action step; no explicit <think> trace)');
   document.getElementById('thAction').textContent = step.action || '—';
-  document.getElementById('thFootNote').textContent = LANG==='zh'
-    ? `真实抽样自 ShareRUA 已收集数据集 · slug: ${ex.slug}`
-    : `Sampled from ShareRUA · ${ex.slug}`;
+  if(direction && !reducedMotion.matches){
+    const camsEl = document.getElementById('thCams');
+    const fields = document.querySelectorAll('.th-mind-pane > div');
+    [camsEl,...fields].forEach((el,i) => {
+      el.getAnimations().forEach(animation => animation.cancel());
+      el.animate([
+        {transform:`translate(${direction * (i ? 10 : 28)}px,${i ? 6 : 0}px)`,opacity:.35},
+        {transform:'none',opacity:1}
+      ],{duration:310,delay:i*52,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'});
+    });
+  }
+  const dataset = (LIVE.datasets || []).find(d => d.slug === ex.slug);
+  const names = (dataset?.contributors || []).map(c => c.name).join(' · ');
+  const source = document.getElementById('thFootNote');
+  source.textContent = [names, ex.slug].filter(Boolean).join(' / ');
+  if(dataset?.hf_dataset_id) source.href = `https://huggingface.co/datasets/${dataset.hf_dataset_id}`;
+  else source.removeAttribute('href');
   const dsCount = Number((LIVE.summary && LIVE.summary.community_datasets) || 34);
   const openBtn = document.getElementById('thOpenAllBtn');
   if(openBtn){
@@ -1504,18 +930,25 @@ function renderTheater(){
       : `Browse All ${dsCount} Datasets on ShareRUA →`;
   }
 }
-function selectExample(i){ EX_IDX = i; STEP_IDX = 0; renderTheater(); }
-function jumpStep(j){ STEP_IDX = j; TH_PLAYING = false; renderTheater(); }
-function toggleTheaterPlay(){ TH_PLAYING = !TH_PLAYING; renderTheater(); }
+function selectExample(i){ showTurn(i,0); }
+function jumpStep(j){
+  TH_PLAYING = false;
+  updateTheaterPlayButton();
+  showTurn(EX_IDX,j);
+}
+function toggleTheaterPlay(){
+  TH_PLAYING = !TH_PLAYING;
+  if(displayedTurn) ++turnRequest;
+  updateTheaterPlayButton();
+  startTheaterLoop();
+}
 function startTheaterLoop(){
-  if(TH_TIMER) clearInterval(TH_TIMER);
-  TH_TIMER = setInterval(() => {
-    if(!TH_PLAYING) return;
-    const ex = (VISUALS.examples || [])[EX_IDX];
-    if(!ex || !ex.turns || !ex.turns.length) return;
-    STEP_IDX = (STEP_IDX + 1) % ex.turns.length;
-    renderTheater();
-  }, 1400);
+  clearTimeout(TH_TIMER);
+  if(!theaterVisible || !TH_PLAYING || !displayedTurn) return;
+  const turns = VISUALS.examples[EX_IDX].turns;
+  const next = (STEP_IDX + 1) % turns.length;
+  prepareTurn(turns[next]);
+  TH_TIMER = setTimeout(() => showTurn(EX_IDX,next), 3200);
 }
 
 /* ---------- Collected Robots & Benchmarks Visual Mosaic ---------- */
@@ -1540,15 +973,21 @@ function renderWorlds(){
   const hasOpenETA = Boolean(bySlug['openeta']);
   const hasEFE = Boolean(bySlug['efe_trajectories']);
 
-  const liveList = BENCHMARK_SPECS.map(w => {
+  worlds = BENCHMARK_SPECS.map(w => {
     const matched = w.slugs
       ? w.slugs.map(s => bySlug[s]).filter(Boolean)
       : (w.bid ? (byBid[w.bid] || []) : []);
     let eps = matched.reduce((s, d) => s + effectiveDatasetEps(d), 0);
     if(hasOpenETA && w.openetaEps) eps += w.openetaEps;
     if(hasEFE && w.efeEps) eps += w.efeEps;
+    const sources = matched.slice();
+    if(hasOpenETA && w.openetaEps) sources.push(bySlug.openeta);
+    if(hasEFE && w.efeEps) sources.push(bySlug.efe_trajectories);
+    const authors = new Set(sources.flatMap(d => (d.contributors || []).map(c => c.name)));
     return {
       key: w.key,
+      sources,
+      credit: [...authors].join(' · '),
       group: w.group,
       tag: LANG === 'zh' ? (w.tagZh || (w.group === 'real' ? '真机' : '仿真')) : (w.tagEn || (w.group === 'real' ? 'REAL' : 'SIM')),
       tagCls: w.tagCls || w.group,
@@ -1559,45 +998,158 @@ function renderWorlds(){
     };
   });
 
-  document.getElementById('stWorlds').textContent = String(liveList.length);
-  const galH2 = document.getElementById('galH2');
-  if(galH2){
-    galH2.textContent = LANG === 'zh'
-      ? `已收集 ${liveList.length} 个真机与仿真场景，统一多轮交互格式`
-      : `${liveList.length} Robots & Simulators. One Unified Format.`;
-  }
-  const nReal = liveList.filter(x => x.group === 'real').length;
-  const nManip = liveList.filter(x => x.group === 'manip').length;
-  const nEmb = liveList.filter(x => x.group === 'embodied').length;
-  const nPlan = liveList.filter(x => x.group === 'plan').length;
+  renderHeroReel(worlds);
+  renderGallery();
+}
 
-  const fDefs = [
-    ['all', LANG==='zh' ? `全部 (${liveList.length})` : `All (${liveList.length})`],
+// Keep shared scenes moving between their actual grid positions, even on rapid clicks.
+function layoutScenes(grid, markup, animate){
+  const stage = grid.parentElement;
+  stage.querySelectorAll('.leaving').forEach(el => el.remove());
+  const before = stage.getBoundingClientRect();
+  const visible = rect => rect.bottom > 0 && rect.top < innerHeight;
+  const moving = animate && !reducedMotion.matches && visible(before);
+  const previous = new Map();
+  if(moving){
+    for(const el of grid.children){
+      const rect = el.getBoundingClientRect();
+      if(visible(rect)) previous.set(el.dataset.scene, {el,rect});
+    }
+  }
+  stage.getAnimations().forEach(animation => animation.cancel());
+  grid.innerHTML = markup;
+  if(!moving) return;
+
+  const after = stage.getBoundingClientRect();
+  const center = after.left + after.width / 2;
+  const easing = 'cubic-bezier(.2,.78,.19,1)';
+  const targets = Array.from(grid.children, el => [el,el.getBoundingClientRect()]);
+  for(const [el,rect] of targets){
+    const old = previous.get(el.dataset.scene);
+    previous.delete(el.dataset.scene);
+    if(!visible(rect) && !old) continue;
+    const lateral = (rect.left + rect.width / 2 - center) / after.width;
+    const delay = Math.min(130, (rect.top - after.top) * .09 + Math.abs(lateral) * 110);
+    const start = old
+      ? `translate(${old.rect.left-rect.left}px,${old.rect.top-rect.top}px)`
+      : `translate(${lateral * 220}px,42px) rotate(${lateral * 6}deg) scale(.78)`;
+    if(old && old.rect.left === rect.left && old.rect.top === rect.top) continue;
+    el.animate([{transform:start,opacity:old ? 1 : 0},{transform:'none',opacity:1}],
+      {duration:450,delay:delay+60,easing,fill:'backwards'});
+  }
+  for(const {el,rect} of previous.values()){
+    const side = rect.left + rect.width / 2 < center ? -1 : 1;
+    el.classList.add('leaving');
+    el.inert = true;
+    Object.assign(el.style,{left:`${rect.left-after.left}px`,top:`${rect.top-after.top}px`,width:`${rect.width}px`});
+    stage.append(el);
+    const motion = el.animate([
+      {transform:'none',opacity:1},
+      {transform:`translate(${side*rect.width*.8}px,-22px) rotate(${side*6}deg) scale(.6)`,opacity:0}
+    ],{duration:280,easing:'cubic-bezier(.4,0,.7,.4)',fill:'forwards'});
+    motion.onfinish = () => el.remove();
+  }
+  if(before.height !== after.height){
+    stage.animate([{height:`${before.height}px`},{height:`${after.height}px`}],
+      {duration:500,easing});
+  }
+}
+
+function renderGallery(animate = false){
+  const datasetCount = new Set(worlds.flatMap(w => w.sources.map(d => d.slug))).size;
+  document.getElementById('galH2').textContent = LANG === 'zh'
+    ? `${datasetCount} 个数据集，覆盖 ${worlds.length} 个真机与仿真场景`
+    : `${datasetCount} datasets across ${worlds.length} robots and simulators`;
+  const nReal = worlds.filter(x => x.group === 'real').length;
+  const nManip = worlds.filter(x => x.group === 'manip').length;
+  const nEmb = worlds.filter(x => x.group === 'embodied').length;
+  const nPlan = worlds.filter(x => x.group === 'plan').length;
+
+  const filters = [
+    ['all', LANG==='zh' ? `全部场景 (${worlds.length})` : `All scenes (${worlds.length})`],
     ['real', LANG==='zh' ? `真机平台 (${nReal})` : `Real Robots (${nReal})`],
     ['manip', LANG==='zh' ? `操作与家庭 (${nManip})` : `Manipulation (${nManip})`],
     ['embodied', LANG==='zh' ? `人形、灵巧手与足式 (${nEmb})` : `Humanoid, Dex & Loco (${nEmb})`],
     ['plan', LANG==='zh' ? `规划、导航与安全 (${nPlan})` : `Planning, Nav & Safety (${nPlan})`]
   ];
-  document.getElementById('galFilters').innerHTML = fDefs.map(([k, lbl]) =>
-    `<button type="button" class="gf-btn ${GAL_FILTER===k?'on':''}" onclick="GAL_FILTER='${k}';renderWorlds()">${esc(lbl)}</button>`
-  ).join('');
-
-  const shown = GAL_FILTER === 'all' ? liveList : liveList.filter(x => x.group === GAL_FILTER);
-  document.getElementById('galGrid').innerHTML = shown.map(w => `
-    <a class="world-tile" href="${esc(portalHref('#explore'))}"${PORTAL_LINK_ATTR}>
-      <img src="${esc(w.thumb)}" alt="${esc(w.name)}" loading="lazy">
-      <div class="wt-top">
+  renderChoices('galFilters', filters.map(f => f[1]), filters.findIndex(f => f[0] === GAL_FILTER),
+    'gf-btn', i => {
+      if(GAL_FILTER === filters[i][0]) return;
+      GAL_FILTER = filters[i][0];
+      renderGallery(true);
+    });
+  const shown = worlds.filter(w => GAL_FILTER === 'all' || w.group === GAL_FILTER);
+  const cards = shown.map(w => `
+    <button type="button" class="world-tile" data-scene="${esc(w.key)}" aria-haspopup="dialog" title="${esc(w.name)} · ${esc(w.sub)}">
+      <img src="${esc(w.thumb)}" alt="" loading="lazy">
+      <span class="wt-top">
         <span class="wt-domain ${esc(w.tagCls)}">${esc(w.tag)}</span>
-        <span class="wt-eps">${w.eps.toLocaleString()} eps</span>
-      </div>
-      <div class="wt-bot">
-        <div class="wt-name">${esc(w.name)}</div>
-        <div class="wt-sub">${esc(w.sub)}</div>
-      </div>
-    </a>`).join('');
+        <span class="wt-eps">${w.eps.toLocaleString()} ${LANG === 'zh' ? '条轨迹' : 'eps'}</span>
+      </span>
+      <span class="wt-caption">
+        <span class="wt-name">${esc(w.name)}</span>
+        <span class="wt-sub">${esc(w.sub)}</span>
+      </span>
+    </button>`).join('');
+  layoutScenes(document.getElementById('galGrid'), cards, animate);
 }
 
-/* ---------- Continuous 36s 5-Act Lifecycle Anime Short Film Adapter ---------- */
+const sourceDialog = document.getElementById('sceneDialog');
+// Older browsers dispatch backdrop clicks on the dialog itself.
+if(!('closedBy' in sourceDialog)){
+  const outside = ev => {
+    const rect = sourceDialog.getBoundingClientRect();
+    return ev.clientX < rect.left || ev.clientX > rect.right || ev.clientY < rect.top || ev.clientY > rect.bottom;
+  };
+  let startedOutside = false;
+  sourceDialog.addEventListener('pointerdown', ev => { startedOutside = outside(ev); });
+  sourceDialog.addEventListener('click', ev => {
+    if(startedOutside && ev.target === sourceDialog && outside(ev)) sourceDialog.close();
+    startedOutside = false;
+  });
+}
+
+function showSources(title, datasets){
+  const list = document.getElementById('sceneSources');
+  document.getElementById('sceneName').textContent = `${title} · ${datasets.length} ${LANG === 'zh' ? '个数据集' : datasets.length === 1 ? 'dataset' : 'datasets'}`;
+  list.innerHTML = datasets.map((d,i) => {
+    const scene = worlds.find(w => w.sources.includes(d));
+    return `
+      <a class="source-link" style="animation-delay:${Math.min(i,5)*35}ms" href="https://huggingface.co/datasets/${esc(d.hf_dataset_id)}" target="_blank" rel="noopener">
+        <span class="source-info">
+          ${scene ? `<img src="${esc(scene.thumb)}" alt="" loading="lazy">` : ''}
+          <span><strong>${esc(d.title)}</strong><small>${esc((d.contributors || []).map(c => c.name).join(' · '))}</small></span>
+        </span>
+        <span>Hugging Face ↗</span>
+      </a>`;
+  }).join('');
+  sourceDialog.showModal();
+  list.scrollTop = 0;
+}
+
+document.getElementById('heroDashPanel').addEventListener('click', ev => {
+  const choice = ev.target.closest('[data-bucket]');
+  if(!choice) return;
+  const key = choice.dataset.bucket;
+  const data = (LIVE.datasets || []).filter(d => !d.is_example && !d.is_superseded);
+  if(choice.closest('#hdOrigin')){
+    showSources(originLabel(key), data.filter(d => d.data_origin === key));
+  } else if(choice.closest('#hdCot')){
+    showSources(cotLabel(key), data.filter(d => d.cot_source === key));
+  } else {
+    const label = LANG === 'zh' ? `${key} 轮` : `${key} ${key === '1' ? 'turn' : 'turns'}`;
+    showSources(label, data.filter(d => d.turn_histogram?.[key] > 0));
+  }
+});
+
+document.querySelector('main').addEventListener('click', ev => {
+  const tile = ev.target.closest('[data-scene]');
+  if(!tile) return;
+  const scene = worlds.find(w => w.key === tile.dataset.scene);
+  if(scene) showSources(scene.name, scene.sources);
+});
+
+/* Lifecycle short film */
 function clamp01(v){ return Math.max(0, Math.min(1, v)); }
 
 function buildAnimeStage(){
@@ -1630,29 +1182,20 @@ function syncAnimeSvgLang(){
   });
 }
 
+function filmClock(seconds){
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
+}
+
 function updateFilmFrame(totalSec){
   if(!FILM_ENGINE) return;
-  const st = FILM_ENGINE.updateKinematics(totalSec);
-  const { tWrap, actIdx, localT, beatIdx } = st;
-  const actCount = FILM_ENGINE.FILM_ACTS.length;
-
-  for(let i = 0; i < actCount; i++){
-    const sf = document.getElementById('sf' + i);
-    if(!sf) continue;
-    const pct = i < actIdx ? 100 : (i > actIdx ? 0 : localT * 100);
-    sf.style.width = pct.toFixed(1) + '%';
-  }
-  const tc = document.getElementById('filmTimecode');
-  if(tc){
-    const s = Math.floor(tWrap);
-    tc.textContent = `00:${String(s).padStart(2,'0')} / 00:${String(Math.round(FILM_TOTAL)).padStart(2,'0')}`;
-  }
-  const finaleStart = FILM_TOTAL - 3.0;
-  const hudOp = tWrap >= finaleStart ? clamp01(1 - (tWrap - finaleStart) / 0.35).toFixed(3) : '1';
+  const { tWrap, actIdx, beatIdx } = FILM_ENGINE.updateKinematics(totalSec);
+  filmSlider.value = tWrap;
+  filmSlider.style.setProperty('--played', `${100 * tWrap / FILM_TOTAL}%`);
+  const elapsed = filmClock(filmSlider.valueAsNumber);
+  if(filmElapsed.textContent !== elapsed) filmElapsed.textContent = elapsed;
+  const hudOp = tWrap >= FILM_FINALE ? clamp01(1 - (tWrap - FILM_FINALE) / 0.35).toFixed(3) : '1';
   const subBar = document.querySelector('.cinema-subbar');
   if(subBar) subBar.style.opacity = hudOp;
-  const hudBar = document.querySelector('.cinema-hud');
-  if(hudBar) hudBar.style.opacity = hudOp;
   if(actIdx !== FILM_ACTIVE_ACT || beatIdx !== FILM_ACTIVE_BEAT){
     FILM_ACTIVE_ACT = actIdx;
     FILM_ACTIVE_BEAT = beatIdx;
@@ -1666,12 +1209,9 @@ function renderMovieUI(){
   const idx = Math.max(0, Math.min(acts.length - 1, FILM_ACTIVE_ACT >= 0 ? FILM_ACTIVE_ACT : 0));
   const bIdx = Math.max(0, Math.min(1, FILM_ACTIVE_BEAT >= 0 ? FILM_ACTIVE_BEAT : 0));
   const act = acts[idx];
-  const badge = document.getElementById('filmActBadge');
   const sub = document.getElementById('filmSubtitle');
   const playBtn = document.getElementById('mcPlayBtn');
   const spdBtn = document.getElementById('mcSpeedBtn');
-  const chaps = document.getElementById('mcChapters');
-  if(badge) badge.textContent = LANG === 'zh' ? act.badgeZh : act.badgeEn;
   if(sub) sub.textContent = LANG === 'zh' ? act.beatsZh[bIdx] : act.beatsEn[bIdx];
   if(playBtn) playBtn.textContent = MOVIE_PLAYING
     ? (LANG === 'zh' ? '❚❚ 暂停' : '❚❚ Pause')
@@ -1682,11 +1222,7 @@ function renderMovieUI(){
     dlBtn.setAttribute('href', LANG === 'zh' ? 'assets/rua-lifecycle-short-zh.mp4' : 'assets/rua-lifecycle-short-en.mp4');
     dlBtn.textContent = LANG === 'zh' ? '下载 MP4 ↓' : 'MP4 ↓';
   }
-  if(chaps){
-    chaps.innerHTML = acts.map((a, i) => `
-      <button type="button" class="mc-btn ${i===idx?'on':''}" onclick="selectScene(${i})">${esc(LANG==='zh'?a.tabZh:a.tabEn)}</button>
-    `).join('');
-  }
+  renderChoices('mcChapters', acts.map(a => LANG === 'zh' ? a.tabZh : a.tabEn), idx, 'mc-btn', selectScene);
 }
 
 function renderMovie(){
@@ -1704,14 +1240,9 @@ function selectScene(i){
   FILM_ACTIVE_BEAT = -1;
   updateFilmFrame(FILM_TIME);
 }
-function scrubFilm(ev){
-  const el = document.getElementById('cinemaScrubber');
-  if(!el) return;
-  const r = el.getBoundingClientRect();
-  const frac = clamp01((ev.clientX - r.left) / Math.max(1, r.width));
-  FILM_TIME = frac * FILM_TOTAL;
-  FILM_ACTIVE_ACT = -1;
-  FILM_ACTIVE_BEAT = -1;
+function scrubFilm(seconds){
+  // The looping film engine maps the exact duration back to its opening frame.
+  FILM_TIME = Math.min(seconds, FILM_TOTAL - 0.01);
   updateFilmFrame(FILM_TIME);
 }
 function toggleMoviePlay(){
@@ -1723,21 +1254,28 @@ function toggleFilmSpeed(){
   FILM_SPEED = FILM_SPEED === 1 ? 1.5 : 1;
   renderMovieUI();
 }
+document.getElementById('watchFilm').addEventListener('click', replayFilm);
 function replayFilm(){
+  promptPanel.classList.remove('film-cue');
   FILM_TIME = 0;
   MOVIE_PLAYING = true;
   FILM_LAST_TS = null;
   FILM_ACTIVE_ACT = -1;
   FILM_ACTIVE_BEAT = -1;
-  updateFilmFrame(0);
+  if(document.getElementById('fAct0')) updateFilmFrame(0);
 }
 function startMovieLoop(){
   if(FILM_RAF) cancelAnimationFrame(FILM_RAF);
   function tick(ts){
-    if(MOVIE_PLAYING){
+    if(MOVIE_PLAYING && !filmSlider.matches(':active')){
       if(FILM_LAST_TS !== null){
         const dt = Math.min(0.1, (ts - FILM_LAST_TS) / 1000);
-        FILM_TIME = (FILM_TIME + dt * FILM_SPEED) % FILM_TOTAL;
+        const nextTime = FILM_TIME + dt * FILM_SPEED;
+        if(FILM_TIME < FILM_FINALE && nextTime >= FILM_FINALE &&
+           !reducedMotion.matches && !document.fullscreenElement && !promptPanel.matches(':hover, :focus-within')){
+          promptPanel.classList.add('film-cue');
+        }
+        FILM_TIME = nextTime % FILM_TOTAL;
       }
       FILM_LAST_TS = ts;
       updateFilmFrame(FILM_TIME);
@@ -1751,37 +1289,43 @@ function startMovieLoop(){
 
 const COPY_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-function copyStarter(){
-  const txt = 'git clone https://github.com/rua-index/ShareRUA.git && cd ShareRUA\n# Open in your Code Agent and say:\n"Help me share my robot dataset."';
-  const btn = document.getElementById('copyStarterBtn');
-  const done = () => {
-    btn.classList.add('ok');
-    btn.innerHTML = CHECK_SVG;
-    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = COPY_SVG; }, 1600);
-  };
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
-  else done();
-}
-function copyBibtex(){
-  const el = document.getElementById('bibtexCode');
-  const btn = document.getElementById('copyBibtexBtn');
-  if(!el || !btn) return;
-  const txt = el.textContent || '';
-  const done = () => {
-    btn.classList.add('ok');
-    btn.innerHTML = CHECK_SVG;
-    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = COPY_SVG; }, 1600);
-  };
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
-  else done();
+async function copyText(button, id){
+  const label = button.querySelector('span');
+  const source = document.getElementById(id);
+  clearTimeout(button.copyTimer);
+  button.classList.remove('ok');
+  try {
+    await navigator.clipboard.writeText(source.textContent);
+    button.querySelector('svg').outerHTML = CHECK_SVG;
+    button.classList.add('ok');
+    if(label) label.textContent = I18N[LANG].prompt_done;
+  } catch {
+    button.querySelector('svg').outerHTML = COPY_SVG;
+    const range = document.createRange();
+    range.selectNodeContents(source);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    if(label) label.textContent = I18N[LANG].prompt_manual;
+  }
+  button.copyTimer = setTimeout(() => {
+    button.classList.remove('ok');
+    button.querySelector('svg').outerHTML = COPY_SVG;
+    if(label) label.textContent = I18N[LANG].prompt_copy;
+  }, 2200);
 }
 
-/* ---------- Unified Format Showcase, Roadmap & Symmetric 4-Col Labs ---------- */
 function syncFormatMedia(){
-  const img = document.getElementById('formatDiagram');
-  if(!img) return;
-  const diagSrc = LANG === 'zh' ? 'assets/vlm-io-overview-zh.svg' : 'assets/vlm-io-overview-en.svg';
-  if(img.getAttribute('src') !== diagSrc) img.setAttribute('src', diagSrc);
+  const zh = LANG === 'zh';
+  const diagram = `assets/vlm-io-overview-${LANG}.svg`;
+  document.getElementById('formatDiagram').src = diagram;
+  document.getElementById('formatFull').href = diagram;
+  document.getElementById('formatZoom').href = diagram;
+  filmSlider.ariaLabel = zh ? '短片播放进度' : 'Film position';
+  fullscreenBtn.ariaLabel = fullscreenBtn.title = zh ? '切换全屏' : 'Toggle fullscreen';
+  document.getElementById('mcReplay').title = zh ? '重新播放' : 'Replay';
+  const prompt = document.getElementById('starterPrompt');
+  prompt.textContent = I18N[LANG].prompt;
+  prompt.scrollTop = 0;
 }
 
 function renderExtras(){
@@ -1812,7 +1356,6 @@ function renderExtras(){
       </div>
     </div>`).join('');
 
-  // Official Logo Wall — VNI (HKUST) & HKUST(GZ) separated cleanly, plus "+ Your Lab" community invite card
   const INSTITUTION_CARDS = [
     {
       type: 'inst_sub',
@@ -1932,31 +1475,11 @@ function renderExtras(){
       subEn: 'Embodied AI Community',
       subZh: '具身智能社区',
       title: 'human five · Embodied AI Community'
-    },
-    {
-      type: 'join',
-      nameEn: 'Join the Community',
-      nameZh: '加入开源共建',
-      subEn: 'Share Your Trajectories →',
-      subZh: '分享你的机器人轨迹 →',
-      href: portalHref('#contribute'),
-      title: 'Join RUA-Index & ShareRUA Community'
     }
   ];
 
   const cards = INSTITUTION_CARDS.map(item => {
     const ext = ' target="_blank" rel="noopener"';
-    if(item.type === 'join'){
-      const joinExt = IS_HF_SPACE ? ext : '';
-      return `
-        <a class="logo-card join-card" href="${esc(item.href)}"${joinExt} title="${esc(item.title)}">
-          <span class="logo-join-ico" aria-hidden="true">+</span>
-          <div class="logo-meta">
-            <div class="logo-name">${esc(LANG === 'zh' ? item.nameZh : item.nameEn)}</div>
-            <div class="logo-sub">${esc(LANG === 'zh' ? item.subZh : item.subEn)}</div>
-          </div>
-        </a>`;
-    }
     if(item.type === 'inst_sub'){
       const imgStyle = item.wideSeal
         ? ' style="height:34px;max-width:66px"'
@@ -1995,11 +1518,7 @@ function renderExtras(){
         <img class="logo-full-img" src="${esc(item.img)}" alt="${esc(item.title)}">
       </a>`;
   });
-  const trackEl = document.getElementById('labsTrack');
-  if(trackEl){
-    const seq = cards.join('');
-    trackEl.innerHTML = seq + seq;
-  }
+  fillLoop('labsTrack', cards);
 }
 
 function estimateDatasetTokens(d){
@@ -2015,6 +1534,8 @@ function fmtTokensCompact(n){
   if(v >= 1e3) return `~${(v / 1e3).toFixed(1)}K`;
   return `~${v.toLocaleString()}`;
 }
+let countStart = null;
+let countFrame = 0;
 function renderStats(){
   const sum = LIVE.summary || {};
   const dash = (LIVE.dashboard && LIVE.dashboard.community) || {};
@@ -2024,11 +1545,27 @@ function renderStats(){
   const epN = Number(sum.community_episodes || tot.episodes || 0);
   const estTokens = dsList.reduce((acc, d) => acc + estimateDatasetTokens(d), 0);
   const totalImgs = Number(tot.images || dsList.reduce((acc, d) => acc + (Number(d.images) || 0), 0));
-  document.getElementById('stDatasets').textContent = dsN.toLocaleString();
-  document.getElementById('stWorlds').textContent = String(BENCHMARK_SPECS.length);
-  document.getElementById('stEpisodes').textContent = epN.toLocaleString();
-  document.getElementById('stTurns').textContent = fmtCompact(sum.community_supervised_turns || tot.supervised_turns || 0);
-  document.getElementById('stTokens').textContent = fmtTokensCompact(estTokens);
+  const values = [
+    ['stEpisodes', epN],
+    ['stDatasets', dsN],
+    ['stWorlds', BENCHMARK_SPECS.length],
+    ['stTurns', Number(sum.community_supervised_turns || tot.supervised_turns || 0), fmtCompact],
+    ['stTokens', estTokens, fmtTokensCompact]
+  ].map(([id, value, format]) => [document.getElementById(id), value, format]);
+
+  // A catalog refresh can arrive during the initial count. Keep the same clock.
+  if(countStart === null) countStart = performance.now();
+  cancelAnimationFrame(countFrame);
+  function paint(now){
+    const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, now - countStart) / 1050);
+    const fraction = 1 - (1 - progress) ** 3;
+    for(const [el, target, format] of values){
+      const value = Math.round(target * fraction);
+      el.textContent = format ? format(value) : value.toLocaleString();
+    }
+    if(progress < 1) countFrame = requestAnimationFrame(paint);
+  }
+  paint(performance.now());
   const tkCell = document.getElementById('stTokensCell');
   if(tkCell){
     tkCell.title = LANG === 'zh'
@@ -2048,10 +1585,10 @@ function renderAll(){
   updatePortalLinks();
   renderStats();
   renderHeroDash();
-  renderHeroReel();
   renderTheater();
   renderWorlds();
-  renderMovie();
+  document.querySelector('#sceneDialog form button').ariaLabel = dict.close;
+  if(document.getElementById('fAct0')) renderMovie();
   syncFormatMedia();
   renderExtras();
 }
@@ -2080,8 +1617,72 @@ async function hydrateLive(){
 }
 
 renderAll();
-startTheaterLoop();
-startMovieLoop();
+showTurn(EX_IDX,STEP_IDX);
+
+const sectionLinks = [...document.querySelectorAll('.nav a')];
+const sections = sectionLinks.map(a => document.querySelector(a.hash));
+let currentLink;
+function trackSection(){
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = sectionLinks[0];
+  for(let i = 1; i < sections.length; i++){
+    if(sections[i].getBoundingClientRect().top > innerHeight * .32) break;
+    active = sectionLinks[i];
+  }
+  // Two anchors can share the last viewport on a tall display.
+  if(atEnd){
+    active = sectionLinks.find((link,i) =>
+      link.hash === location.hash && sections[i].getBoundingClientRect().top >= 60
+    ) || sectionLinks[sectionLinks.length - 1];
+  }
+  if(currentLink === active) return;
+  currentLink?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  moveSelection(currentLink,active);
+  currentLink = active;
+}
+window.addEventListener('scroll', trackSection, {passive:true});
+window.addEventListener('resize', trackSection);
+window.addEventListener('hashchange', trackSection);
+trackSection();
+
+// Observe the stationary wrapper so a moving heading cannot retrigger its own entrance.
+const arrivalObserver = new IntersectionObserver(entries => {
+  for(const entry of entries){
+    if(!entry.isIntersecting || reducedMotion.matches || entry.boundingClientRect.top < 0) continue;
+    const section = entry.target.closest('section');
+    const parts = section.querySelectorAll(
+      '.sec-eyebrow,.sec-h2,.theater-tabs,.theater-stage,.gal-filters,.logo-wall,.guide-copy p,.guide-copy .hero-acts,.starter,.eco-card,.cite-box'
+    );
+    if([...parts].some(part => part.getAnimations().length)) continue;
+    parts.forEach((part,i) => {
+      part.animate([
+        {transform:`translateY(${i ? 22 : 12}px)`,opacity:.3},
+        {transform:'none',opacity:1}
+      ],{duration:420,delay:Math.min(i,4)*58,easing:'cubic-bezier(.2,.7,.26,1)',fill:'backwards'});
+    });
+  }
+},{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.sec-h2').forEach(heading => arrivalObserver.observe(heading.parentElement));
+
+// Only advance the two players while the corresponding sample is on screen.
+const playerObserver = new IntersectionObserver(entries => {
+  for(const entry of entries){
+    if(entry.target.id === 'cinemaViewport'){
+      cancelAnimationFrame(FILM_RAF);
+      FILM_LAST_TS = null;
+      if(entry.isIntersecting){
+        renderMovie();
+        startMovieLoop();
+      }
+    } else {
+      theaterVisible = entry.isIntersecting;
+      startTheaterLoop();
+    }
+  }
+});
+playerObserver.observe(document.querySelector('.theater-stage'));
+playerObserver.observe(document.getElementById('cinemaViewport'));
 hydrateLive();
 </script>
 </body>
