@@ -4,7 +4,7 @@
 //   Act 1 (00–09s): 4 Scattered Floating Lab Islands (Own HF · 100%) -> Wake Beacon -> GitHub CI ✓ -> ShareRUA Hub
 //   Act 2 (09–16.5s): 4 Real-Photo Input Trajectories -> Co-Train Open *RUA Family -> 4 Real-Photo Skill Screens
 //   Act 3 (16.5–24s): Community Review, Curation & Two-Stage Open RUA Capability Scaling
-//   Finale (24–27s): Minimalist Brand Lockup (Every Robot Run. Open, Verifiable, Reusable.)
+//   Finale (24–27s): Minimalist Brand Lockup (Open Trajectories for Robot-Use Agents.)
 
 (function () {
   const ACT_TIMINGS = [
@@ -377,7 +377,7 @@
         <path d="M-14 28 L-24 19 L-12 15" stroke="#5eead4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
         <path id="a0CoreStar" d="M0 -13 L5 -5 L13 0 L5 5 L0 13 L-5 5 L-13 0 L-5 -5 Z" fill="#fef08a" opacity=".45"/>
         <text x="0" y="148" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">ShareRUA</text>
-        <text id="a0HubSub" x="0" y="176" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#5eead4" opacity=".55" data-en="50,409+ Runs · 48 Scenes" data-zh="50,409+ 轨迹 · 48 场景">50,409+ Runs · 48 Scenes</text>
+        <text id="a0HubSub" x="0" y="176" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#5eead4" opacity=".55" data-en="Real & simulated runs" data-zh="真机与仿真轨迹">Real & simulated runs</text>
       </g>
     </g>
 
