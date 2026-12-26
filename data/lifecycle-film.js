@@ -35,11 +35,11 @@
       tabEn: '02 · Co-Train *RUA',
       tabZh: '02 · 共训 *RUA',
       beatsEn: [
-        'Your trajectories join 48 community scenes to co-train StarRUA and future *RUA models.',
+        'Your trajectories join 55 community scenes to co-train StarRUA and future *RUA models.',
         'Across real arms, dexterous hands, and humanoids, the open RUA family wakes up together.'
       ],
       beatsZh: [
-        '你的轨迹与社区 48 个场景汇合，共同训练 StarRUA 及更多未知的 *RUA 模型。',
+        '你的轨迹与社区 55 个场景汇合，共同训练 StarRUA 及更多未知的 *RUA 模型。',
         '从真机双臂到灵巧手与人形，开源 RUA 家族在多元交互中同步觉醒。'
       ]
     },
@@ -651,7 +651,7 @@
         <path d="M-13 26 L-22 17 L-11 13" stroke="#5eead4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M0 -12 L4.5 -4.5 L12 0 L4.5 4.5 L0 12 L-4.5 4.5 L-12 0 L-4.5 -4.5 Z" fill="#fef08a"/>
       </g>
-      <text x="640" y="362" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="900" fill="#ffffff" letter-spacing="-.02em" data-en="Every Robot Run. Open, Verifiable, Reusable." data-zh="让每一次机器人交互，开放、可见、被复用。">Every Robot Run. Open, Verifiable, Reusable.</text>
+      <text x="640" y="362" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="900" fill="#ffffff" letter-spacing="-.02em" data-en="Open Trajectories for Robot-Use Agents." data-zh="让每一次机器人交互，开放、可见、被复用。">Open Trajectories for Robot-Use Agents.</text>
       <rect x="470" y="416" width="340" height="50" rx="25" fill="rgba(37,99,235,.22)" stroke="url(#gBlueTeal)" stroke-width="2.2"/>
       <text x="640" y="447" text-anchor="middle" font-family="monospace" font-size="18" font-weight="850" fill="#f8fafc">rua-index.github.io</text>
     </g>

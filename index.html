@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUA-Index · Open Index for Robot-Use Agents</title>
 <link rel="icon" type="image/svg+xml" href="assets/rua-index-logo.svg">
-<meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulation multi-turn trajectories across 55 collected robots and benchmarks via ShareRUA.">
+<meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulated multi-turn trajectories across 55 robots and simulators via ShareRUA.">
 <style>
 :root{
   --void:#050811;
@@ -796,10 +796,10 @@ code,pre{font-family:var(--mono)}
           <span class="rec-dot" aria-hidden="true"></span>
           <span data-i18n="hero_slate">OPEN INDEX FOR ROBOT-USE AGENTS</span>
         </span>
-        <h1 data-i18n="hero_title">Every Robot Run.<br><span class="grad">Open, Verifiable, Reusable.</span></h1>
+        <h1 data-i18n="hero_title">Open Trajectories for<br><span class="grad">Robot-Use Agents.</span></h1>
         <div class="hero-acts">
           <a class="btn glow" data-portal-href="#explore" href="./ShareRUA/#explore" data-i18n="cta_hub">Explore ShareRUA Data Hub →</a>
-          <a class="btn" href="#contribute" data-i18n="cta_movie">▶ Watch 5-Step Cartoon Guide</a>
+          <a class="btn" href="#contribute" data-i18n="cta_movie">▶ Watch Overview</a>
           <a class="btn" href="https://huggingface.co/shareRUA" target="_blank" rel="noopener">Hugging Face ↗</a>
         </div>
       </div>
@@ -812,9 +812,9 @@ code,pre{font-family:var(--mono)}
     <div class="wrap">
       <div class="hero-stats">
         <div class="hs-cell"><div class="hs-v" id="stDatasets">—</div><div class="hs-k" data-i18n="st_ds">Verified Datasets</div></div>
-        <div class="hs-cell"><div class="hs-v" id="stWorlds">48</div><div class="hs-k" data-i18n="st_wd">Collected Robots &amp; Simulators</div></div>
+        <div class="hs-cell"><div class="hs-v" id="stWorlds">55</div><div class="hs-k" data-i18n="st_wd">Robots &amp; Simulators</div></div>
         <div class="hs-cell"><div class="hs-v" id="stEpisodes">—</div><div class="hs-k" data-i18n="st_ep">Multi-Turn Trajectories</div></div>
-        <div class="hs-cell"><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Supervised Decision Turns</div></div>
+        <div class="hs-cell"><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Decision Turns</div></div>
         <div class="hs-cell" id="stTokensCell"><div class="hs-v" id="stTokens">—</div><div class="hs-k" data-i18n="st_tk">Multimodal Tokens</div></div>
       </div>
 
@@ -835,14 +835,14 @@ code,pre{font-family:var(--mono)}
         </div>
         <div class="hd-card">
           <div class="hd-head">
-            <h3 data-i18n="hd_cot">CoT Source Distribution</h3>
+            <h3 data-i18n="hd_cot">CoT Distribution</h3>
             <span data-i18n="hd_eps_unit">Episodes</span>
           </div>
           <div id="hdCot"></div>
         </div>
         <div class="hd-card">
           <div class="hd-head">
-            <h3 data-i18n="hd_hist">Turn Length Distribution</h3>
+            <h3 data-i18n="hd_hist">Turn Distribution</h3>
             <span data-i18n="hd_turns_unit">Turns / Ep</span>
           </div>
           <div id="hdHist"></div>
@@ -855,7 +855,7 @@ code,pre{font-family:var(--mono)}
   <section class="theater-sec" id="theater">
     <div class="wrap">
       <div class="sec-eyebrow" data-i18n="th_eye">LIVE TRAJECTORY THEATER</div>
-      <h2 class="sec-h2" data-i18n="th_h2">Watch Real Embodied Agents Think &amp; Act</h2>
+      <h2 class="sec-h2" data-i18n="th_h2">See Embodied Agents Think &amp; Act</h2>
 
       <div class="theater-tabs" id="theaterTabs"></div>
 
@@ -899,7 +899,7 @@ code,pre{font-family:var(--mono)}
             <div>
               <div class="mind-head">
                 <span class="mind-pill act">ACTION</span>
-                <span class="mind-sub" data-i18n="th_act_sub">ASSISTANT · CONTROL / TOOL PAYLOAD</span>
+                <span class="mind-sub" data-i18n="th_act_sub">ACTION / TOOL OUTPUT</span>
               </div>
               <pre class="act-box" id="thAction">—</pre>
             </div>
@@ -907,19 +907,19 @@ code,pre{font-family:var(--mono)}
         </div>
         <div class="th-foot">
           <span id="thFootNote">—</span>
-          <a class="btn sm light" id="thOpenAllBtn" data-portal-href="#explore" href="./ShareRUA/#explore">Inspect All Datasets on ShareRUA →</a>
+          <a class="btn sm light" id="thOpenAllBtn" data-portal-href="#explore" href="./ShareRUA/#explore">Browse All Datasets on ShareRUA →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT III: COLLECTED ROBOTS & BENCHMARKS MOSAIC -->
+  <!-- ACT III: ROBOTS & SIMULATORS MOSAIC -->
   <section class="gallery-sec" id="worlds">
     <div class="wrap">
       <div class="gal-head">
         <div>
-          <div class="sec-eyebrow light-ink" data-i18n="gal_eye">COLLECTED ROBOTS &amp; SIMULATORS</div>
-          <h2 class="sec-h2" id="galH2" data-i18n="gal_h2">55 Collected Robots &amp; Simulators. One Unified Format.</h2>
+          <div class="sec-eyebrow light-ink" data-i18n="gal_eye">ROBOTS &amp; SIMULATORS</div>
+          <h2 class="sec-h2" id="galH2" data-i18n="gal_h2">55 Robots &amp; Simulators. One Unified Format.</h2>
         </div>
         <div class="gal-filters" id="galFilters"></div>
       </div>
@@ -931,8 +931,8 @@ code,pre{font-family:var(--mono)}
   <!-- ACT IV: CONTINUOUS LIFECYCLE ANIME SHORT + DATA SPEC -->
   <section class="movie-sec" id="contribute">
     <div class="wrap">
-      <div class="sec-eyebrow light-ink" data-i18n="mv_eye">OPEN RUA FLYWHEEL · ANIMATED SHORT</div>
-      <h2 class="sec-h2" data-i18n="mv_h2">Lifecycle of a Robot Trajectory: From Lab Drives to an Evolving Open RUA Community</h2>
+      <div class="sec-eyebrow light-ink" data-i18n="mv_eye">HOW SHARERUA WORKS</div>
+      <h2 class="sec-h2" data-i18n="mv_h2">From Lab Drives to an Open RUA Community</h2>
 
       <div class="cinema-shell">
         <div class="cinema-viewport" id="cinemaViewport">
@@ -969,14 +969,14 @@ code,pre{font-family:var(--mono)}
         <div class="format-bar">
           <div class="format-title">
             <span class="format-tag">DATA SPEC</span>
-            <span data-i18n="fmt_title">ShareRUA Data Boundary Spec on Standard VLM Chat Format</span>
+            <span data-i18n="fmt_title">ShareRUA Data Spec · Standard VLM Chat Format</span>
           </div>
           <div class="format-ctrls">
             <a class="fmt-spec-link" href="https://github.com/rua-index/ShareRUA/blob/main/datakit/docs/data-format.md" target="_blank" rel="noopener" data-i18n="vid_spec">Data Spec ↗</a>
           </div>
         </div>
         <div class="format-stage">
-          <img id="formatDiagram" src="assets/vlm-io-overview-en.svg" alt="ShareRUA Data Boundary Spec">
+          <img id="formatDiagram" src="assets/vlm-io-overview-en.svg" alt="ShareRUA Data Spec">
         </div>
       </div>
     </div>
@@ -988,7 +988,7 @@ code,pre{font-family:var(--mono)}
       <div class="sec-eyebrow" data-i18n="eco_eye">RUA-INDEX ECOSYSTEM</div>
       <h2 class="sec-h2" data-i18n="eco_h2">Data, Environments, and Models. One Open Stack.</h2>
       <p class="sec-p" data-i18n="eco_p">
-        Three open pillars built with the community: multi-turn interaction data via ShareRUA, Real2Sim &amp; interactive environment assets, and open Robot-Use Agent models.
+        Three open pillars built with the community: multi-turn trajectory data via ShareRUA, Real2Sim &amp; interactive environments, and open Robot-Use Agent models.
       </p>
 
       <div class="eco-grid" id="ecoGrid"></div>
@@ -1001,9 +1001,9 @@ code,pre{font-family:var(--mono)}
       <div class="labs-head">
         <div>
           <div class="sec-eyebrow light-ink" data-i18n="labs_eye">OPEN COMMUNITY</div>
-          <h2 class="sec-h2" data-i18n="labs_h2">Built Together with the Community</h2>
+          <h2 class="sec-h2" data-i18n="labs_h2">Built with the Community</h2>
         </div>
-        <a class="labs-more" data-portal-href="#contributors" href="./ShareRUA/#contributors" data-i18n="labs_all">Explore Participating Teams →</a>
+        <a class="labs-more" data-portal-href="#contributors" href="./ShareRUA/#contributors" data-i18n="labs_all">All Contributors →</a>
       </div>
     </div>
     <div class="logo-wall" aria-label="Participating Institutions and Labs">
@@ -1055,7 +1055,7 @@ code,pre{font-family:var(--mono)}
 
 <script src="data/fallback-snapshot.js?v=20261224"></script>
 <script src="data/visual-assets.js?v=20261224"></script>
-<script src="data/lifecycle-film.js?v=20261224"></script>
+<script src="data/lifecycle-film.js?v=20261226"></script>
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
 const IS_HF_SPACE = /(?:^|\.)hf\.space$/i.test(window.location.hostname);
@@ -1171,43 +1171,43 @@ const I18N = {
     nav_env: 'Env Hub',
     nav_model: 'Model Hub',
     hero_slate: 'OPEN INDEX FOR ROBOT-USE AGENTS',
-    hero_title: 'Every Robot Run.<br><span class="grad">Open, Verifiable, Reusable.</span>',
+    hero_title: 'Open Trajectories for<br><span class="grad">Robot-Use Agents.</span>',
     cta_hub: 'Explore ShareRUA Data Hub →',
-    cta_movie: '▶ Watch Lifecycle Short',
+    cta_movie: '▶ Watch Overview',
     st_ds: 'Verified Datasets',
-    st_wd: 'Collected Robots & Simulators',
+    st_wd: 'Robots & Simulators',
     st_ep: 'Multi-Turn Trajectories',
-    st_tr: 'Supervised Decision Turns',
+    st_tr: 'Decision Turns',
     st_tk: 'Multimodal Tokens',
-    dash_toggle_closed: 'Expand Data Breakdown (Origin · CoT · Turn Length)',
+    dash_toggle_closed: 'Show Data Breakdown (Origin · CoT · Turns)',
     dash_toggle_open: 'Hide Data Breakdown',
     hd_origin: 'Data Origin',
-    hd_cot: 'CoT Source Distribution',
-    hd_hist: 'Turn Length Distribution',
+    hd_cot: 'CoT Distribution',
+    hd_hist: 'Turn Distribution',
     hd_eps_unit: 'Episodes',
     hd_turns_unit: 'Turns / Ep',
     th_eye: 'LIVE TRAJECTORY THEATER',
-    th_h2: 'Watch Real Embodied Agents Think & Act',
+    th_h2: 'See Embodied Agents Think & Act',
     th_goal_sub: 'OBSERVATION & GOAL',
     th_think_sub: 'VISUAL REASONING',
-    th_act_sub: 'ASSISTANT · CONTROL / TOOL PAYLOAD',
-    gal_eye: 'COLLECTED ROBOTS & SIMULATORS',
-    gal_h2: '55 Collected Robots & Simulators. One Unified Format.',
-    gal_p: 'Every tile is a real camera frame from verified ShareRUA trajectories across 5 real-robot setups and 43 simulation suites covering manipulation, humanoid/dexterous control, navigation, and safety.',
-    mv_eye: 'OPEN RUA FLYWHEEL · ANIMATED SHORT',
-    mv_h2: 'Lifecycle of a Robot Trajectory: From Lab Drives to an Evolving Open RUA Community',
-    mv_p: 'Watch how scattered rollouts across diverse agents align in parallel through ShareRUA, land in your own Hugging Face repo, co-train StarRUA and future *RUA models, and keep leveling up through community review.',
+    th_act_sub: 'ACTION / TOOL OUTPUT',
+    gal_eye: 'ROBOTS & SIMULATORS',
+    gal_h2: '55 Robots & Simulators. One Unified Format.',
+    gal_p: 'Every tile is a real camera frame from ShareRUA trajectories across 7 real-robot platforms and 48 simulation suites covering manipulation, humanoid/dexterous control, navigation, and safety.',
+    mv_eye: 'HOW SHARERUA WORKS',
+    mv_h2: 'From Lab Drives to an Open RUA Community',
+    mv_p: 'See how scattered robot rollouts align through ShareRUA, stay in your own Hugging Face repo, co-train open *RUA models, and improve continuously through community curation.',
     mv_cta: 'Join ShareRUA Commons →',
     mv_copy: 'Copy Starter Prompt',
     mv_copied: 'Copied ✓',
-    fmt_title: 'ShareRUA Data Boundary Spec on Standard VLM Chat Format',
+    fmt_title: 'ShareRUA Data Spec · Standard VLM Chat Format',
     vid_spec: 'Data Spec ↗',
     eco_eye: 'RUA-INDEX ECOSYSTEM',
     eco_h2: 'Data, Environments, and Models. One Open Stack.',
-    eco_p: 'Three open pillars built with the community: multi-turn interaction data via ShareRUA, Real2Sim & interactive environment assets, and open Robot-Use Agent models.',
+    eco_p: 'Three open pillars built with the community: multi-turn trajectory data via ShareRUA, Real2Sim & interactive environments, and open Robot-Use Agent models.',
     labs_eye: 'OPEN COMMUNITY',
-    labs_h2: 'Built Together with the Community',
-    labs_all: 'Explore Participating Teams →',
+    labs_h2: 'Built with the Community',
+    labs_all: 'All Contributors →',
     cite_eye: 'CITATION',
     cite_h2: 'Cite ShareRUA',
     cite_note: 'Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.',
@@ -1491,17 +1491,17 @@ function renderTheater(){
 
   document.getElementById('thThink').textContent = step.think || (LANG==='zh'
     ? '（该步为直接控制策略输出，无显式 <think> 文本）'
-    : '(Direct policy output step without explicit <think> text)');
+    : '(Direct action step; no explicit <think> trace)');
   document.getElementById('thAction').textContent = step.action || '—';
   document.getElementById('thFootNote').textContent = LANG==='zh'
     ? `真实抽样自 ShareRUA 已收集数据集 · slug: ${ex.slug}`
-    : `Sampled directly from collected ShareRUA dataset · slug: ${ex.slug}`;
+    : `Sampled from ShareRUA · ${ex.slug}`;
   const dsCount = Number((LIVE.summary && LIVE.summary.community_datasets) || 34);
   const openBtn = document.getElementById('thOpenAllBtn');
   if(openBtn){
     openBtn.textContent = LANG === 'zh'
       ? `在 ShareRUA 浏览全部 ${dsCount} 个数据集 →`
-      : `Inspect All ${dsCount} Datasets on ShareRUA →`;
+      : `Browse All ${dsCount} Datasets on ShareRUA →`;
   }
 }
 function selectExample(i){ EX_IDX = i; STEP_IDX = 0; renderTheater(); }
@@ -1564,7 +1564,7 @@ function renderWorlds(){
   if(galH2){
     galH2.textContent = LANG === 'zh'
       ? `已收集 ${liveList.length} 个真机与仿真场景，统一多轮交互格式`
-      : `${liveList.length} Collected Robots & Simulators. One Unified Format.`;
+      : `${liveList.length} Robots & Simulators. One Unified Format.`;
   }
   const nReal = liveList.filter(x => x.group === 'real').length;
   const nManip = liveList.filter(x => x.group === 'manip').length;
@@ -1795,9 +1795,9 @@ function renderExtras(){
     [false, 'COMING SOON', '02 · Environments · Env Hub', '共建开放的机器人仿真环境与 Real2Sim 资产库，涵盖高保真交互场景、物理资产与标准化评测环境。', '参与环境资产共建 ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
     [false, 'COMING SOON', '03 · Models · Model Hub', '收录基于开放轨迹训练的 Robot-Use Agent 基线权重、微调配方与真机/仿真透明评测报告。', '参考训练框架 StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
   ] : [
-    [true, '● LIVE NOW', '01 · Data · ShareRUA', 'Open commons pooling real-robot and simulation multi-turn trajectories with physical contracts, automated leakage checks, and live previews.', 'Enter ShareRUA Data Hub →', portalHref('#explore'), IS_HF_SPACE],
+    [true, '● LIVE NOW', '01 · Data · ShareRUA', 'An open hub of real-robot and simulated multi-turn trajectories with unified schemas, automated CI checks, and frame-by-frame previews.', 'Open ShareRUA Data Hub →', portalHref('#explore'), IS_HF_SPACE],
     [false, 'COMING SOON', '02 · Environments · Env Hub', 'Open library of Real2Sim digital twins, interactive robot scenes, physical assets, and standardized simulation environments.', 'Contribute Env Assets ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
-    [false, 'COMING SOON', '03 · Models · Model Hub', 'Open index of Robot-Use Agent checkpoints, fine-tuning recipes trained on community trajectories, and transparent eval tracks.', 'Reference Trainer: StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
+    [false, 'COMING SOON', '03 · Models · Model Hub', 'Open index of Robot-Use Agent checkpoints, training recipes built on community trajectories, and reproducible benchmarks.', 'Explore StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
   ];
   document.getElementById('ecoGrid').innerHTML = eco.map(([live, b, t, d, lk, href, ext], idx) => `
     <div class="eco-card ${live ? 'live' : ''}">
