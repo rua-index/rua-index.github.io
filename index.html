@@ -1252,7 +1252,7 @@ const I18N = {
     fmt_title: '基于标准 VLM 对话格式的 ShareRUA 数据边界规范',
     vid_spec: '格式文档 ↗',
     eco_eye: 'RUA-INDEX 开源生态',
-    eco_h2: '数据、环境与模型，共建开放具身底座',
+    eco_h2: '数据、环境与模型，共建开放具身社区',
     eco_p: '面向 Robot-Use Agent 的三块开放基石：多轮交互数据中心（ShareRUA）、Real2Sim 与高保真交互环境资产，以及透明评测的开源具身模型生态。',
     labs_eye: '开源共建社区',
     labs_h2: '与开源社区共同建设',
@@ -1877,6 +1877,36 @@ function renderExtras(){
     },
     {
       type: 'inst_sub',
+      seal: 'assets/logos/tsinghua_seal.svg',
+      nameEn: 'RUABench Team',
+      nameZh: 'RUABench 团队',
+      subEn: 'Tsinghua University',
+      subZh: '清华大学',
+      href: 'https://ruabench.github.io/',
+      title: 'RUABench Team · Tsinghua University'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/umd_seal.svg',
+      nameEn: 'University of Maryland',
+      nameZh: '马里兰大学',
+      subEn: 'UMD',
+      subZh: 'UMD',
+      href: 'https://www.umd.edu/',
+      title: 'University of Maryland (UMD)'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/notre_dame_seal.svg',
+      nameEn: 'University of Notre Dame',
+      nameZh: '圣母大学',
+      subEn: 'Notre Dame',
+      subZh: 'Notre Dame',
+      href: 'https://www.nd.edu/',
+      title: 'University of Notre Dame'
+    },
+    {
+      type: 'inst_sub',
       seal: 'assets/logos/openmoss.png',
       wideSeal: true,
       nameEn: 'OpenETA Team',
@@ -1892,6 +1922,16 @@ function renderExtras(){
       name: 'starVLA Community',
       href: 'https://github.com/starVLA',
       title: 'starVLA Community'
+    },
+    {
+      type: 'inst_sub',
+      seal: 'assets/logos/humanfive.jpg',
+      rounded: true,
+      nameEn: 'human five',
+      nameZh: 'human five',
+      subEn: 'Embodied AI Community',
+      subZh: '具身智能社区',
+      title: 'human five · Embodied AI Community'
     },
     {
       type: 'join',
@@ -1918,15 +1958,18 @@ function renderExtras(){
         </a>`;
     }
     if(item.type === 'inst_sub'){
-      const imgStyle = item.wideSeal ? ' style="height:34px;max-width:66px"' : '';
-      return `
-        <a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">
+      const imgStyle = item.wideSeal
+        ? ' style="height:34px;max-width:66px"'
+        : (item.rounded ? ' style="width:42px;height:42px;border-radius:10px;object-fit:cover"' : '');
+      const inner = `
           <img class="logo-seal-img" src="${esc(item.seal)}" alt="${esc(item.title)}"${imgStyle}>
           <div class="logo-meta">
             <div class="logo-name">${esc(LANG === 'zh' ? item.nameZh : item.nameEn)}</div>
             <div class="logo-sub">${esc(LANG === 'zh' ? item.subZh : item.subEn)}</div>
-          </div>
-        </a>`;
+          </div>`;
+      return item.href
+        ? `<a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">${inner}</a>`
+        : `<div class="logo-card" title="${esc(item.title)}">${inner}</div>`;
     }
     if(item.type === 'brand'){
       return `
