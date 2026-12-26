@@ -89,45 +89,33 @@
     return { tWrap, actIdx, localT, beatIdx, isFinale };
   }
 
+  // Reuse three soft textures instead of shading scaled radial gradients every frame.
+  function glowTexture(stops) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    for (const [offset, color] of stops) glow.addColorStop(offset, color);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 128, 128);
+    return canvas.toDataURL();
+  }
+
   function buildStageSvg() {
+    const goldAura = glowTexture([[0, '#fbbf2494'], [.55, '#f59e0b2e'], [1, '#f59e0b00']]);
+    const cyanAura = glowTexture([[0, '#2dd4bf9e'], [.52, '#3b82f633'], [1, '#3b82f600']]);
+    const violetAura = glowTexture([[0, '#c084fc75'], [1, '#a855f700']]);
     const crystalPoly = '0,-16 14,-8 14,8 0,16 -14,8 -14,-8';
     return `
     <defs>
-      <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#050b19"/>
-        <stop offset="52%" stop-color="#0a1630"/>
-        <stop offset="100%" stop-color="#050c1c"/>
-      </linearGradient>
-      <radialGradient id="nebulaBlue" cx="22%" cy="22%" r="58%">
-        <stop offset="0%" stop-color="#2563eb" stop-opacity=".28"/>
-        <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="nebulaTeal" cx="80%" cy="74%" r="55%">
-        <stop offset="0%" stop-color="#0d9488" stop-opacity=".26"/>
-        <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="goldAura" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fbbf24" stop-opacity=".58"/>
-        <stop offset="55%" stop-color="#f59e0b" stop-opacity=".18"/>
-        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="cyanAura" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".62"/>
-        <stop offset="52%" stop-color="#3b82f6" stop-opacity=".20"/>
-        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="violetAura" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#c084fc" stop-opacity=".46"/>
-        <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
-      </radialGradient>
+      <image id="goldAura" width="1" height="1" href="${goldAura}"/>
+      <image id="cyanAura" width="1" height="1" href="${cyanAura}"/>
+      <image id="violetAura" width="1" height="1" href="${violetAura}"/>
       <linearGradient id="gBlueTeal" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#14b8a6"/>
       </linearGradient>
       <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#3b82f6"/><stop offset="55%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#34d399"/>
-      </linearGradient>
-      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/>
       </linearGradient>
       <linearGradient id="gIsland" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#111a31"/><stop offset="100%" stop-color="#070d1d"/>
@@ -143,27 +131,10 @@
         <stop offset="50%" stop-color="#2dd4bf" stop-opacity=".32"/>
         <stop offset="100%" stop-color="#3b82f6" stop-opacity=".08"/>
       </linearGradient>
-      <linearGradient id="gChartArea" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".36"/>
-        <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="gBeamDown" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#5eead4" stop-opacity=".32"/>
-        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-      </linearGradient>
-      <pattern id="microDot" width="32" height="32" patternUnits="userSpaceOnUse">
-        <circle cx="16" cy="16" r="1" fill="rgba(148,163,184,.10)"/>
-      </pattern>
       <clipPath id="clipIslImg"><rect x="18" y="18" width="118" height="74" rx="9"/></clipPath>
       <clipPath id="clipA1In"><rect x="10" y="10" width="104" height="72" rx="10"/></clipPath>
       <clipPath id="clipHolo"><rect x="10" y="10" width="104" height="72" rx="10"/></clipPath>
     </defs>
-
-    <!-- Persistent Deep Space Backdrop -->
-    <rect width="1280" height="720" fill="url(#skyBg)"/>
-    <rect width="1280" height="720" fill="url(#nebulaBlue)"/>
-    <rect width="1280" height="720" fill="url(#nebulaTeal)"/>
-    <rect width="1280" height="720" fill="url(#microDot)"/>
 
     <g id="starField">
       ${[
@@ -205,7 +176,7 @@
 
       <!-- ISLAND 0 (Top-Left, ★ YOUR LAB): Real Bimanual Arm + Chibi Researcher + Own HF 100% -->
       <g id="a0Isl0" transform="translate(36,78)">
-        <ellipse cx="172" cy="96" rx="196" ry="104" fill="url(#goldAura)" opacity=".28"/>
+        <use href="#goldAura" transform="translate(-24,-8) scale(392,208)" opacity=".28"/>
         <path d="M18 190 L324 190 L294 218 L224 211 L172 225 L98 212 L46 216 Z" fill="url(#gIsland)" stroke="rgba(251,191,36,.44)" stroke-width="1.6"/>
         <rect x="4" y="4" width="338" height="188" rx="20" fill="rgba(22,18,12,.94)" stroke="#fbbf24" stroke-width="2.8"/>
         <!-- Large real robot monitor -->
@@ -360,7 +331,7 @@
       <g id="a0Hub" transform="translate(1118,334)">
         <circle id="a0Wave1" cx="0" cy="0" r="68" stroke="#2dd4bf" stroke-width="2.8" opacity="0"/>
         <circle id="a0Wave2" cx="0" cy="0" r="68" stroke="#fbbf24" stroke-width="2.2" opacity="0"/>
-        <circle id="a0HubGlow" cx="0" cy="0" r="154" fill="url(#cyanAura)" opacity=".18"/>
+        <use id="a0HubGlow" href="#cyanAura" transform="translate(-154,-154) scale(308)" opacity=".18"/>
         <circle id="a0OrbitOuter" cx="0" cy="0" r="110" stroke="rgba(96,165,250,.40)" stroke-width="2" stroke-dasharray="12 9" opacity=".35"/>
         <circle id="a0OrbitInner" cx="0" cy="0" r="86" stroke="rgba(94,234,212,.52)" stroke-width="2" stroke-dasharray="7 8" opacity=".40"/>
         ${[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => {
@@ -382,8 +353,8 @@
     </g>
 
     <!-- ==================== ACT 1 (09–16.5s): CO-TRAINING OPEN *RUA SQUAD (REAL ROBOT PHOTOS ON BOTH SIDES!) ==================== -->
-    <g id="fAct1" opacity="0">
-      <polygon points="468,0 812,0 894,590 386,590" fill="url(#gBeamDown)" opacity=".55"/>
+    <g id="fAct1" opacity="0" aria-hidden="true">
+      <polygon points="468,0 812,0 894,590 386,590" fill="#5eead4" opacity=".07"/>
 
       <!-- Left convergence streams curving into lower arena core -->
       <g fill="none" stroke-linecap="round">
@@ -421,13 +392,13 @@
       <!-- CENTERPIECE: OPEN RUA MODEL SQUAD (StarRUA + Hero *RUA + ??? RUA) -->
       <g id="a1Squad" transform="translate(640,350)">
         <ellipse cx="0" cy="150" rx="184" ry="26" fill="url(#gFloor)" stroke="rgba(45,212,191,.48)" stroke-width="2"/>
-        <circle id="a1Aura" cx="0" cy="-16" r="172" fill="url(#cyanAura)" opacity=".75"/>
+        <use id="a1Aura" href="#cyanAura" transform="translate(-172,-188) scale(344)" opacity=".75"/>
         <circle id="a1Ring1" cx="0" cy="-16" r="154" stroke="#38bdf8" stroke-width="2" stroke-dasharray="18 11" opacity=".50"/>
         <circle id="a1Ring2" cx="0" cy="-16" r="124" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="7 9" opacity=".40"/>
 
         <!-- LEFT WING: ★ StarRUA -->
         <g id="a1WingLeft" transform="translate(-122,-140)">
-          <circle cx="0" cy="0" r="46" fill="url(#goldAura)" opacity=".45"/>
+          <use href="#goldAura" transform="translate(-46,-46) scale(92)" opacity=".45"/>
           <path d="M0 -44 L3.5 -34 L13 -31 L3.5 -28 L0 -18 L-3.5 -28 L-13 -31 L-3.5 -34 Z" fill="#fbbf24"/>
           <rect x="-34" y="-25" width="68" height="46" rx="16" fill="url(#gArmorGold)" stroke="#fbbf24" stroke-width="2.4"/>
           <rect x="-23" y="-14" width="46" height="23" rx="8" fill="#030712"/>
@@ -439,7 +410,7 @@
 
         <!-- RIGHT WING: ??? RUA -->
         <g id="a1WingRight" transform="translate(122,-140)">
-          <circle cx="0" cy="0" r="46" fill="url(#violetAura)" opacity=".55"/>
+          <use href="#violetAura" transform="translate(-46,-46) scale(92)" opacity=".55"/>
           <circle cx="0" cy="-34" r="6" fill="#c084fc"/>
           <rect x="-34" y="-25" width="68" height="46" rx="16" fill="rgba(15,23,42,.82)" stroke="#c084fc" stroke-width="2.4" stroke-dasharray="7 4"/>
           <rect x="-23" y="-14" width="46" height="23" rx="8" fill="rgba(3,7,18,.92)"/>
@@ -463,7 +434,7 @@
           <path id="a1EyeFlare" d="M-17 -54 L-15 -42 L-3 -40 L-15 -38 L-17 -26 L-19 -38 L-31 -40 L-19 -42 Z M17 -54 L19 -42 L31 -40 L19 -38 L17 -26 L15 -38 L3 -40 L15 -42 Z" fill="#ffffff" opacity="0"/>
           <rect x="-62" y="-2" width="124" height="80" rx="26" fill="url(#gArmor)" stroke="#2dd4bf" stroke-width="3.2"/>
           <circle cx="0" cy="36" r="27" fill="rgba(37,99,235,.34)" stroke="#60a5fa" stroke-width="2.2"/>
-          <text id="a1ChestStar" x="0" y="48" text-anchor="middle" font-family="monospace" font-size="36" font-weight="900" fill="url(#gGold)">*</text>
+          <text id="a1ChestStar" x="0" y="48" text-anchor="middle" font-family="monospace" font-size="36" font-weight="900" fill="#fbbf24">*</text>
           <g id="a1ArmR">
             <path d="M62 18 L90 2 L106 -16" stroke="#60a5fa" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="90" cy="2" r="7.5" fill="#0f172a" stroke="#5eead4" stroke-width="3"/>
@@ -497,7 +468,7 @@
     </g>
 
     <!-- ==================== ACT 2 (16.5–24s): COMMUNITY REVIEW, CURATION & RUA ASCENSION ==================== -->
-    <g id="fAct2" opacity="0">
+    <g id="fAct2" opacity="0" aria-hidden="true">
       <g id="a2SpeedLines" stroke="#5eead4" stroke-width="1.8" opacity="0">
         <line x1="650" y1="210" x2="1260" y2="120"/><line x1="690" y1="290" x2="1260" y2="210"/>
         <line x1="740" y1="380" x2="1260" y2="300"/><line x1="660" y1="450" x2="1260" y2="390"/>
@@ -556,12 +527,12 @@
 
       <!-- Animated Sorting Particles -->
       <g id="a2Good0"><polygon points="${crystalPoly}" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#052e16">✓</text></g>
-      <g id="a2Good1"><polygon points="${crystalPoly}" fill="url(#gGold)" stroke="#fef08a" stroke-width="2"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#451a03">★</text></g>
+      <g id="a2Good1"><polygon points="${crystalPoly}" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#451a03">★</text></g>
       <g id="a2Bad0"><rect x="-15" y="-12" width="30" height="24" rx="7" fill="#e11d48" stroke="#fda4af" stroke-width="2"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#fff">✗</text></g>
 
       <!-- CENTER: Community Curation Prism -->
       <g transform="translate(462,330)">
-        <circle cx="0" cy="0" r="84" fill="url(#cyanAura)" opacity=".46"/>
+        <use href="#cyanAura" transform="translate(-84,-84) scale(168)" opacity=".46"/>
         <polygon points="-72,-66 64,-42 64,42 -72,66" fill="#0a1326" stroke="#2dd4bf" stroke-width="3.4"/>
         <text x="-6" y="-7" text-anchor="middle" font-family="sans-serif" font-size="18.5" font-weight="900" fill="#5eead4" data-en="Community" data-zh="社区评议">Community</text>
         <text x="-6" y="21" text-anchor="middle" font-family="sans-serif" font-size="18.5" font-weight="900" fill="#ffffff" data-en="Curation" data-zh="优胜劣汰">Curation</text>
@@ -578,7 +549,7 @@
         <rect width="604" height="384" rx="24" fill="rgba(10,18,36,.96)" stroke="url(#gBlueTeal)" stroke-width="3"/>
 
         <circle cx="44" cy="46" r="24" fill="url(#gArmor)" stroke="#2dd4bf" stroke-width="2.4"/>
-        <text x="44" y="56" text-anchor="middle" font-family="monospace" font-size="29" font-weight="900" fill="url(#gGold)">*</text>
+        <text x="44" y="56" text-anchor="middle" font-family="monospace" font-size="29" font-weight="900" fill="#fbbf24">*</text>
         <text x="82" y="41" font-family="sans-serif" font-size="22" font-weight="900" fill="#ffffff" data-en="Open RUA Capability Scaling" data-zh="开源 RUA 性能持续跃升">Open RUA Capability Scaling</text>
         <g transform="translate(82,54)">
           <rect x="0" y="0" width="96" height="26" rx="13" fill="rgba(251,191,36,.18)" stroke="rgba(251,191,36,.60)"/>
@@ -598,8 +569,8 @@
 
         <path id="a2SubCurve" d="M62 300 C150 290, 190 256, 238 248 C312 234, 350 202, 402 192 C462 180, 500 162, 542 148" stroke="#fbbf24" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" fill="none" opacity="0"/>
         <path id="a2FutureCurve" d="M238 226 C314 200, 356 154, 402 132 C460 106, 498 96, 544 82" stroke="#c084fc" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" fill="none" opacity="0"/>
-        <path id="a2CurveArea" d="M62 292 C148 274, 188 238, 238 226 C310 208, 348 172, 402 160 C462 146, 498 130, 542 114 L542 308 L62 308 Z" fill="url(#gChartArea)" opacity="0"/>
-        <path id="a2CurveLine" d="M62 292 C148 274, 188 238, 238 226 C310 208, 348 172, 402 160 C462 146, 498 130, 542 114" stroke="url(#gMint)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="585" stroke-dashoffset="585"/>
+        <path id="a2CurveArea" d="M62 292 C148 274, 188 238, 238 226 C310 208, 348 172, 402 160 C462 146, 498 130, 542 114 L542 308 L62 308 Z" fill="#2dd4bf" fill-opacity=".14" opacity="0"/>
+        <path id="a2CurveLine" d="M62 292 C148 274, 188 238, 238 226 C310 208, 348 172, 402 160 C462 146, 498 130, 542 114" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="585" stroke-dashoffset="585"/>
 
         <g id="a2Pt0" opacity="0">
           <circle cx="62" cy="292" r="7.5" fill="#60a5fa" stroke="#fff" stroke-width="2.2"/>
@@ -618,7 +589,7 @@
           <text x="402" y="342" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="750" fill="#94a3b8">Gen 3</text>
         </g>
         <g id="a2Pt3" opacity="0">
-          <circle cx="542" cy="114" r="26" fill="url(#goldAura)"/>
+          <use href="#goldAura" transform="translate(516,88) scale(52)"/>
           <circle cx="542" cy="114" r="9.5" fill="#34d399" stroke="#fff" stroke-width="2.6"/>
           <g id="a2PeakMascot" transform="translate(538,54)">
             <rect x="-24" y="-15" width="48" height="30" rx="11" fill="url(#gArmor)" stroke="#fef08a" stroke-width="2.2"/>
@@ -635,12 +606,9 @@
     </g>
 
     <!-- ==================== FINALE END-CARD OVERLAY (24.0s – 27.0s) ==================== -->
-    <g id="fFinale" opacity="0">
-      <rect width="1280" height="720" fill="#050b19" opacity=".98"/>
-      <rect width="1280" height="720" fill="url(#nebulaBlue)"/>
-      <rect width="1280" height="720" fill="url(#nebulaTeal)"/>
-      <rect width="1280" height="720" fill="url(#microDot)"/>
-      <circle cx="640" cy="336" r="286" fill="url(#cyanAura)" opacity=".55"/>
+    <g id="fFinale" opacity="0" aria-hidden="true">
+      <rect width="1280" height="720" fill="#050b19" opacity=".28"/>
+      <use href="#cyanAura" transform="translate(354,50) scale(572)" opacity=".55"/>
       <circle cx="640" cy="336" r="196" stroke="rgba(94,234,212,.22)" stroke-width="1.6" stroke-dasharray="10 10"/>
       <text x="640" y="144" text-anchor="middle" font-family="monospace" font-size="14.5" font-weight="850" letter-spacing=".18em" fill="#5eead4" data-en="RUA-INDEX · OPEN INDEX FOR ROBOT-USE AGENTS" data-zh="RUA-INDEX · ROBOT-USE AGENT 开源社区索引">RUA-INDEX · OPEN INDEX FOR ROBOT-USE AGENTS</text>
       <g transform="translate(640,236)">
@@ -661,6 +629,8 @@
   function updateKinematics(totalSec) {
     const { tWrap, actIdx, localT, beatIdx, isFinale } = getActState(totalSec);
     const fadeW = 0.06;
+    const fadeOut = 0.42;
+    const actEnded = tWrap >= 24 + fadeOut;
 
     for (let i = 0; i < 12; i++) {
       const st = document.getElementById('st' + i);
@@ -673,29 +643,32 @@
     for (let i = 0; i < 3; i++) {
       const g = document.getElementById('fAct' + i);
       if (!g) continue;
+      if (i !== actIdx || actEnded) {
+        if (!g.hasAttribute('aria-hidden')) {
+          g.setAttribute('opacity', '0');
+          g.setAttribute('aria-hidden', 'true');
+        }
+        continue;
+      }
+      g.removeAttribute('aria-hidden');
       let op = 0;
       let dx = 0;
-      let sc = 1.0;
-      if (i === actIdx) {
-        if (localT < fadeW) {
-          const p = easeOutCubic(localT / fadeW);
-          op = p;
-          dx = (1 - p) * 20;
-        } else if (i < 2 && localT > 1 - fadeW) {
-          const p = easeOutCubic((1 - localT) / fadeW);
-          op = p;
-          dx = -(1 - p) * 16;
-        } else if (i === 2 && tWrap >= 24.0) {
-          op = clamp01(1 - (tWrap - 24.0) / 0.42);
-        } else {
-          op = 1;
-        }
-        sc = 1.0 + 0.015 * Math.min(localT, 0.72);
+      if (localT < fadeW) {
+        op = easeOutCubic(localT / fadeW);
+        dx = (1 - op) * 20;
+      } else if (i < 2 && localT > 1 - fadeW) {
+        op = easeOutCubic((1 - localT) / fadeW);
+        dx = -(1 - op) * 16;
+      } else if (isFinale) {
+        op = clamp01(1 - (tWrap - 24.0) / fadeOut);
+      } else {
+        op = 1;
       }
+      const sc = 1.0 + 0.015 * Math.min(localT, 0.72);
       g.setAttribute('opacity', op.toFixed(3));
       const tx = (dx - 640 * (sc - 1)).toFixed(1);
       const ty = (-360 * (sc - 1)).toFixed(1);
-      g.setAttribute('transform', i === actIdx ? `translate(${tx},${ty}) scale(${sc.toFixed(4)})` : '');
+      g.setAttribute('transform', `translate(${tx},${ty}) scale(${sc.toFixed(4)})`);
     }
 
     // ---- ACT 0 (00–09s): 4 Scattered Floating Islands -> Dramatic Beacon Wake -> GitHub CI ✓ -> ShareRUA Hub! ----
@@ -850,7 +823,7 @@
     }
 
     // ---- ACT 2 (16.5–24s): Community Review, Curation & Two-Stage RUA Ascension ----
-    if (actIdx === 2) {
+    if (actIdx === 2 && !actEnded) {
       const dramaT = clamp01((tWrap - 16.5) / 7.2);
       [0.04, 0.18, 0.32].forEach((th, i) => {
         const b = document.getElementById('a2Bub' + i);
@@ -922,13 +895,18 @@
     const fin = document.getElementById('fFinale');
     let finaleAlpha = 0;
     if (fin) {
-      if (tWrap >= 24.0) {
+      if (isFinale) {
+        fin.removeAttribute('aria-hidden');
         const fp = (tWrap - 24.0) / 3.0;
         if (fp < 0.16) finaleAlpha = easeOutCubic(fp / 0.16);
         else if (fp > 0.88) finaleAlpha = easeOutCubic((1 - fp) / 0.12);
         else finaleAlpha = 1;
+      } else if (!fin.hasAttribute('aria-hidden')) {
+        fin.setAttribute('aria-hidden', 'true');
       }
-      fin.setAttribute('opacity', finaleAlpha.toFixed(3));
+      if (isFinale || fin.getAttribute('opacity') !== '0') {
+        fin.setAttribute('opacity', isFinale ? finaleAlpha.toFixed(3) : '0');
+      }
     }
 
     return { tWrap, actIdx, localT, beatIdx, isFinale, finaleAlpha };

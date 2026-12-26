@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUA-Index · Open Index for Robot-Use Agents</title>
 <link rel="icon" type="image/svg+xml" href="assets/rua-index-logo.svg">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="preload" href="data/visual-assets.js?v=20261226" as="script">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/symbols.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Open community index for Robot-Use Agents (RUA). Explore real-robot and simulated multi-turn trajectories across 55 robots and simulators via ShareRUA.">
-<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
@@ -19,7 +22,7 @@
       RUA-Index
     </a>
     <nav class="nav" aria-label="RUA-Index">
-      <a href="#top" data-i18n="nav_data">Overview</a>
+      <a href="#top" data-i18n="nav_data" aria-current="location">Overview</a>
       <a href="#theater" data-i18n="nav_theater">Trajectory Demo</a>
       <a href="#worlds" data-i18n="nav_worlds">Datasets</a>
       <a href="#community" data-i18n="nav_community">Teams</a>
@@ -135,14 +138,14 @@
                 <span class="mind-pill think">&lt;think&gt;</span>
                 <span class="mind-sub" data-i18n="th_think_sub">VISUAL REASONING</span>
               </div>
-              <div class="think-box" id="thThink">—</div>
+              <div class="think-box scroll-area" id="thThink">—</div>
             </div>
             <div>
               <div class="mind-head">
                 <span class="mind-pill act">ACTION</span>
                 <span class="mind-sub" data-i18n="th_act_sub">ACTION / TOOL OUTPUT</span>
               </div>
-              <pre class="act-box" id="thAction">—</pre>
+              <pre class="act-box scroll-area" id="thAction">—</pre>
             </div>
           </div>
         </div>
@@ -173,7 +176,7 @@
           <h3 id="sceneName"></h3>
           <button type="submit" aria-label="Close" autofocus>×</button>
         </form>
-        <div id="sceneSources" role="region" aria-labelledby="sceneName" tabindex="0"></div>
+        <div class="scroll-area" id="sceneSources" role="region" aria-labelledby="sceneName" tabindex="0"></div>
         <a class="btn primary" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="cta_share">Share trajectories</a>
       </dialog>
     </div>
@@ -234,9 +237,12 @@
             <a class="text-link" data-portal-href="#wishlist" href="./ShareRUA/#wishlist" data-i18n="cta_collect">Collect data ↗</a>
           </div>
           <div class="starter">
-            <div id="starterPrompt" tabindex="0" role="region" aria-labelledby="promptLabel"></div>
+            <div class="scroll-area" id="starterPrompt" tabindex="0" role="region" aria-labelledby="promptLabel"></div>
             <button class="btn sm copy-prompt" type="button" id="copyStarterBtn" onclick="copyText(this, 'starterPrompt')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="copy-icon" viewBox="0 0 24 24">
+                <defs><g id="copyMark"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></defs>
+                <use href="#copyMark"/><polyline points="20 6 9 17 4 12"/>
+              </svg>
               <span id="promptLabel" data-i18n="prompt_copy" aria-live="polite">Copy full prompt</span>
             </button>
             <small class="prompt-hint" data-i18n="prompt_hint">For Codex, Claude Code or your preferred agent</small>
@@ -253,7 +259,7 @@
           </div>
         </div>
         <a class="format-stage" id="formatZoom" target="_blank" rel="noopener">
-          <img id="formatDiagram" src="assets/vlm-io-overview-en.svg" alt="ShareRUA Data Spec">
+          <img id="formatDiagram" width="1600" height="900" fetchpriority="low" decoding="async" alt="ShareRUA Data Spec">
         </a>
       </div>
     </div>
@@ -275,20 +281,20 @@
   <section class="cite-sec" id="cite">
     <div class="wrap">
       <div class="cite-head">
-        <div>
-          <div class="sec-eyebrow light-ink" data-i18n="cite_eye">CITATION</div>
-          <h2 class="sec-h2" data-i18n="cite_h2">Cite ShareRUA</h2>
-        </div>
+        <div class="sec-eyebrow light-ink" data-i18n="cite_eye">CITATION</div>
+        <h2 class="sec-h2" data-i18n="cite_h2">Cite ShareRUA</h2>
       </div>
       <div class="cite-box">
-        <pre id="bibtexCode">@misc{sharerua2026,
+        <pre class="scroll-area" id="bibtexCode">@misc{sharerua2026,
   title        = {ShareRUA: An Open Community Trajectory Hub for Robot-Use Agents},
   author       = {{RUA-Index Community}},
   year         = {2026},
   howpublished = {\url{https://rua-index.github.io/}}
 }</pre>
         <button type="button" class="cite-copy" id="copyBibtexBtn" onclick="copyText(this, 'bibtexCode')" title="Copy BibTeX" aria-label="Copy BibTeX">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="copy-icon" viewBox="0 0 24 24">
+            <use href="#copyMark"/><polyline points="20 6 9 17 4 12"/>
+          </svg>
         </button>
       </div>
       <p class="cite-note" data-i18n="cite_note">Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.</p>
@@ -313,16 +319,13 @@
   </div>
 </footer>
 
-<script src="data/fallback-snapshot.js?v=20261224"></script>
 <script src="data/visual-assets.js?v=20261226"></script>
-<script src="data/lifecycle-film.js?v=20261226"></script>
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
 const IS_HF_SPACE = /(?:^|\.)hf\.space$/i.test(window.location.hostname);
 const PORTAL_BASE = IS_LOCAL
   ? 'http://127.0.0.1:8765/'
   : (IS_HF_SPACE ? 'https://huggingface.co/spaces/shareRUA/portal-preview' : './ShareRUA/');
-const PORTAL_LINK_ATTR = IS_HF_SPACE ? ' target="_blank" rel="noopener"' : '';
 function portalHref(hash){
   return IS_HF_SPACE ? PORTAL_BASE : (PORTAL_BASE + (hash || ''));
 }
@@ -335,11 +338,12 @@ const PARAM_EX = URL_PARAMS.get('ex');
 let LANG = (PARAM_LANG === 'zh' || PARAM_LANG === 'en')
   ? PARAM_LANG
   : (localStorage.getItem('rua_index_lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'));
-let LIVE = window.RUA_INDEX_FALLBACK || {};
+let LIVE = {};
 const VISUALS = window.RUA_VISUAL_ASSETS || { thumbs: {}, examples: [] };
 
 let GAL_FILTER = 'all';
 let worlds = [];
+const sceneTiles = new Map();
 let HERO_DASH_OPEN = true;
 let EX_IDX = PARAM_EX !== null ? Math.max(0, Math.min(Math.max(0, (VISUALS.examples || []).length - 1), parseInt(PARAM_EX, 10) || 0)) : 0;
 let STEP_IDX = 0;
@@ -351,28 +355,26 @@ let displayedTurn = null;
 let bufferedTurn = null;
 let turnRequest = 0;
 let MOVIE_PLAYING = PARAM_SCENE === null && PARAM_FILM_T === null && !reducedMotion.matches;
-const FILM_ENGINE = window.RUA_LIFECYCLE_FILM;
-const FILM_TOTAL = FILM_ENGINE ? FILM_ENGINE.FILM_TOTAL : 27.0;
-const FILM_FINALE = FILM_TOTAL - 3;
+let FILM_ENGINE;
+let FILM_TOTAL, FILM_FINALE, FILM_ACT_STARTS;
+let FILM_TIME = null;
+let filmVisible = false;
+let filmLoading = false;
 const promptPanel = document.querySelector('.guide-copy .starter');
 const filmSlider = document.getElementById('cinemaScrubber');
+const filmStepsPerSecond = 1 / filmSlider.step;
 const filmElapsed = document.getElementById('filmElapsed');
+const formatDiagram = document.getElementById('formatDiagram');
 const player = document.getElementById('lifecyclePlayer');
 const fullscreenBtn = document.getElementById('mcFullscreen');
-filmSlider.max = FILM_TOTAL;
-document.getElementById('filmDuration').textContent = filmClock(FILM_TOTAL);
 fullscreenBtn.hidden = !document.fullscreenEnabled;
 fullscreenBtn.onclick = () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();
 document.addEventListener('fullscreenchange', () => {
   fullscreenBtn.setAttribute('aria-pressed', String(document.fullscreenElement === player));
 });
-const FILM_ACT_STARTS = FILM_ENGINE ? FILM_ENGINE.ACT_TIMINGS.map(a => a.start) : [0, 9, 16.5];
-let FILM_TIME = PARAM_FILM_T !== null
-  ? Math.max(0, Math.min(FILM_TOTAL - 0.01, parseFloat(PARAM_FILM_T) || 0))
-  : (PARAM_SCENE !== null ? (FILM_ACT_STARTS[Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, (parseInt(PARAM_SCENE, 10) || 1) - 1))] + 3.5) : (reducedMotion.matches ? 2 : 0));
 let FILM_SPEED = 1.0;
 let FILM_RAF = null;
-let FILM_LAST_TS = null;
+const filmSubtitleBar = document.querySelector('.cinema-subbar');
 let FILM_ACTIVE_ACT = -1;
 let FILM_ACTIVE_BEAT = -1;
 
@@ -644,13 +646,16 @@ function updatePortalLinks(){
 }
 
 // The second set completes the visual loop without repeating keyboard stops.
-function fillLoop(id, items){
+function fillLoop(id, items, markup, update){
   const track = document.getElementById(id);
-  track.innerHTML = items.join('').repeat(2);
-  for(const copy of [...track.children].slice(items.length)){
-    copy.tabIndex = -1;
-    copy.setAttribute('aria-hidden', 'true');
+  if(!track.childElementCount){
+    track.innerHTML = items.map(markup).join('').repeat(2);
+    for(const copy of Array.from(track.children).slice(items.length)){
+      copy.tabIndex = -1;
+      copy.setAttribute('aria-hidden', 'true');
+    }
   }
+  Array.from(track.children).forEach((node,i) => update(node,items[i % items.length]));
 }
 
 function renderHeroReel(worlds){
@@ -660,12 +665,17 @@ function renderHeroReel(worlds){
     'robocasa365', 'robodojo', 'openeta_rlbench', 'libero', 'robotwin', 'simplerenv_google'
   ];
   const picks = keys.map(k => worlds.find(w => w.key === k)).filter(w => w && w.thumb);
-  const frames = picks.map(w => `
-    <button type="button" class="reel-frame" data-scene="${esc(w.key)}" aria-haspopup="dialog" title="${esc(w.credit)}">
-      <img src="${esc(w.thumb)}" alt="">
-      <span class="reel-caption">${esc(w.name)}<small class="wt-domain ${esc(w.tagCls)}">${esc(w.tag)}</small></span>
-    </button>`);
-  fillLoop('heroReel', frames);
+  fillLoop('heroReel', picks, (w,i) => `
+    <button type="button" class="reel-frame" data-scene="${esc(w.key)}" aria-haspopup="dialog">
+      <img src="${esc(w.thumb)}" alt="" decoding="async" ${i < 5 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      <span class="reel-caption"><span></span><small class="wt-domain ${esc(w.tagCls)}"></small></span>
+    </button>`, (button,w) => {
+    button.disabled = !LIVE.summary;
+    button.title = w.credit;
+    const caption = button.querySelector('.reel-caption');
+    if(caption.firstElementChild.textContent !== w.name) caption.firstElementChild.textContent = w.name;
+    if(caption.lastElementChild.textContent !== w.tag) caption.lastElementChild.textContent = w.tag;
+  });
 }
 
 /* ---------- Collapsible Dark Telemetry Dashboard (from ShareRUA catalog) ---------- */
@@ -751,14 +761,16 @@ function renderDarkHistogram(hist){
 }
 
 function renderHeroDash(){
-  const dash = (LIVE.dashboard && LIVE.dashboard.community) || {};
+  const dash = LIVE.dashboard?.community || {};
   const byOrigin = dash.by_data_origin || {};
   const byCot = dash.by_cot_source || {};
   const hist = dash.turn_histogram || {};
 
-  renderBreakdown('hdOrigin', byOrigin, originLabel);
-  renderBreakdown('hdCot', byCot, cotLabel);
-  renderDarkHistogram(hist);
+  if(LIVE.summary){
+    renderBreakdown('hdOrigin', byOrigin, originLabel);
+    renderBreakdown('hdCot', byCot, cotLabel);
+    renderDarkHistogram(hist);
+  }
 
   const btn = document.getElementById('dashToggleBtn');
   const lbl = document.getElementById('dashToggleLbl');
@@ -807,8 +819,11 @@ function renderChoices(id, labels, active, className, onSelect){
   labels.forEach((label,i) => {
     const button = group.children[i];
     if(button.textContent !== label) button.textContent = label;
-    button.className = className + (i === active ? ' on' : '');
-    button.setAttribute('aria-pressed', String(i === active));
+    const classes = className + (i === active ? ' on' : '');
+    if(button.className !== classes){
+      button.className = classes;
+      button.setAttribute('aria-pressed', String(i === active));
+    }
   });
   moveSelection(previous,group.children[active]);
 }
@@ -882,7 +897,7 @@ function renderTheater(direction = 0){
   const turns = ex.turns || [];
   const step = turns[STEP_IDX % Math.max(1, turns.length)] || {};
 
-  document.getElementById('thProgFill').style.width = `${((STEP_IDX + 1) / Math.max(1, turns.length)) * 100}%`;
+  document.getElementById('thProgFill').style.transform = `scaleX(${(STEP_IDX + 1) / Math.max(1, turns.length)})`;
   renderChoices('theaterTabs', exs.map(e => LANG === 'zh' ? e.tab_zh || e.title_zh : e.tab_en || e.title_en), EX_IDX, 'th-tab', selectExample);
 
   const goalTxt = LANG === 'zh' ? (ex.task_zh || ex.title_zh) : (ex.task_en || ex.title_en);
@@ -916,13 +931,18 @@ function renderTheater(direction = 0){
       ],{duration:310,delay:i*52,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'});
     });
   }
+  renderTheaterSource();
+}
+function renderTheaterSource(){
+  const ex = VISUALS.examples[EX_IDX];
+  if(!ex) return;
   const dataset = (LIVE.datasets || []).find(d => d.slug === ex.slug);
   const names = (dataset?.contributors || []).map(c => c.name).join(' · ');
   const source = document.getElementById('thFootNote');
   source.textContent = [names, ex.slug].filter(Boolean).join(' / ');
   if(dataset?.hf_dataset_id) source.href = `https://huggingface.co/datasets/${dataset.hf_dataset_id}`;
   else source.removeAttribute('href');
-  const dsCount = Number((LIVE.summary && LIVE.summary.community_datasets) || 34);
+  const dsCount = LIVE.summary?.community_datasets ?? '—';
   const openBtn = document.getElementById('thOpenAllBtn');
   if(openBtn){
     openBtn.textContent = LANG === 'zh'
@@ -944,7 +964,7 @@ function toggleTheaterPlay(){
 }
 function startTheaterLoop(){
   clearTimeout(TH_TIMER);
-  if(!theaterVisible || !TH_PLAYING || !displayedTurn) return;
+  if(!theaterVisible || document.hidden || !TH_PLAYING || !displayedTurn) return;
   const turns = VISUALS.examples[EX_IDX].turns;
   const next = (STEP_IDX + 1) % turns.length;
   prepareTurn(turns[next]);
@@ -958,14 +978,15 @@ function effectiveDatasetEps(d){
   return (d && d.validation_scope === 'sample_verified' && declared > verified) ? declared : verified;
 }
 
+function communityDatasets(){
+  return (LIVE.datasets || []).filter(d => !d.is_example && !d.is_superseded);
+}
+
 function renderWorlds(){
-  const datasets = Array.isArray(LIVE.datasets) ? LIVE.datasets : [];
-  const benches = Array.isArray(LIVE.benchmarks) ? LIVE.benchmarks : [];
   const thumbs = VISUALS.thumbs || {};
   const bySlug = {};
   const byBid = {};
-  datasets.forEach(d => {
-    if(d.is_example || d.is_superseded) return;
+  communityDatasets().forEach(d => {
     bySlug[d.slug] = d;
     if(!byBid[d.benchmark_id]) byBid[d.benchmark_id] = [];
     byBid[d.benchmark_id].push(d);
@@ -1003,41 +1024,46 @@ function renderWorlds(){
 }
 
 // Keep shared scenes moving between their actual grid positions, even on rapid clicks.
-function layoutScenes(grid, markup, animate){
+function layoutScenes(grid, tiles){
   const stage = grid.parentElement;
-  stage.querySelectorAll('.leaving').forEach(el => el.remove());
-  const before = stage.getBoundingClientRect();
   const visible = rect => rect.bottom > 0 && rect.top < innerHeight;
-  const moving = animate && !reducedMotion.matches && visible(before);
+  const moving = !reducedMotion.matches && visible(stage.getBoundingClientRect());
   const previous = new Map();
   if(moving){
     for(const el of grid.children){
       const rect = el.getBoundingClientRect();
-      if(visible(rect)) previous.set(el.dataset.scene, {el,rect});
+      if(visible(rect)) previous.set(el,rect);
     }
   }
-  stage.getAnimations().forEach(animation => animation.cancel());
-  grid.innerHTML = markup;
+  for(const motion of stage.getAnimations({subtree:true})) motion.cancel();
+  for(const el of stage.querySelectorAll('.leaving')) resetTile(el);
+  grid.replaceChildren(...tiles);
   if(!moving) return;
 
   const after = stage.getBoundingClientRect();
   const center = after.left + after.width / 2;
   const easing = 'cubic-bezier(.2,.78,.19,1)';
-  const targets = Array.from(grid.children, el => [el,el.getBoundingClientRect()]);
+  const targets = tiles.map(el => [el,el.getBoundingClientRect()]);
   for(const [el,rect] of targets){
-    const old = previous.get(el.dataset.scene);
-    previous.delete(el.dataset.scene);
+    const old = previous.get(el);
+    previous.delete(el);
     if(!visible(rect) && !old) continue;
     const lateral = (rect.left + rect.width / 2 - center) / after.width;
     const delay = Math.min(130, (rect.top - after.top) * .09 + Math.abs(lateral) * 110);
     const start = old
-      ? `translate(${old.rect.left-rect.left}px,${old.rect.top-rect.top}px)`
+      ? `translate(${old.left-rect.left}px,${old.top-rect.top}px)`
       : `translate(${lateral * 220}px,42px) rotate(${lateral * 6}deg) scale(.78)`;
-    if(old && old.rect.left === rect.left && old.rect.top === rect.top) continue;
+    if(old && old.left === rect.left && old.top === rect.top) continue;
     el.animate([{transform:start,opacity:old ? 1 : 0},{transform:'none',opacity:1}],
       {duration:450,delay:delay+60,easing,fill:'backwards'});
   }
-  for(const {el,rect} of previous.values()){
+  function resetTile(el){
+    el.remove();
+    el.classList.remove('leaving');
+    el.inert = false;
+    el.removeAttribute('style');
+  }
+  for(const [el,rect] of previous){
     const side = rect.left + rect.width / 2 < center ? -1 : 1;
     el.classList.add('leaving');
     el.inert = true;
@@ -1046,20 +1072,48 @@ function layoutScenes(grid, markup, animate){
     const motion = el.animate([
       {transform:'none',opacity:1},
       {transform:`translate(${side*rect.width*.8}px,-22px) rotate(${side*6}deg) scale(.6)`,opacity:0}
-    ],{duration:280,easing:'cubic-bezier(.4,0,.7,.4)',fill:'forwards'});
-    motion.onfinish = () => el.remove();
-  }
-  if(before.height !== after.height){
-    stage.animate([{height:`${before.height}px`},{height:`${after.height}px`}],
-      {duration:500,easing});
+    ],{duration:280,easing:'cubic-bezier(.4,0,.7,.4)'});
+    motion.onfinish = () => { if(el.inert) resetTile(el); };
   }
 }
 
-function renderGallery(animate = false){
-  const datasetCount = new Set(worlds.flatMap(w => w.sources.map(d => d.slug))).size;
+function renderGallery(){
+  const grid = document.getElementById('galGrid');
+  if(!sceneTiles.size){
+    grid.innerHTML = worlds.map(w => `
+      <button type="button" class="world-tile" data-scene="${esc(w.key)}" aria-haspopup="dialog">
+        <img src="${esc(w.thumb)}" alt="" loading="lazy" decoding="async">
+        <span class="wt-top">
+          <span class="wt-domain ${esc(w.tagCls)}"></span>
+          <span class="wt-eps"></span>
+        </span>
+        <span class="wt-caption">
+          <span class="wt-name"></span>
+          <span class="wt-sub"></span>
+        </span>
+      </button>`).join('');
+    for(const el of grid.children) sceneTiles.set(el.dataset.scene, el);
+  }
+  for(const w of worlds){
+    const tile = sceneTiles.get(w.key);
+    tile.disabled = !LIVE.summary;
+    const title = `${w.name} · ${w.sub}`;
+    if(tile.title !== title){
+      tile.title = title;
+      tile.querySelector('.wt-domain').textContent = w.tag;
+      tile.querySelector('.wt-name').textContent = w.name;
+      tile.querySelector('.wt-sub').textContent = w.sub;
+    }
+    tile.querySelector('.wt-eps').textContent = `${LIVE.summary ? w.eps.toLocaleString() : '—'} ${LANG === 'zh' ? '条轨迹' : 'eps'}`;
+  }
+  const datasetCount = LIVE.summary ? new Set(worlds.flatMap(w => w.sources.map(d => d.slug))).size : '—';
   document.getElementById('galH2').textContent = LANG === 'zh'
     ? `${datasetCount} 个数据集，覆盖 ${worlds.length} 个真机与仿真场景`
     : `${datasetCount} datasets across ${worlds.length} robots and simulators`;
+  renderFilters();
+}
+
+function renderFilters(){
   const nReal = worlds.filter(x => x.group === 'real').length;
   const nManip = worlds.filter(x => x.group === 'manip').length;
   const nEmb = worlds.filter(x => x.group === 'embodied').length;
@@ -1073,25 +1127,14 @@ function renderGallery(animate = false){
     ['plan', LANG==='zh' ? `规划、导航与安全 (${nPlan})` : `Planning, Nav & Safety (${nPlan})`]
   ];
   renderChoices('galFilters', filters.map(f => f[1]), filters.findIndex(f => f[0] === GAL_FILTER),
-    'gf-btn', i => {
-      if(GAL_FILTER === filters[i][0]) return;
-      GAL_FILTER = filters[i][0];
-      renderGallery(true);
-    });
-  const shown = worlds.filter(w => GAL_FILTER === 'all' || w.group === GAL_FILTER);
-  const cards = shown.map(w => `
-    <button type="button" class="world-tile" data-scene="${esc(w.key)}" aria-haspopup="dialog" title="${esc(w.name)} · ${esc(w.sub)}">
-      <img src="${esc(w.thumb)}" alt="" loading="lazy">
-      <span class="wt-top">
-        <span class="wt-domain ${esc(w.tagCls)}">${esc(w.tag)}</span>
-        <span class="wt-eps">${w.eps.toLocaleString()} ${LANG === 'zh' ? '条轨迹' : 'eps'}</span>
-      </span>
-      <span class="wt-caption">
-        <span class="wt-name">${esc(w.name)}</span>
-        <span class="wt-sub">${esc(w.sub)}</span>
-      </span>
-    </button>`).join('');
-  layoutScenes(document.getElementById('galGrid'), cards, animate);
+    'gf-btn', selectFilter);
+  function selectFilter(i){
+    if(GAL_FILTER === filters[i][0]) return;
+    GAL_FILTER = filters[i][0];
+    renderFilters();
+    const shown = worlds.filter(w => GAL_FILTER === 'all' || w.group === GAL_FILTER);
+    layoutScenes(document.getElementById('galGrid'),shown.map(w => sceneTiles.get(w.key)));
+  }
 }
 
 const sourceDialog = document.getElementById('sceneDialog');
@@ -1117,7 +1160,7 @@ function showSources(title, datasets){
     return `
       <a class="source-link" style="animation-delay:${Math.min(i,5)*35}ms" href="https://huggingface.co/datasets/${esc(d.hf_dataset_id)}" target="_blank" rel="noopener">
         <span class="source-info">
-          ${scene ? `<img src="${esc(scene.thumb)}" alt="" loading="lazy">` : ''}
+          ${scene ? `<img src="${esc(scene.thumb)}" alt="" loading="lazy" decoding="async">` : ''}
           <span><strong>${esc(d.title)}</strong><small>${esc((d.contributors || []).map(c => c.name).join(' · '))}</small></span>
         </span>
         <span>Hugging Face ↗</span>
@@ -1131,7 +1174,7 @@ document.getElementById('heroDashPanel').addEventListener('click', ev => {
   const choice = ev.target.closest('[data-bucket]');
   if(!choice) return;
   const key = choice.dataset.bucket;
-  const data = (LIVE.datasets || []).filter(d => !d.is_example && !d.is_superseded);
+  const data = communityDatasets();
   if(choice.closest('#hdOrigin')){
     showSources(originLabel(key), data.filter(d => d.data_origin === key));
   } else if(choice.closest('#hdCot')){
@@ -1152,24 +1195,40 @@ document.querySelector('main').addEventListener('click', ev => {
 /* Lifecycle short film */
 function clamp01(v){ return Math.max(0, Math.min(1, v)); }
 
+function loadFilm(){
+  if(filmLoading || FILM_ENGINE) return;
+  filmLoading = true;
+  const script = document.createElement('script');
+  script.src = 'data/lifecycle-film.js?v=20261226-2';
+  script.onerror = () => { filmLoading = false; };
+  script.onload = () => {
+    FILM_ENGINE = window.RUA_LIFECYCLE_FILM;
+    FILM_TOTAL = FILM_ENGINE.FILM_TOTAL;
+    FILM_FINALE = FILM_TOTAL - 3;
+    FILM_ACT_STARTS = FILM_ENGINE.ACT_TIMINGS.map(a => a.start);
+    filmSlider.max = FILM_TOTAL;
+    document.getElementById('filmDuration').textContent = filmClock(FILM_TOTAL);
+    const scene = Math.max(0, Math.min(FILM_ACT_STARTS.length - 1, (parseInt(PARAM_SCENE,10) || 1) - 1));
+    // An explicit replay while loading takes precedence over the landing URL.
+    FILM_TIME ??= PARAM_FILM_T !== null
+      ? Math.max(0, Math.min(FILM_TOTAL - 0.01, parseFloat(PARAM_FILM_T) || 0))
+      : (PARAM_SCENE !== null ? FILM_ACT_STARTS[scene] + 3.5 : (reducedMotion.matches ? 2 : 0));
+    if(filmVisible || PARAM_SCENE !== null || PARAM_FILM_T !== null) renderMovie();
+    startMovieLoop();
+  };
+  document.head.append(script);
+}
+
 function buildAnimeStage(){
   const svg = document.getElementById('animeSvg');
   if(!svg || !FILM_ENGINE) return;
   svg.innerHTML = FILM_ENGINE.buildStageSvg();
-  // Preload SVG <image> assets with automatic 1-time retry so hidden acts never show a broken placeholder
-  svg.querySelectorAll('image').forEach(im => {
-    const src = im.getAttribute('href') || im.getAttribute('xlink:href');
-    if(!src) return;
-    const loadImg = (attempt) => {
-      const pre = new Image();
-      pre.onload = () => {
-        im.setAttribute('href', src);
-        im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', src);
-      };
-      pre.onerror = () => { if(attempt < 2) setTimeout(() => loadImg(attempt + 1), 300 * (attempt + 1)); };
-      pre.src = attempt === 0 ? src : `${src}?r=${attempt}`;
-    };
-    loadImg(0);
+  // SVG loads its own images. Only retry a URL if the actual request failed.
+  svg.querySelectorAll('image[href^="assets/"]').forEach(im => {
+    im.addEventListener('error', () => {
+      const src = im.getAttribute('href') || im.getAttribute('xlink:href');
+      if(src) im.setAttribute('href', `${src}?r=1`);
+    }, {once:true});
   });
   syncAnimeSvgLang();
 }
@@ -1189,13 +1248,14 @@ function filmClock(seconds){
 function updateFilmFrame(totalSec){
   if(!FILM_ENGINE) return;
   const { tWrap, actIdx, beatIdx } = FILM_ENGINE.updateKinematics(totalSec);
-  filmSlider.value = tWrap;
-  filmSlider.style.setProperty('--played', `${100 * tWrap / FILM_TOTAL}%`);
-  const elapsed = filmClock(filmSlider.valueAsNumber);
+  const sliderStep = Math.round(tWrap * filmStepsPerSecond) / filmStepsPerSecond;
+  if(filmSlider.valueAsNumber !== sliderStep) filmSlider.value = sliderStep;
+  const progress = `${100 * sliderStep / FILM_TOTAL}%`;
+  if(filmSlider.style.getPropertyValue('--played') !== progress) filmSlider.style.setProperty('--played',progress);
+  const elapsed = filmClock(sliderStep);
   if(filmElapsed.textContent !== elapsed) filmElapsed.textContent = elapsed;
   const hudOp = tWrap >= FILM_FINALE ? clamp01(1 - (tWrap - FILM_FINALE) / 0.35).toFixed(3) : '1';
-  const subBar = document.querySelector('.cinema-subbar');
-  if(subBar) subBar.style.opacity = hudOp;
+  if(filmSubtitleBar.style.opacity !== hudOp) filmSubtitleBar.style.opacity = hudOp;
   if(actIdx !== FILM_ACTIVE_ACT || beatIdx !== FILM_ACTIVE_BEAT){
     FILM_ACTIVE_ACT = actIdx;
     FILM_ACTIVE_BEAT = beatIdx;
@@ -1217,11 +1277,6 @@ function renderMovieUI(){
     ? (LANG === 'zh' ? '❚❚ 暂停' : '❚❚ Pause')
     : (LANG === 'zh' ? '▶ 播放' : '▶ Play');
   if(spdBtn) spdBtn.textContent = FILM_SPEED === 1 ? '1×' : '1.5×';
-  const dlBtn = document.getElementById('mcDownloadBtn');
-  if(dlBtn){
-    dlBtn.setAttribute('href', LANG === 'zh' ? 'assets/rua-lifecycle-short-zh.mp4' : 'assets/rua-lifecycle-short-en.mp4');
-    dlBtn.textContent = LANG === 'zh' ? '下载 MP4 ↓' : 'MP4 ↓';
-  }
   renderChoices('mcChapters', acts.map(a => LANG === 'zh' ? a.tabZh : a.tabEn), idx, 'mc-btn', selectScene);
 }
 
@@ -1241,13 +1296,14 @@ function selectScene(i){
   updateFilmFrame(FILM_TIME);
 }
 function scrubFilm(seconds){
+  if(!FILM_ENGINE) return;
   // The looping film engine maps the exact duration back to its opening frame.
   FILM_TIME = Math.min(seconds, FILM_TOTAL - 0.01);
   updateFilmFrame(FILM_TIME);
 }
 function toggleMoviePlay(){
   MOVIE_PLAYING = !MOVIE_PLAYING;
-  FILM_LAST_TS = null;
+  startMovieLoop();
   renderMovieUI();
 }
 function toggleFilmSpeed(){
@@ -1259,48 +1315,56 @@ function replayFilm(){
   promptPanel.classList.remove('film-cue');
   FILM_TIME = 0;
   MOVIE_PLAYING = true;
-  FILM_LAST_TS = null;
   FILM_ACTIVE_ACT = -1;
   FILM_ACTIVE_BEAT = -1;
-  if(document.getElementById('fAct0')) updateFilmFrame(0);
+  if(!FILM_ENGINE) return loadFilm();
+  updateFilmFrame(0);
+  startMovieLoop();
 }
 function startMovieLoop(){
-  if(FILM_RAF) cancelAnimationFrame(FILM_RAF);
+  cancelAnimationFrame(FILM_RAF);
+  FILM_RAF = null;
+  const playing = filmVisible && MOVIE_PLAYING && !document.hidden && !!FILM_ENGINE;
+  player.classList.toggle('playing',playing);
+  if(!playing) return;
+
+  // Keep the clock in real time while limiting SVG redraws on high-refresh screens.
+  const interval = 1000 / 60;
+  let last = null, nextPaint = 0;
   function tick(ts){
-    if(MOVIE_PLAYING && !filmSlider.matches(':active')){
-      if(FILM_LAST_TS !== null){
-        const dt = Math.min(0.1, (ts - FILM_LAST_TS) / 1000);
-        const nextTime = FILM_TIME + dt * FILM_SPEED;
-        if(FILM_TIME < FILM_FINALE && nextTime >= FILM_FINALE &&
-           !reducedMotion.matches && !document.fullscreenElement && !promptPanel.matches(':hover, :focus-within')){
-          promptPanel.classList.add('film-cue');
-        }
-        FILM_TIME = nextTime % FILM_TOTAL;
-      }
-      FILM_LAST_TS = ts;
-      updateFilmFrame(FILM_TIME);
-    } else {
-      FILM_LAST_TS = null;
-    }
     FILM_RAF = requestAnimationFrame(tick);
+    if(ts + .1 < nextPaint) return;
+    nextPaint = Math.max(ts, nextPaint + interval);
+    if(last === null || filmSlider.matches(':active')){
+      last = ts;
+      nextPaint = ts + interval;
+      return;
+    }
+    const nextTime = FILM_TIME + (ts - last) / 1000 * FILM_SPEED;
+    last = ts;
+    if(FILM_TIME < FILM_FINALE && nextTime >= FILM_FINALE &&
+       !reducedMotion.matches && !document.fullscreenElement && !promptPanel.matches(':hover, :focus-within')){
+      promptPanel.classList.add('film-cue');
+    }
+    FILM_TIME = nextTime % FILM_TOTAL;
+    updateFilmFrame(FILM_TIME);
   }
   FILM_RAF = requestAnimationFrame(tick);
 }
 
-const COPY_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 async function copyText(button, id){
   const label = button.querySelector('span');
   const source = document.getElementById(id);
   clearTimeout(button.copyTimer);
+  // A second copy can finish before CSS observes the previous success state clearing.
+  const previousTick = button.querySelector('.ok .copy-icon');
   button.classList.remove('ok');
   try {
     await navigator.clipboard.writeText(source.textContent);
-    button.querySelector('svg').outerHTML = CHECK_SVG;
+    if(previousTick) previousTick.replaceWith(previousTick.cloneNode(true));
     button.classList.add('ok');
     if(label) label.textContent = I18N[LANG].prompt_done;
   } catch {
-    button.querySelector('svg').outerHTML = COPY_SVG;
     const range = document.createRange();
     range.selectNodeContents(source);
     window.getSelection().removeAllRanges();
@@ -1309,216 +1373,164 @@ async function copyText(button, id){
   }
   button.copyTimer = setTimeout(() => {
     button.classList.remove('ok');
-    button.querySelector('svg').outerHTML = COPY_SVG;
     if(label) label.textContent = I18N[LANG].prompt_copy;
   }, 2200);
+}
+
+// Keep an offscreen diagram through language toggles; the zoom links update immediately.
+const mediaPreload = new IntersectionObserver(entries => {
+  for(const entry of entries){
+    if(!entry.isIntersecting) continue;
+    mediaPreload.unobserve(entry.target);
+    if(entry.target === player) loadFilm();
+    else loadDiagram();
+  }
+},{rootMargin:'400px 0px'});
+
+function loadDiagram(){
+  const url = document.getElementById('formatFull').href;
+  if(formatDiagram.src !== url) formatDiagram.src = url;
 }
 
 function syncFormatMedia(){
   const zh = LANG === 'zh';
   const diagram = `assets/vlm-io-overview-${LANG}.svg`;
-  document.getElementById('formatDiagram').src = diagram;
   document.getElementById('formatFull').href = diagram;
   document.getElementById('formatZoom').href = diagram;
+  mediaPreload.observe(formatDiagram);
   filmSlider.ariaLabel = zh ? '短片播放进度' : 'Film position';
   fullscreenBtn.ariaLabel = fullscreenBtn.title = zh ? '切换全屏' : 'Toggle fullscreen';
   document.getElementById('mcReplay').title = zh ? '重新播放' : 'Replay';
+  document.getElementById('mcDownloadBtn').href = `assets/rua-lifecycle-short-${LANG}.mp4`;
+  document.getElementById('mcDownloadBtn').textContent = zh ? '下载 MP4 ↓' : 'MP4 ↓';
   const prompt = document.getElementById('starterPrompt');
   prompt.textContent = I18N[LANG].prompt;
-  prompt.scrollTop = 0;
 }
 
 function renderExtras(){
-  const ecoIcons = [
-    '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="7" rx="9" ry="3.5" stroke="#5eead4" stroke-width="2"/><path d="M5 7v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V7M5 14v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7" stroke="#60a5fa" stroke-width="2"/></svg>',
-    '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><path d="M14 3l9.5 5.5v11L14 25l-9.5-5.5v-11L14 3z" stroke="#94a3b8" stroke-width="2"/><path d="M14 14l9.5-5.5M14 14L4.5 8.5M14 14v11" stroke="#64748b" stroke-width="1.8"/></svg>',
-    '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><circle cx="7" cy="14" r="3" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="7" r="3" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="21" r="3" stroke="#94a3b8" stroke-width="2"/><path d="M9.8 12.6L18.2 8.4M9.8 15.4l8.4 4.2" stroke="#64748b" stroke-width="1.8"/></svg>'
+  const zh = LANG === 'zh';
+  const eco = [
+    {
+      title: '01 · Data · ShareRUA', live: true, href: portalHref('#explore'), external: IS_HF_SPACE,
+      icon: '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="7" rx="9" ry="3.5" stroke="#5eead4" stroke-width="2"/><path d="M5 7v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V7M5 14v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7" stroke="#60a5fa" stroke-width="2"/></svg>',
+      description: zh ? '汇聚真机与仿真多轮交互轨迹的开放数据池，含统一契约、自动化防泄露校验与在线逐帧检视。'
+        : 'An open hub of real-robot and simulated multi-turn trajectories with unified schemas, automated CI checks, and frame-by-frame previews.',
+      label: zh ? '进入 ShareRUA 数据中心 →' : 'Open ShareRUA Data Hub →'
+    },
+    {
+      title: '02 · Environments · Env Hub', href: 'https://github.com/rua-index/ShareRUA/discussions', external: true,
+      icon: '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><path d="M14 3l9.5 5.5v11L14 25l-9.5-5.5v-11L14 3z" stroke="#94a3b8" stroke-width="2"/><path d="M14 14l9.5-5.5M14 14L4.5 8.5M14 14v11" stroke="#64748b" stroke-width="1.8"/></svg>',
+      description: zh ? '共建开放的机器人仿真环境与 Real2Sim 资产库，涵盖高保真交互场景、物理资产与标准化评测环境。'
+        : 'Open library of Real2Sim digital twins, interactive robot scenes, physical assets, and standardized simulation environments.',
+      label: zh ? '参与环境资产共建 ↗' : 'Contribute Env Assets ↗'
+    },
+    {
+      title: '03 · Models · Model Hub', href: 'https://github.com/rua-index/starRUA', external: true,
+      icon: '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><circle cx="7" cy="14" r="3" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="7" r="3" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="21" r="3" stroke="#94a3b8" stroke-width="2"/><path d="M9.8 12.6L18.2 8.4M9.8 15.4l8.4 4.2" stroke="#64748b" stroke-width="1.8"/></svg>',
+      description: zh ? '收录基于开放轨迹训练的 Robot-Use Agent 基线权重、微调配方与真机/仿真透明评测报告。'
+        : 'Open index of Robot-Use Agent checkpoints, training recipes built on community trajectories, and reproducible benchmarks.',
+      label: zh ? '参考训练框架 StarRUA ↗' : 'Explore StarRUA ↗'
+    }
   ];
-  const eco = LANG === 'zh' ? [
-    [true, '● 现已开放', '01 · Data · ShareRUA', '汇聚真机与仿真多轮交互轨迹的开放数据池，含统一契约、自动化防泄露校验与在线逐帧检视。', '进入 ShareRUA 数据中心 →', portalHref('#explore'), IS_HF_SPACE],
-    [false, 'COMING SOON', '02 · Environments · Env Hub', '共建开放的机器人仿真环境与 Real2Sim 资产库，涵盖高保真交互场景、物理资产与标准化评测环境。', '参与环境资产共建 ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
-    [false, 'COMING SOON', '03 · Models · Model Hub', '收录基于开放轨迹训练的 Robot-Use Agent 基线权重、微调配方与真机/仿真透明评测报告。', '参考训练框架 StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
-  ] : [
-    [true, '● LIVE NOW', '01 · Data · ShareRUA', 'An open hub of real-robot and simulated multi-turn trajectories with unified schemas, automated CI checks, and frame-by-frame previews.', 'Open ShareRUA Data Hub →', portalHref('#explore'), IS_HF_SPACE],
-    [false, 'COMING SOON', '02 · Environments · Env Hub', 'Open library of Real2Sim digital twins, interactive robot scenes, physical assets, and standardized simulation environments.', 'Contribute Env Assets ↗', 'https://github.com/rua-index/ShareRUA/discussions', true],
-    [false, 'COMING SOON', '03 · Models · Model Hub', 'Open index of Robot-Use Agent checkpoints, training recipes built on community trajectories, and reproducible benchmarks.', 'Explore StarRUA ↗', 'https://github.com/rua-index/starRUA', true]
-  ];
-  document.getElementById('ecoGrid').innerHTML = eco.map(([live, b, t, d, lk, href, ext], idx) => `
+  const liveLabel = zh ? '● 现已开放' : '● LIVE NOW';
+  document.getElementById('ecoGrid').innerHTML = eco.map(({live, title, description, icon, href, external, label}) => `
     <div class="eco-card ${live ? 'live' : ''}">
       <div class="eco-top">
-        <span class="eco-badge ${live ? 'live' : 'soon'}">${esc(b)}</span>
-        ${ecoIcons[idx]}
+        <span class="eco-badge ${live ? 'live' : 'soon'}">${live ? liveLabel : 'COMING SOON'}</span>
+        ${icon}
       </div>
-      <h3>${esc(t)}</h3>
-      <p>${esc(d)}</p>
+      <h3>${esc(title)}</h3>
+      <p>${esc(description)}</p>
       <div class="eco-foot">
-        <a class="btn sm ${live ? 'light' : ''}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(lk)}</a>
+        <a class="btn sm ${live ? 'light' : ''}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>
       </div>
     </div>`).join('');
 
-  const INSTITUTION_CARDS = [
+  const teams = [
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/hkust_crest.svg',
-      nameEn: 'VNI',
-      nameZh: '冯诺依曼研究院',
-      subEn: 'HKUST',
-      subZh: '香港科技大学',
-      href: 'https://vni.ust.hk/',
-      title: 'HKUST Von Neumann Institute (vni.ust.hk)'
+      img: 'hkust_crest.svg', name: zh ? '冯诺依曼研究院' : 'VNI', sub: zh ? '香港科技大学' : 'HKUST',
+      href: 'https://vni.ust.hk/', title: 'HKUST Von Neumann Institute (vni.ust.hk)'
     },
     {
-      type: 'msra',
-      href: 'https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/',
-      title: 'Microsoft Research Asia'
+      type: 'msra', title: 'Microsoft Research Asia',
+      href: 'https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/northwestern_seal.svg',
-      nameEn: 'MLL Lab',
-      nameZh: 'MLL Lab',
-      subEn: 'Northwestern University',
-      subZh: '西北大学',
-      href: 'https://mll-lab-nu.github.io/',
-      title: 'MLL Lab · Northwestern University'
+      img: 'northwestern_seal.svg', name: 'MLL Lab', sub: zh ? '西北大学' : 'Northwestern University',
+      href: 'https://mll-lab-nu.github.io/', title: 'MLL Lab · Northwestern University'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/zju_seal.svg',
-      nameEn: 'Zhejiang University',
-      nameZh: '浙江大学',
-      subEn: 'ZJU',
-      subZh: 'ZJU',
-      href: 'https://www.zju.edu.cn/',
-      title: 'Zhejiang University (ZJU)'
+      img: 'zju_seal.svg', name: zh ? '浙江大学' : 'Zhejiang University', sub: 'ZJU',
+      href: 'https://www.zju.edu.cn/', title: 'Zhejiang University (ZJU)'
     },
     {
-      type: 'full',
-      img: 'assets/logos/sii.svg',
-      href: 'https://www.sii.edu.cn/',
-      title: 'Shanghai Innovation Institute (SII)'
+      type: 'full', img: 'sii.svg', title: 'Shanghai Innovation Institute (SII)',
+      href: 'https://www.sii.edu.cn/'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/hkust_crest.svg',
-      nameEn: 'HKUST(GZ)',
-      nameZh: '香港科技大学（广州）',
-      subEn: 'Guangzhou',
-      subZh: 'HKUST(GZ)',
-      href: 'https://www.hkust-gz.edu.cn/',
-      title: 'The Hong Kong University of Science and Technology (Guangzhou)'
+      img: 'hkust_crest.svg', name: zh ? '香港科技大学（广州）' : 'HKUST(GZ)', sub: zh ? 'HKUST(GZ)' : 'Guangzhou',
+      href: 'https://www.hkust-gz.edu.cn/', title: 'The Hong Kong University of Science and Technology (Guangzhou)'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/hku_crest.webp',
-      nameEn: 'The University of Hong Kong',
-      nameZh: '香港大学',
-      subEn: 'HKU',
-      subZh: 'HKU',
-      href: 'https://www.hku.hk/',
-      title: 'The University of Hong Kong (HKU)'
+      img: 'hku_crest.webp', name: zh ? '香港大学' : 'The University of Hong Kong', sub: 'HKU',
+      href: 'https://www.hku.hk/', title: 'The University of Hong Kong (HKU)'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/tsinghua_seal.svg',
-      nameEn: 'RUABench Team',
-      nameZh: 'RUABench 团队',
-      subEn: 'Tsinghua University',
-      subZh: '清华大学',
-      href: 'https://ruabench.github.io/',
-      title: 'RUABench Team · Tsinghua University'
+      img: 'tsinghua_seal.svg', name: zh ? 'RUABench 团队' : 'RUABench Team', sub: zh ? '清华大学' : 'Tsinghua University',
+      href: 'https://ruabench.github.io/', title: 'RUABench Team · Tsinghua University'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/umd_seal.svg',
-      nameEn: 'University of Maryland',
-      nameZh: '马里兰大学',
-      subEn: 'UMD',
-      subZh: 'UMD',
-      href: 'https://www.umd.edu/',
-      title: 'University of Maryland (UMD)'
+      img: 'umd_seal.svg', name: zh ? '马里兰大学' : 'University of Maryland', sub: 'UMD',
+      href: 'https://www.umd.edu/', title: 'University of Maryland (UMD)'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/notre_dame_seal.svg',
-      nameEn: 'University of Notre Dame',
-      nameZh: '圣母大学',
-      subEn: 'Notre Dame',
-      subZh: 'Notre Dame',
-      href: 'https://www.nd.edu/',
-      title: 'University of Notre Dame'
+      img: 'notre_dame_seal.svg', name: zh ? '圣母大学' : 'University of Notre Dame', sub: 'Notre Dame',
+      href: 'https://www.nd.edu/', title: 'University of Notre Dame'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/openmoss.webp',
-      wideSeal: true,
-      nameEn: 'OpenETA Team',
-      nameZh: 'OpenETA 团队',
-      subEn: 'OpenMOSS',
-      subZh: 'OpenMOSS',
-      href: 'https://github.com/OpenMOSS/OpenETA',
-      title: 'OpenETA Team · OpenMOSS'
+      img: 'openmoss.webp', shape: 'wide', name: zh ? 'OpenETA 团队' : 'OpenETA Team', sub: 'OpenMOSS',
+      href: 'https://github.com/OpenMOSS/OpenETA', title: 'OpenETA Team · OpenMOSS'
     },
     {
-      type: 'brand',
-      img: 'assets/logos/starvla_readme.svg',
-      name: 'starVLA Community',
-      href: 'https://github.com/starVLA',
-      title: 'starVLA Community'
+      type: 'brand', img: 'starvla_readme.svg', title: 'starVLA Community',
+      href: 'https://github.com/starVLA'
     },
     {
-      type: 'inst_sub',
-      seal: 'assets/logos/humanfive.jpg',
-      rounded: true,
-      nameEn: 'human five',
-      nameZh: 'human five',
-      subEn: 'Embodied AI Community',
-      subZh: '具身智能社区',
+      img: 'humanfive.jpg', shape: 'rounded', name: 'human five', sub: zh ? '具身智能社区' : 'Embodied AI Community',
       title: 'human five · Embodied AI Community'
     }
   ];
-
-  const cards = INSTITUTION_CARDS.map(item => {
-    const ext = ' target="_blank" rel="noopener"';
-    if(item.type === 'inst_sub'){
-      const imgStyle = item.wideSeal
-        ? ' style="height:34px;max-width:66px"'
-        : (item.rounded ? ' style="width:42px;height:42px;border-radius:10px;object-fit:cover"' : '');
-      const inner = `
-          <img class="logo-seal-img" src="${esc(item.seal)}" alt="${esc(item.title)}"${imgStyle}>
-          <div class="logo-meta">
-            <div class="logo-name">${esc(LANG === 'zh' ? item.nameZh : item.nameEn)}</div>
-            <div class="logo-sub">${esc(LANG === 'zh' ? item.subZh : item.subEn)}</div>
-          </div>`;
-      return item.href
-        ? `<a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">${inner}</a>`
-        : `<div class="logo-card" title="${esc(item.title)}">${inner}</div>`;
-    }
-    if(item.type === 'brand'){
-      return `
-        <a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">
-          <img class="logo-seal-img" src="${esc(item.img)}" alt="${esc(item.title)}">
-          <div class="logo-name">${esc(item.name)}</div>
-        </a>`;
-    }
-    if(item.type === 'msra'){
-      return `
-        <a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">
-          <svg width="28" height="28" viewBox="0 0 26 26" fill="none" style="flex-shrink:0" aria-hidden="true">
-            <rect x="2" y="2" width="10" height="10" fill="#f25022"/>
-            <rect x="14" y="2" width="10" height="10" fill="#7fba00"/>
-            <rect x="2" y="14" width="10" height="10" fill="#00a4ef"/>
-            <rect x="14" y="14" width="10" height="10" fill="#ffb900"/>
-          </svg>
-          <span class="logo-ms-word">Microsoft Research</span>
-        </a>`;
-    }
-    return `
-      <a class="logo-card" href="${esc(item.href)}"${ext} title="${esc(item.title)}">
-        <img class="logo-full-img" src="${esc(item.img)}" alt="${esc(item.title)}">
-      </a>`;
+  fillLoop('labsTrack', teams, logoCard, (card,item) => {
+    if(!item.sub) return;
+    card.querySelector('.logo-name').textContent = item.name;
+    card.querySelector('.logo-sub').textContent = item.sub;
   });
-  fillLoop('labsTrack', cards);
+}
+
+function logoCard(item){
+  const title = esc(item.title);
+  let content;
+  if(item.type === 'msra'){
+    content = `
+      <svg width="28" height="28" viewBox="0 0 26 26" fill="none" style="flex-shrink:0" aria-hidden="true">
+        <rect x="2" y="2" width="10" height="10" fill="#f25022"/>
+        <rect x="14" y="2" width="10" height="10" fill="#7fba00"/>
+        <rect x="2" y="14" width="10" height="10" fill="#00a4ef"/>
+        <rect x="14" y="14" width="10" height="10" fill="#ffb900"/>
+      </svg>
+      <span class="logo-ms-word">Microsoft Research</span>`;
+  } else {
+    const cls = item.type === 'full' ? 'logo-full-img' : 'logo-seal-img';
+    content = `<img class="${cls}${item.shape ? ' ' + item.shape : ''}" loading="lazy" decoding="async" src="assets/logos/${esc(item.img)}" alt="${title}">`;
+    if(item.sub) content += `
+      <div class="logo-meta">
+        <div class="logo-name"></div>
+        <div class="logo-sub"></div>
+      </div>`;
+    if(item.type === 'brand') content += `<div class="logo-name">${title}</div>`;
+  }
+  if(!item.href) return `<div class="logo-card" title="${title}">${content}</div>`;
+  return `<a class="logo-card" href="${esc(item.href)}" target="_blank" rel="noopener" title="${title}">${content}</a>`;
 }
 
 function estimateDatasetTokens(d){
@@ -1538,9 +1550,8 @@ let countStart = null;
 let countFrame = 0;
 function renderStats(){
   const sum = LIVE.summary || {};
-  const dash = (LIVE.dashboard && LIVE.dashboard.community) || {};
-  const tot = dash.totals || {};
-  const dsList = (Array.isArray(LIVE.datasets) ? LIVE.datasets : []).filter(d => !d.is_example && !d.is_superseded);
+  const tot = LIVE.dashboard?.community?.totals || {};
+  const dsList = communityDatasets();
   const dsN = Number(sum.community_datasets || tot.datasets || dsList.length || 0);
   const epN = Number(sum.community_episodes || tot.episodes || 0);
   const estTokens = dsList.reduce((acc, d) => acc + estimateDatasetTokens(d), 0);
@@ -1556,12 +1567,19 @@ function renderStats(){
   // A catalog refresh can arrive during the initial count. Keep the same clock.
   if(countStart === null) countStart = performance.now();
   cancelAnimationFrame(countFrame);
+  let nextPaint = 0;
   function paint(now){
+    if(now < nextPaint){
+      countFrame = requestAnimationFrame(paint);
+      return;
+    }
+    nextPaint = now + 1000 / 60 - 1;
     const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, now - countStart) / 1050);
     const fraction = 1 - (1 - progress) ** 3;
     for(const [el, target, format] of values){
       const value = Math.round(target * fraction);
-      el.textContent = format ? format(value) : value.toLocaleString();
+      const text = format ? format(value) : value.toLocaleString();
+      if(el.textContent !== text) el.textContent = text;
     }
     if(progress < 1) countFrame = requestAnimationFrame(paint);
   }
@@ -1582,8 +1600,7 @@ function renderAll(){
     if(dict[k] !== undefined) el.innerHTML = dict[k];
   });
   document.getElementById('langBtn').textContent = LANG === 'zh' ? 'EN / 中文' : '中文 / EN';
-  updatePortalLinks();
-  renderStats();
+  if(LIVE.summary) renderStats();
   renderHeroDash();
   renderTheater();
   renderWorlds();
@@ -1593,46 +1610,68 @@ function renderAll(){
   renderExtras();
 }
 function toggleLang(){
+  document.getElementById('starterPrompt').scrollTop = 0;
   LANG = LANG === 'zh' ? 'en' : 'zh';
   localStorage.setItem('rua_index_lang', LANG);
   renderAll();
 }
 
-async function hydrateLive(){
-  if(IS_HF_SPACE) return;
-  const url = IS_LOCAL ? 'http://127.0.0.1:8765/data/catalog.json' : './ShareRUA/data/catalog.json';
-  try {
-    const r = await fetch(url, { cache: 'no-cache' });
-    if(!r.ok) return;
-    const j = await r.json();
-    if(j && j.summary && j.datasets){
-      LIVE = j;
-      renderStats();
-      renderHeroDash();
-      renderTheater();
-      renderWorlds();
-      renderExtras();
-    }
-  } catch(_e){}
+function displayCatalog(catalog){
+  LIVE = catalog;
+  renderStats();
+  renderHeroDash();
+  renderTheaterSource();
+  renderWorlds();
 }
 
+async function hydrateLive(){
+  // A slow response may still replace the snapshot, never the other way round.
+  let requested = false;
+  function snapshot(){
+    if(requested) return;
+    requested = true;
+    const script = document.createElement('script');
+    script.src = 'data/fallback-snapshot.js?v=20261224';
+    script.onload = () => {
+      if(!LIVE.summary) displayCatalog(window.RUA_INDEX_FALLBACK);
+    };
+    document.head.append(script);
+  }
+  if(IS_HF_SPACE) return snapshot();
+  const url = IS_LOCAL ? 'http://127.0.0.1:8765/data/catalog.json' : './ShareRUA/data/catalog.json';
+  const timer = setTimeout(snapshot, 1800);
+  let catalog;
+  try {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if(r.ok) catalog = await r.json();
+  } catch(_e){}
+  clearTimeout(timer);
+  if(catalog?.summary && Array.isArray(catalog.datasets)) displayCatalog(catalog);
+  else snapshot();
+}
+
+updatePortalLinks();
 renderAll();
 showTurn(EX_IDX,STEP_IDX);
 
 const sectionLinks = [...document.querySelectorAll('.nav a')];
 const sections = sectionLinks.map(a => document.querySelector(a.hash));
-let currentLink;
+let currentLink = sectionLinks[0];
+let sectionTops = [];
+let pageHeight = 0;
 function trackSection(){
-  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  if(!sectionTops.length) return;
+  const top = scrollY;
+  const atEnd = top + innerHeight >= pageHeight - 2;
   let active = sectionLinks[0];
   for(let i = 1; i < sections.length; i++){
-    if(sections[i].getBoundingClientRect().top > innerHeight * .32) break;
+    if(sectionTops[i] > top + innerHeight * .32) break;
     active = sectionLinks[i];
   }
   // Two anchors can share the last viewport on a tall display.
   if(atEnd){
     active = sectionLinks.find((link,i) =>
-      link.hash === location.hash && sections[i].getBoundingClientRect().top >= 60
+      link.hash === location.hash && sectionTops[i] >= top + 60
     ) || sectionLinks[sectionLinks.length - 1];
   }
   if(currentLink === active) return;
@@ -1641,10 +1680,14 @@ function trackSection(){
   moveSelection(currentLink,active);
   currentLink = active;
 }
+const sectionObserver = new ResizeObserver(() => {
+  sectionTops = sections.map(section => section.getBoundingClientRect().top + scrollY);
+  pageHeight = document.documentElement.scrollHeight;
+  trackSection();
+});
+document.querySelectorAll('.topbar,main>section,footer').forEach(section => sectionObserver.observe(section));
 window.addEventListener('scroll', trackSection, {passive:true});
-window.addEventListener('resize', trackSection);
 window.addEventListener('hashchange', trackSection);
-trackSection();
 
 // Observe the stationary wrapper so a moving heading cannot retrigger its own entrance.
 const arrivalObserver = new IntersectionObserver(entries => {
@@ -1665,16 +1708,27 @@ const arrivalObserver = new IntersectionObserver(entries => {
 },{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.sec-h2').forEach(heading => arrivalObserver.observe(heading.parentElement));
 
+// Start the localized SVG request after the first screen, ahead of the first scroll.
+window.addEventListener('load', () => {
+  if(window.requestIdleCallback) requestIdleCallback(loadDiagram, {timeout:1500});
+  else loadDiagram();
+});
+
+mediaPreload.observe(player);
+if(location.hash === '#contribute' || PARAM_FILM_T !== null || PARAM_SCENE !== null) loadFilm();
+
 // Only advance the two players while the corresponding sample is on screen.
 const playerObserver = new IntersectionObserver(entries => {
   for(const entry of entries){
-    if(entry.target.id === 'cinemaViewport'){
-      cancelAnimationFrame(FILM_RAF);
-      FILM_LAST_TS = null;
-      if(entry.isIntersecting){
-        renderMovie();
-        startMovieLoop();
+    if(entry.target.classList.contains('loop-window')){
+      entry.target.classList.toggle('offscreen', !entry.isIntersecting);
+    } else if(entry.target.id === 'cinemaViewport'){
+      filmVisible = entry.isIntersecting;
+      if(filmVisible){
+        if(!FILM_ENGINE) loadFilm();
+        else if(!document.getElementById('fAct0')) renderMovie();
       }
+      startMovieLoop();
     } else {
       theaterVisible = entry.isIntersecting;
       startTheaterLoop();
@@ -1683,6 +1737,11 @@ const playerObserver = new IntersectionObserver(entries => {
 });
 playerObserver.observe(document.querySelector('.theater-stage'));
 playerObserver.observe(document.getElementById('cinemaViewport'));
+document.querySelectorAll('.loop-window').forEach(el => playerObserver.observe(el));
+document.addEventListener('visibilitychange', () => {
+  startTheaterLoop();
+  startMovieLoop();
+});
 hydrateLive();
 </script>
 </body>
