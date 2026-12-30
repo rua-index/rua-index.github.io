@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUA-Index · Open Index for Robot-Use Agents</title>
 <link rel="icon" type="image/svg+xml" href="assets/rua-index-logo.svg">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=20261231">
 <link rel="preload" href="data/visual-assets.js?v=20261226" as="script">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,10 +25,9 @@
       <a href="#top" data-i18n="nav_data" aria-current="location">Overview</a>
       <a href="#theater" data-i18n="nav_theater">Trajectory Demo</a>
       <a href="#worlds" data-i18n="nav_worlds">Datasets</a>
-      <a href="#community" data-i18n="nav_community">Teams</a>
       <a href="#contribute" data-i18n="nav_guide">Short Film</a>
+      <a href="#community" data-i18n="nav_community">Community</a>
       <a href="#ecosystem" data-i18n="nav_eco">Data, Envs &amp; Models</a>
-      <a href="#cite" data-i18n="nav_cite">Cite</a>
     </nav>
     <div class="topbar-actions">
       <a class="hf-link" href="https://huggingface.co/shareRUA" target="_blank" rel="noopener">Hugging Face ↗</a>
@@ -59,8 +58,8 @@
       <div class="hero-stats">
         <div><div class="hs-v" id="stDatasets">—</div><div class="hs-k" data-i18n="st_ds">Verified datasets</div></div>
         <div><div class="hs-v" id="stWorlds">—</div><div class="hs-k" data-i18n="st_wd">Robots &amp; Simulators</div></div>
-        <div><div class="hs-v" id="stEpisodes">—</div><div class="hs-k" data-i18n="st_ep">Multi-turn trajectories</div></div>
-        <div><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Decision Turns</div></div>
+        <div><div class="hs-v" id="stEpisodes">—</div><div class="hs-k" data-i18n="st_ep">Total trajectories</div></div>
+        <div><div class="hs-v" id="stTurns">—</div><div class="hs-k" data-i18n="st_tr">Interaction turns</div></div>
         <div id="stTokensCell"><div class="hs-v" id="stTokens">—</div><div class="hs-k" data-i18n="st_tk">Multimodal tokens</div></div>
       </div>
       <div class="hs-meta-row">
@@ -182,11 +181,62 @@
     </div>
   </section>
 
+  <section class="movie-sec" id="contribute">
+    <div class="wrap">
+      <div class="guide-head">
+        <div>
+          <div class="sec-eyebrow light-ink" data-i18n="mv_eye">HOW SHARERUA WORKS</div>
+          <h2 class="sec-h2" data-i18n="mv_h2">From Lab Drives to an Open RUA Community</h2>
+        </div>
+        <div class="hero-acts">
+          <a class="btn sm join-link" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="cta_share">Share trajectories</a>
+          <a class="text-link" data-portal-href="#explore" href="./ShareRUA/#explore" data-i18n="cta_browse">Browse trajectories ↗</a>
+        </div>
+      </div>
+
+      <div class="cinema-shell" id="lifecyclePlayer">
+        <div class="cinema-viewport" id="cinemaViewport">
+          <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
+          <div class="cinema-subbar">
+            <p class="cinema-sub-txt" id="filmSubtitle">—</p>
+          </div>
+        </div>
+        <div class="cinema-timeline">
+          <span id="filmElapsed">0:00</span>
+          <input class="cinema-scrubber" id="cinemaScrubber" type="range" min="0" step="0.05" value="0" oninput="scrubFilm(this.valueAsNumber)">
+          <span id="filmDuration"></span>
+        </div>
+        <div class="cinema-bar">
+          <div class="mc-chapters" id="mcChapters"></div>
+          <div class="mc-ctrls">
+            <button type="button" class="mc-play" id="mcPlayBtn" onclick="toggleMoviePlay()">❚❚ Pause</button>
+            <button type="button" class="mc-play" id="mcSpeedBtn" onclick="toggleFilmSpeed()">1×</button>
+            <button type="button" class="mc-play" id="mcReplay" onclick="replayFilm()" title="Replay">↺</button>
+            <a class="mc-play" id="mcDownloadBtn" href="assets/rua-lifecycle-short-zh.mp4" download title="Download HD MP4">MP4 ↓</a>
+            <button type="button" class="mc-play" id="mcFullscreen" aria-label="Fullscreen" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="starter">
+          <code id="starterPrompt" tabindex="0" role="region" aria-labelledby="promptLabel"></code>
+          <button class="btn sm copy-prompt" type="button" id="copyStarterBtn" onclick="copyText(this, 'starterPrompt')">
+            <svg class="copy-icon" viewBox="0 0 24 24">
+              <defs><g id="copyMark"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></defs>
+              <use href="#copyMark"/><polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="promptLabel" data-i18n="prompt_copy" aria-live="polite">Copy command</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="labs-sec" id="community">
     <div class="wrap">
       <div class="labs-head">
         <div>
-          <div class="sec-eyebrow light-ink" data-i18n="labs_eye">PARTICIPATING TEAMS</div>
+          <div class="sec-eyebrow light-ink" data-i18n="labs_eye">OPEN COMMUNITY</div>
           <h2 class="sec-h2" data-i18n="labs_h2">Built with the Community</h2>
         </div>
         <div class="labs-actions">
@@ -200,71 +250,6 @@
     </div>
   </section>
 
-  <section class="movie-sec" id="contribute">
-    <div class="wrap">
-      <div class="guide">
-        <div class="cinema-shell" id="lifecyclePlayer">
-          <div class="cinema-viewport" id="cinemaViewport">
-            <svg id="animeSvg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ShareRUA and Open RUA Lifecycle Animation"></svg>
-            <div class="cinema-subbar">
-              <p class="cinema-sub-txt" id="filmSubtitle">—</p>
-            </div>
-          </div>
-          <div class="cinema-timeline">
-            <span id="filmElapsed">0:00</span>
-            <input class="cinema-scrubber" id="cinemaScrubber" type="range" min="0" step="0.05" value="0" oninput="scrubFilm(this.valueAsNumber)">
-            <span id="filmDuration"></span>
-          </div>
-          <div class="cinema-bar">
-            <div class="mc-chapters" id="mcChapters"></div>
-            <div class="mc-ctrls">
-              <button type="button" class="mc-play" id="mcPlayBtn" onclick="toggleMoviePlay()">❚❚ Pause</button>
-              <button type="button" class="mc-play" id="mcSpeedBtn" onclick="toggleFilmSpeed()">1×</button>
-              <button type="button" class="mc-play" id="mcReplay" onclick="replayFilm()" title="Replay">↺</button>
-              <a class="mc-play" id="mcDownloadBtn" href="assets/rua-lifecycle-short-zh.mp4" download title="Download HD MP4">MP4 ↓</a>
-              <button type="button" class="mc-play" id="mcFullscreen" aria-label="Fullscreen" aria-pressed="false">
-                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="guide-copy">
-          <div class="sec-eyebrow" data-i18n="mv_eye">HOW SHARERUA WORKS</div>
-          <h2 class="sec-h2" data-i18n="mv_h2">From Lab Drives to an Open RUA Community</h2>
-          <p data-i18n="mv_p">See how scattered robot rollouts align through ShareRUA, stay in your own Hugging Face repo, co-train open *RUA models, and improve continuously through community curation.</p>
-          <div class="hero-acts">
-            <a class="btn primary" data-portal-href="#contribute" href="./ShareRUA/#contribute" data-i18n="cta_share">Share trajectories</a>
-            <a class="text-link" data-portal-href="#wishlist" href="./ShareRUA/#wishlist" data-i18n="cta_collect">Collect data ↗</a>
-          </div>
-          <div class="starter">
-            <div class="scroll-area" id="starterPrompt" tabindex="0" role="region" aria-labelledby="promptLabel"></div>
-            <button class="btn sm copy-prompt" type="button" id="copyStarterBtn" onclick="copyText(this, 'starterPrompt')">
-              <svg class="copy-icon" viewBox="0 0 24 24">
-                <defs><g id="copyMark"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></defs>
-                <use href="#copyMark"/><polyline points="20 6 9 17 4 12"/>
-              </svg>
-              <span id="promptLabel" data-i18n="prompt_copy" aria-live="polite">Copy full prompt</span>
-            </button>
-            <small class="prompt-hint" data-i18n="prompt_hint">For Codex, Claude Code or your preferred agent</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="format-box" id="formatSpec">
-        <div class="format-bar">
-          <h3 class="format-title" data-i18n="fmt_title">ShareRUA Data Spec · Standard VLM Chat Format</h3>
-          <div class="format-ctrls">
-            <a class="fmt-spec-link" id="formatFull" target="_blank" rel="noopener" data-i18n="fmt_open">View full size ↗</a>
-            <a class="fmt-spec-link" href="https://github.com/rua-index/ShareRUA/blob/main/datakit/docs/data-format.md" target="_blank" rel="noopener" data-i18n="vid_spec">Data Spec ↗</a>
-          </div>
-        </div>
-        <a class="format-stage" id="formatZoom" target="_blank" rel="noopener">
-          <img id="formatDiagram" width="1600" height="900" fetchpriority="low" decoding="async" alt="ShareRUA Data Spec">
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="eco-sec" id="ecosystem">
     <div class="wrap">
       <div class="sec-eyebrow" data-i18n="eco_eye">OPEN PROJECTS</div>
@@ -274,30 +259,6 @@
       </p>
 
       <div class="eco-grid" id="ecoGrid"></div>
-    </div>
-  </section>
-
-  <!-- CITATION / BIBTEX -->
-  <section class="cite-sec" id="cite">
-    <div class="wrap">
-      <div class="cite-head">
-        <div class="sec-eyebrow light-ink" data-i18n="cite_eye">CITATION</div>
-        <h2 class="sec-h2" data-i18n="cite_h2">Cite ShareRUA</h2>
-      </div>
-      <div class="cite-box">
-        <pre class="scroll-area" id="bibtexCode">@misc{sharerua2026,
-  title        = {ShareRUA: An Open Community Trajectory Hub for Robot-Use Agents},
-  author       = {{RUA-Index Community}},
-  year         = {2026},
-  howpublished = {\url{https://rua-index.github.io/}}
-}</pre>
-        <button type="button" class="cite-copy" id="copyBibtexBtn" onclick="copyText(this, 'bibtexCode')" title="Copy BibTeX" aria-label="Copy BibTeX">
-          <svg class="copy-icon" viewBox="0 0 24 24">
-            <use href="#copyMark"/><polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </button>
-      </div>
-      <p class="cite-note" data-i18n="cite_note">Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.</p>
     </div>
   </section>
 </main>
@@ -323,9 +284,7 @@
 <script>
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
 const IS_HF_SPACE = /(?:^|\.)hf\.space$/i.test(window.location.hostname);
-const PORTAL_BASE = IS_LOCAL
-  ? 'http://127.0.0.1:8765/'
-  : (IS_HF_SPACE ? 'https://huggingface.co/spaces/shareRUA/portal-preview' : './ShareRUA/');
+const PORTAL_BASE = IS_HF_SPACE ? 'https://huggingface.co/spaces/shareRUA/portal-preview' : './ShareRUA/';
 function portalHref(hash){
   return IS_HF_SPACE ? PORTAL_BASE : (PORTAL_BASE + (hash || ''));
 }
@@ -360,11 +319,10 @@ let FILM_TOTAL, FILM_FINALE, FILM_ACT_STARTS;
 let FILM_TIME = null;
 let filmVisible = false;
 let filmLoading = false;
-const promptPanel = document.querySelector('.guide-copy .starter');
+const promptPanel = document.querySelector('#contribute .starter');
 const filmSlider = document.getElementById('cinemaScrubber');
 const filmStepsPerSecond = 1 / filmSlider.step;
 const filmElapsed = document.getElementById('filmElapsed');
-const formatDiagram = document.getElementById('formatDiagram');
 const player = document.getElementById('lifecyclePlayer');
 const fullscreenBtn = document.getElementById('mcFullscreen');
 fullscreenBtn.hidden = !document.fullscreenEnabled;
@@ -451,10 +409,9 @@ const I18N = {
     nav_data: 'Overview',
     nav_theater: 'Trajectory Demo',
     nav_worlds: 'Datasets',
-    nav_community: 'Teams',
+    nav_community: 'Community',
     nav_guide: 'Short Film',
     nav_eco: 'Data, Envs & Models',
-    nav_cite: 'Cite',
     nav_share: 'Contribute ↗',
     hero_slate: 'Open index for robot-use agents',
     hero_title: 'Open Trajectories for<br><span>Robot-Use Agents.</span>',
@@ -462,11 +419,12 @@ const I18N = {
     cta_share: 'Share trajectories',
     cta_hub: 'Explore ShareRUA Data Center →',
     cta_collect: 'Collect data ↗',
+    cta_browse: 'Browse trajectories ↗',
     close: 'Close',
     st_ds: 'Verified datasets',
     st_wd: 'Robots & Simulators',
-    st_ep: 'Multi-turn trajectories',
-    st_tr: 'Decision Turns',
+    st_ep: 'Total trajectories',
+    st_tr: 'Interaction turns',
     st_tk: 'Multimodal tokens',
     breakdown: 'Data breakdown',
     dash_toggle_closed: 'Show',
@@ -485,52 +443,21 @@ const I18N = {
     mv_eye: 'HOW SHARERUA WORKS',
     mv_h2: 'From Lab Drives to an Open RUA Community',
     mv_p: 'See how scattered robot rollouts align through ShareRUA, stay in your own Hugging Face repo, co-train open *RUA models, and improve continuously through community curation.',
-    prompt_hint: 'For Codex, Claude Code or your preferred agent',
-    prompt_copy: 'Copy full prompt',
-    prompt_done: 'Full prompt copied',
-    prompt_manual: 'Text selected · Copy manually',
-    prompt: `Convert my robot trajectories to the standard RUA format used by ShareRUA, publish them to my personal or team Hugging Face repository, and submit a contribution PR to ShareRUA.
-
-Handle the workspace, dependencies and commands for me. Reuse a checkout of https://github.com/rua-index/ShareRUA or clone it into a separate directory. First read AGENTS.md at the repository root, datakit/docs/data-format.md, datakit/docs/collection-policy.md and datakit/docs/submission.md in full.
-
-Use the local data path or Hugging Face link I provide. Ask for it if missing. Keep the originals intact, choose a unique slug per repository rules and substitute real values for all placeholders.
-
-1. Inspect one sample and confirm the physical contract
-Inspect the metadata and one complete episode. Use the registered benchmark_id for a known scene, or custom_<sim_or_benchmark> for a new simulator or benchmark. Check camera views and ordering, coordinate frames, units, quaternion order, action space, control mode and gripper direction. Follow the source data; action spaces on the collection page are examples. Draft contract.json following datakit/docs/physical-contract.md, list open questions and stop for my confirmation before proceeding.
-
-2. Separate training and evaluation
-Check official or custom train / eval splits and the scene's holdout_rule. Evaluation trajectories are welcome. Set dataset_split="eval" and training_eligible=false for evaluation-only data. Never mix evaluation samples into training. For a mixed repository use dataset_split="split_by_episode_meta" and set meta.split for each episode.
-
-3. Write the converter
-Generate rollouts.jsonl, frames/, contract.json and submission.json under workspace/<slug>/staging/.
-- Set hf_dataset_id to my or my team's <my-hf-org>/<dataset-name>. Fill contributors with accurate names, GitHub and Hugging Face profiles and affiliations for contributor credit and technical report attribution.
-- Record layout_id in episode meta using initial_state_id, layout_id or seed where applicable. Apply quotas independently per collection-policy.md lane, including method and CoT pattern: at most 10 trajectories per simulated layout or 20 per physical setup. Check for overlap with existing contributions in the same lane.
-- Fill dataset_meta from the source: data_origin, rollout_method, cot_pattern, harness, policy_or_agent, environment, task_families and success_filter. Include outcome_tier for real robots.
-- Ensure user messages never reveal the GT action or future success labels.
-
-4. Validate and correct
-From the repository root run:
-python3 datakit/scripts/validate.py workspace/<slug>
-Fix the conversion or metadata, regenerate and validate until status is PASS. Ask me about missing facts rather than guessing.
-
-5. Package, preview and publish
-Run:
-python3 datakit/scripts/pack_submission.py workspace/<slug> --format parquet
-Check workspace/<slug>/hf_dataset/data/*.parquet, the HTML preview and the lightweight JSON receipts in contributions/<slug>/. Embed images in Parquet; do not upload loose frames.
-Show me the preview, validation results, attribution, destination and visibility. Once I approve, upload workspace/<slug>/hf_dataset/ to my Hugging Face repository or reuse an existing compliant dataset. Verify the HF preview HTML link and include it in the PR body. Commit only the lightweight receipts in contributions/<slug>/, never HTML, raw data, Parquet or the workspace. Show me the diff and PR draft, wait for my approval, then push a branch and open the PR. Return the dataset, preview and PR links.`,
+    prompt_hint: 'Run in your terminal, then open with Codex, Claude Code, or any Code Agent',
+    prompt_copy: 'Copy command',
+    prompt_done: 'Copied',
+    prompt_manual: 'Selected · Copy',
+    prompt: 'git clone https://github.com/rua-index/ShareRUA.git  →  "Help me share my robot dataset."',
     fmt_title: 'ShareRUA Data Spec · Standard VLM Chat Format',
     fmt_open: 'View full size ↗',
     vid_spec: 'Data Spec ↗',
     eco_eye: 'OPEN PROJECTS',
     eco_h2: 'Data, environments and models',
     eco_p: 'Three open pillars built with the community: multi-turn trajectory data via ShareRUA, Real2Sim & interactive environments, and open Robot-Use Agent models.',
-    labs_eye: 'PARTICIPATING TEAMS',
+    labs_eye: 'OPEN COMMUNITY',
     labs_h2: 'Built with the Community',
     labs_all: 'All Contributors →',
     labs_join: '+ Join the community',
-    cite_eye: 'CITATION',
-    cite_h2: 'Cite ShareRUA',
-    cite_note: 'Using a specific dataset? Please also cite its original paper or repository listed on ShareRUA.',
     foot_sub: '· Open Index for Robot-Use Agents',
     foot_hub: 'ShareRUA Data Hub',
     foot_disc: 'Discussions'
@@ -539,10 +466,9 @@ Show me the preview, validation results, attribution, destination and visibility
     nav_data: '数据总览',
     nav_theater: '轨迹演示',
     nav_worlds: '数据集目录',
-    nav_community: '参与团队',
+    nav_community: '共建社区',
     nav_guide: '生命周期短片',
     nav_eco: '数据、环境与模型',
-    nav_cite: '引用',
     nav_share: '贡献数据 ↗',
     hero_slate: 'ROBOT-USE AGENT 开源社区索引',
     hero_title: '让每一次机器人交互，<br><span>开放、可见、被复用。</span>',
@@ -550,11 +476,12 @@ Show me the preview, validation results, attribution, destination and visibility
     cta_share: '分享我的轨迹',
     cta_hub: '进入 ShareRUA 数据中心 →',
     cta_collect: '参与数据采集 ↗',
+    cta_browse: '查看现有轨迹 ↗',
     close: '关闭',
     st_ds: '已验证数据集',
     st_wd: '真机与仿真场景',
-    st_ep: '多轮交互轨迹',
-    st_tr: '有效监督轮次',
+    st_ep: '总轨迹条数',
+    st_tr: '有效交互轮次',
     st_tk: '多模态 Tokens',
     breakdown: '数据分布',
     dash_toggle_closed: '展开',
@@ -570,55 +497,24 @@ Show me the preview, validation results, attribution, destination and visibility
     th_think_sub: '视觉推理与决策依据',
     th_act_sub: 'ASSISTANT · 动作 / 工具输出',
     gal_eye: '数据集目录 · DATASET CATALOG',
-    mv_eye: '短片 · 一条轨迹的生命周期',
-    mv_h2: '下一条轨迹，来自你的实验',
-    mv_p: '一次真机示教、一组仿真评测，都可能正好是别人需要的数据。把轨迹发布到自己的 Hugging Face 仓库，保留署名，让社区一起复用。',
-    prompt_hint: '发给 Codex、Claude Code 或你常用的 Agent',
-    prompt_copy: '复制完整提示词',
-    prompt_done: '已复制完整提示词',
-    prompt_manual: '已选中全文，请手动复制',
-    prompt: `请帮我把机器人轨迹转换为 ShareRUA 标准 RUA 格式，上传到我或团队的 Hugging Face 仓库，并向 ShareRUA 提交贡献 PR。
-
-请直接处理目录、依赖和命令执行。复用工作区中已有的 https://github.com/rua-index/ShareRUA 仓库，否则将它克隆到独立目录。先完整阅读根目录的 AGENTS.md、datakit/docs/data-format.md、datakit/docs/collection-policy.md 和 datakit/docs/submission.md。
-
-使用我提供的本地路径或 Hugging Face 链接。若尚未提供，先问我。保留原始数据，按仓库规则生成唯一的 slug，把下文的占位符替换为实际值。
-
-1. 探查样本，确认物理契约
-检查元数据和 1 条完整轨迹，确认场景与 benchmark_id。已有基准沿用注册 ID；自定义仿真或新基准使用 custom_<sim_or_benchmark>。核实相机视角与顺序、坐标系、单位、四元数顺序、动作空间、控制模式和夹爪开合方向。以源数据为准，征集页的动作空间仅供参考。按 datakit/docs/physical-contract.md 起草 contract.json，列出待确认项，停下来等我确认后再继续。
-
-2. 划分训练与评测数据
-核对官方或自定义 train / eval 规则和场景的 holdout_rule。评测轨迹同样可以贡献。纯评测数据标注 dataset_split="eval"、training_eligible=false，不得混入训练集。混合数据使用 dataset_split="split_by_episode_meta"，逐条填写 meta.split。
-
-3. 编写转换脚本
-在 workspace/<slug>/staging/ 下生成 rollouts.jsonl、frames/、contract.json 和 submission.json。
-- hf_dataset_id 填写我或团队的 <my-hf-org>/<dataset-name>。在 contributors 中准确填写姓名、GitHub 和 Hugging Face 主页及所属单位，供贡献者展示和技术报告署名使用。
-- 在每条 episode 的 meta 中记录 layout_id，可参考 initial_state_id、layout_id 或 seed。按 collection-policy.md 的 lane 独立计额：同一方法、同一 CoT 模式等条件下，仿真每个布局最多 10 条，真机每个物理布置最多 20 条。核对已有贡献，避免同一 lane 内重复收录。
-- 填写 dataset_meta：data_origin、rollout_method、cot_pattern、harness、policy_or_agent、environment、task_families、success_filter；真机还应标注 outcome_tier。
-- 检查每条 user 消息，确保不泄露 GT action 或未来成功标签。
-
-4. 校验并修正
-在仓库根目录运行：
-python3 datakit/scripts/validate.py workspace/<slug>
-按报告修正脚本或元数据，重新生成并校验，直到 status 为 PASS。缺失的关键信息请向我确认，不要猜测。
-
-5. 打包、预览与发布
-运行：
-python3 datakit/scripts/pack_submission.py workspace/<slug> --format parquet
-检查 workspace/<slug>/hf_dataset/data/*.parquet 分片、预览 HTML 和 contributions/<slug>/ 下的轻量 JSON 回执。图像嵌入 Parquet，不上传散帧。
-先展示轨迹预览、校验结果、署名、目标仓库和可见性。经我确认后，将 workspace/<slug>/hf_dataset/ 上传到我的 Hugging Face 仓库或复用已发布的合规数据集。确认 HF 预览 HTML 链接可用并写入 PR 正文。Git 仅提交 contributions/<slug>/ 中的轻量回执，不提交 HTML、原始数据、Parquet 或工作目录。展示变更和 PR 草稿，经我确认后推送分支并发起 PR，返回数据集、预览和 PR 链接。`,
+    mv_eye: '社区共创动画短片 · OPEN RUA FLYWHEEL',
+    mv_h2: '一条轨迹的生命周期：从散落硬盘，到持续进化开源 RUA 社区',
+    mv_p: '5 幕连续短片：不同实验室的异构轨迹经由 ShareRUA 驱动并行规范、留在你的 Hugging Face、汇入社区共训 StarRUA 及更多 *RUA 模型，在公开评议与优胜劣汰中推动 RUA 能力持续跃升。',
+    prompt_hint: '克隆仓库后在 Codex、Claude Code 或任意 Code Agent 中直接对话即可',
+    prompt_copy: '复制指令',
+    prompt_done: '已复制',
+    prompt_manual: '已选中，请复制',
+    prompt: 'git clone https://github.com/rua-index/ShareRUA.git  →  "帮我分享我的机器人轨迹数据"',
     fmt_title: '一条 ShareRUA 轨迹里的 VLM 输入与输出',
     fmt_open: '查看大图 ↗',
     vid_spec: '格式文档 ↗',
     eco_eye: '开源项目 · OPEN PROJECTS',
     eco_h2: '数据、环境与模型，共建开放具身社区',
     eco_p: '从社区共享的轨迹出发，探索可交互的仿真环境和开源机器人模型。',
-    labs_eye: '参与团队 · PARTICIPATING TEAMS',
-    labs_h2: '一起分享轨迹的团队',
-    labs_all: '查看全部团队与贡献者 →',
+    labs_eye: '开源共建社区',
+    labs_h2: '与开源社区共同建设',
+    labs_all: '查看共建团队与贡献者 →',
     labs_join: '+ 加入开源共建',
-    cite_eye: '学术引用 · BIBTEX',
-    cite_h2: '引用 ShareRUA',
-    cite_note: '若使用了具体某个数据集，请同时引用其在 ShareRUA 卡片上标注的原始论文或仓库。',
     foot_sub: '· 面向 Robot-Use Agent 的开源社区索引',
     foot_hub: 'ShareRUA 数据中心',
     foot_disc: '社区讨论'
@@ -683,28 +579,30 @@ const DASH_PALETTE = ['#89adf9', '#65cfb1', '#f4b861', '#c69dfa', '#eb8b9f'];
 
 function originLabel(k){
   const m = LANG === 'zh' ? {
-    teleop_demo: '遥操作示范',
-    evaluation_rollout: '评测闭环轨迹',
-    public_dataset_conversion: '开源数据转换',
-    scripted_demo: '脚本示范',
-    other: '多源混合轨迹'
+    evaluation_rollout: '评测 Rollout',
+    rl_rollout: 'RL Rollout',
+    teleop_demo: '真机遥操作重标',
+    scripted_demo: '仿真示教重标',
+    public_dataset_conversion: '公开源整理 / 重标',
+    other: '原生多轮 / 混合 Rollout'
   } : {
-    teleop_demo: 'Teleop Demo',
     evaluation_rollout: 'Eval Rollout',
-    public_dataset_conversion: 'Public Conversion',
-    scripted_demo: 'Scripted Demo',
-    other: 'Mixed / Other'
+    rl_rollout: 'RL Rollout',
+    teleop_demo: 'Teleop Relabeled',
+    scripted_demo: 'Scripted Relabeled',
+    public_dataset_conversion: 'Public Curation',
+    other: 'Native / Mixed Rollout'
   };
   return m[k] || k;
 }
 
 function cotLabel(k){
   const m = LANG === 'zh' ? {
-    native: '完整推理链',
+    native: '交互推理链',
     retrospective_synthetic: '关键帧推理',
     none: '仅动作'
   } : {
-    native: 'Full reasoning',
+    native: 'Interactive reasoning',
     retrospective_synthetic: 'Keyframe reasoning',
     none: 'Action only'
   };
@@ -1377,27 +1275,16 @@ async function copyText(button, id){
   }, 2200);
 }
 
-// Keep an offscreen diagram through language toggles; the zoom links update immediately.
 const mediaPreload = new IntersectionObserver(entries => {
   for(const entry of entries){
     if(!entry.isIntersecting) continue;
     mediaPreload.unobserve(entry.target);
     if(entry.target === player) loadFilm();
-    else loadDiagram();
   }
 },{rootMargin:'400px 0px'});
 
-function loadDiagram(){
-  const url = document.getElementById('formatFull').href;
-  if(formatDiagram.src !== url) formatDiagram.src = url;
-}
-
 function syncFormatMedia(){
   const zh = LANG === 'zh';
-  const diagram = `assets/vlm-io-overview-${LANG}.svg`;
-  document.getElementById('formatFull').href = diagram;
-  document.getElementById('formatZoom').href = diagram;
-  mediaPreload.observe(formatDiagram);
   filmSlider.ariaLabel = zh ? '短片播放进度' : 'Film position';
   fullscreenBtn.ariaLabel = fullscreenBtn.title = zh ? '切换全屏' : 'Toggle fullscreen';
   document.getElementById('mcReplay').title = zh ? '重新播放' : 'Replay';
@@ -1418,11 +1305,11 @@ function renderExtras(){
       label: zh ? '进入 ShareRUA 数据中心 →' : 'Open ShareRUA Data Hub →'
     },
     {
-      title: '02 · Environments · Env Hub', href: 'https://github.com/rua-index/ShareRUA/discussions', external: true,
+      title: '02 · Environments · Env Hub',
       icon: '<svg class="eco-ico" viewBox="0 0 28 28" fill="none"><path d="M14 3l9.5 5.5v11L14 25l-9.5-5.5v-11L14 3z" stroke="#94a3b8" stroke-width="2"/><path d="M14 14l9.5-5.5M14 14L4.5 8.5M14 14v11" stroke="#64748b" stroke-width="1.8"/></svg>',
       description: zh ? '共建开放的机器人仿真环境与 Real2Sim 资产库，涵盖高保真交互场景、物理资产与标准化评测环境。'
         : 'Open library of Real2Sim digital twins, interactive robot scenes, physical assets, and standardized simulation environments.',
-      label: zh ? '参与环境资产共建 ↗' : 'Contribute Env Assets ↗'
+      label: 'Coming Soon'
     },
     {
       title: '03 · Models · Model Hub', href: 'https://github.com/rua-index/starRUA', external: true,
@@ -1441,9 +1328,9 @@ function renderExtras(){
       </div>
       <h3>${esc(title)}</h3>
       <p>${esc(description)}</p>
-      <div class="eco-foot">
-        <a class="btn sm ${live ? 'light' : ''}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>
-      </div>
+      ${href
+        ? `<div class="eco-foot"><a class="btn sm ${live ? 'light' : ''}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a></div>`
+        : (label ? `<div class="eco-foot"><span class="btn sm soon" aria-disabled="true">${esc(label)}</span></div>` : '')}
     </div>`).join('');
 
   const teams = [
@@ -1638,7 +1525,7 @@ async function hydrateLive(){
     document.head.append(script);
   }
   if(IS_HF_SPACE) return snapshot();
-  const url = IS_LOCAL ? 'http://127.0.0.1:8765/data/catalog.json' : './ShareRUA/data/catalog.json';
+  const url = './ShareRUA/data/catalog.json';
   const timer = setTimeout(snapshot, 1800);
   let catalog;
   try {
@@ -1695,7 +1582,7 @@ const arrivalObserver = new IntersectionObserver(entries => {
     if(!entry.isIntersecting || reducedMotion.matches || entry.boundingClientRect.top < 0) continue;
     const section = entry.target.closest('section');
     const parts = section.querySelectorAll(
-      '.sec-eyebrow,.sec-h2,.theater-tabs,.theater-stage,.gal-filters,.logo-wall,.guide-copy p,.guide-copy .hero-acts,.starter,.eco-card,.cite-box'
+      '.sec-eyebrow,.sec-h2,.theater-tabs,.theater-stage,.gal-filters,.logo-wall,.cinema-shell,.eco-card,.cite-box'
     );
     if([...parts].some(part => part.getAnimations().length)) continue;
     parts.forEach((part,i) => {
@@ -1707,12 +1594,6 @@ const arrivalObserver = new IntersectionObserver(entries => {
   }
 },{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.sec-h2').forEach(heading => arrivalObserver.observe(heading.parentElement));
-
-// Start the localized SVG request after the first screen, ahead of the first scroll.
-window.addEventListener('load', () => {
-  if(window.requestIdleCallback) requestIdleCallback(loadDiagram, {timeout:1500});
-  else loadDiagram();
-});
 
 mediaPreload.observe(player);
 if(location.hash === '#contribute' || PARAM_FILM_T !== null || PARAM_SCENE !== null) loadFilm();
